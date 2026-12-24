@@ -2,7 +2,7 @@ const {start,URL}=require('./lib.js');
 (async()=>{
   const {b,p,errs}=await start({vp:{width:1280,height:900}});
   await p.goto(URL); await p.waitForTimeout(1200);
-  await p.getByRole('button',{name:'Mulai sekarang'}).click(); await p.waitForTimeout(800);
+  await p.locator('#lStart').click(); await p.waitForTimeout(800);
   const btns=await p.evaluate(()=>[...document.querySelectorAll('#view button')].filter(e=>e.offsetParent).map(e=>`${e.disabled?'[DIS]':''}${e.getAttribute('aria-disabled')==='true'?'[ARIA-DIS]':''}${(e.getAttribute('aria-label')||e.innerText).trim().replace(/\s+/g,' ').slice(0,40)}`).join(' | '));
   console.log(btns);
   const full=await p.evaluate(()=>document.querySelector('#view').innerText);
