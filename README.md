@@ -19,6 +19,9 @@ Semua acara tanpa tanggal tampil "Coming soon". Pembuat acara (atau admin) mengi
 ## Kelola komunitas (v26.4)
 Kelola > Komunitas berisi semua komunitas. Admin dan pengelola utama bisa mengubah profil, materi, dan survei komunitas mana pun; perubahan disimpan di dokumen `spaces/{pemilik}`. Tombol hapus hanya untuk pemilik komunitas dan pengelola utama. Catatan: aturan db memberi admin izin tulis ke dokumen `spaces` (`aturan-db.json`), jadi larangan hapus komunitas untuk admin dijaga oleh tampilan, bukan oleh server.
 
+## Isi Kelas Fondasi bisa diubah penyelenggara
+Isi awalnya (keislaman) tetap ada di kode: `AKAR_RAW` dan `AKAR_X`. Admin dan pengelola utama mengubah judul, tiga poin, refleksi, praktik, rujukan, dan kuis lewat Kelola > Acara > Kelas Fondasi, atau tombol "Ubah materi ini" di halaman materi. Perubahan tersimpan di `eventsMeta/F{nomor}` (`fondasi`); kuis otomatis mengikuti tiga poin kecuali ditulis sendiri. Kembali ke isi awal hanya untuk pengelola utama.
+
 ## Perubahan v26.4 (istilah mudah, tanpa dobel)
 - Satu nama untuk satu hal: Jenjang/Klaster/Jalur → **Level**, Cek Kesehatan → **Asesmen**, Kelas Live → **Rekaman Kelas**, Circle/Jelajah → **Komunitas**, Ruang (chat) → **Obrolan**, Event → **Acara**, Rank → **Peringkat**, LP → **Koin**, Feed → **Kabar**, Glosarium → **Kamus istilah**.
 - Bahasa umum: label dan sapaan bernuansa dakwah diganti. Isi materi Kelas Fondasi dan Kelas Kelompok Belajar tidak diubah.

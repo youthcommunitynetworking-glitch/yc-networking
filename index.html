@@ -815,6 +815,8 @@ a.card:hover,button.card:hover,.ccard:not([style*="default"]):hover{border-color
 .kl-row{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
 .kl-row:last-child{border-bottom:0}.kl-row>span:first-child{flex:1;min-width:0}.kl-row b{display:block;overflow-wrap:anywhere}button.kl-row{cursor:pointer}
 .kl-row .btn,.kl-row>.spav{flex:none!important}
+.fd-u summary{cursor:pointer;list-style:none}.fd-u summary::-webkit-details-marker{display:none}.fd-u>.kl-row:not(summary){padding-left:16px}
+.fd-q{margin:0;padding:14px;min-width:0}.fd-o{display:flex;gap:10px;align-items:center}.fd-o input{flex:none;width:22px;height:22px;margin:0}.fd-o textarea{flex:1;min-width:0}#fdF textarea{field-sizing:content;min-height:64px;max-height:260px}
 .btn.bahaya{background:var(--red-soft,#FBE4DD);color:var(--red-text);border-color:currentColor}
 .delx{border:0;background:none;color:var(--red-text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:4px 0;min-height:28px}
 .lihatbar.demo{flex-wrap:nowrap!important}.lihatbar.demo .small{display:block}.lihatbar.demo .btn{flex:none}
@@ -3094,7 +3096,7 @@ async function boot(){
   clearTimeout(fb);S.user=user;
   if(user){try{S.role=await user.isOwner()?2:await user.canEdit()?1:0;S.myId=await user.id()}catch(e){}}
   // tanggal, judul, dan narasumber terbaca juga oleh pengunjung yang belum bisa menyimpan
-  if(db){db.collection('eventsMeta').onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d);terapkanAtur();render()},()=>{});
+  if(db){db.collection('eventsMeta').limit(500).onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d);terapkanAtur();render()},()=>{});
    db.collection('materi').limit(500).onSnapshot(s=>{S.materi=docs(s);if(['akademi','kelola'].includes(route()))render()},()=>{});
    db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{})}
   S.cfgDb=!!db;
@@ -4660,19 +4662,20 @@ const AKAR_RAW=[
 const AKAR_FALSE=['Islam hanya mengatur ibadah ritual di masjid','Agama cukup dipelajari dari potongan video tanpa guru','Berbeda pendapat dalam masalah cabang berarti harus memutus persaudaraan','Iman tidak bisa bertambah atau berkurang','Niat tidak berpengaruh pada nilai sebuah amal','Takdir menjadi alasan untuk tidak berusaha','Akhlak tidak ada hubungannya dengan ibadah','Semua tulisan yang menyebut “hadits” pasti sahih','Kekerasan dibenarkan untuk memaksakan keyakinan','Berbuat baik hanya wajib kepada sesama Muslim','Bekerja dan belajar tidak bisa bernilai ibadah','Merusak lingkungan tidak termasuk perbuatan dosa','Bersyukur cukup diucapkan tanpa perlu diamalkan','Sabar berarti diam dan tidak berusaha mencari jalan keluar','Sejarah tidak perlu dipelajari karena sudah berlalu','Ayat boleh ditafsirkan sesuka hati tanpa ilmu','Memaafkan adalah tanda kelemahan','Menyebarkan berita tanpa memeriksa tidak masalah asal niatnya baik','Kepemimpinan adalah hak istimewa, bukan amanah','Tubuh boleh diabaikan asal ibadahnya banyak'];
 const AKAR_ADAB=['Mencatat poin utama dengan tangan, mengamalkan sedikit demi sedikit, dan bertanya kepada guru bila ragu','Langsung menyebarkan ke grup tanpa memeriksa pemahaman','Menganggap diri paling benar dan menyalahkan yang berbeda','Berhenti belajar karena merasa sudah cukup'];
 const AKAR=[];
-(function(){const rnd=s=>{let h=11;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return ()=>(h=(h*1103515245+12345)>>>0)};
- const shuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
- const pick=(r,pool,n,ex)=>shuf(r,pool.filter(x=>!ex.includes(x))).slice(0,n);
- AKAR_RAW.forEach(([t,sub,pts,ref],i)=>{const n=i+1,id='A'+n,u=Math.floor(i/10),r=rnd(id);
-  const sc=[...pts.map(([h,x],k)=>({e:['1️⃣','2️⃣','3️⃣'][k],h,n:x})),{e:'✅',h:'Rangkuman',n:'Pegang tiga hal: '+pts.map(p=>p[0].toLowerCase()).join(', ')+'. Tulis dengan tanganmu sendiri di buku catatan, lalu amalkan satu hal minggu ini.'}];
-  sc.forEach(x=>x.w=x.n.split(/\s+/).length);let secs=sc.map(x=>Math.max(16,Math.min(30,Math.round(x.w*0.8)+8))),tot=secs.reduce((a,b)=>a+b,0);
-  const target=Math.min(150,Math.max(100,tot));secs=secs.map(s=>Math.round(s*target/tot));tot=secs.reduce((a,b)=>a+b,0);sc.forEach((x,j)=>x.s=secs[j]);
-  const ep={id:id+'E1',ch:'islam',mod:'',t,hook:sub,sc,aksi:'Tulis tangan tiga poin utama materi ini, lalu pilih satu yang akan kamu amalkan minggu ini.',dalil:ref+' · direviu guru pengampu',poin:pts.map(p=>p[0]),secs:tot,dur:Math.floor(tot/60)+':'+String(tot%60).padStart(2,'0')};
-  const quiz=pts.map(([h,x])=>{const o=shuf(r,[x,...pick(r,AKAR_FALSE,3,[])]);return ['Materi '+n+': mana penjelasan yang tepat tentang “'+h+'”?',o,o.indexOf(x),h+': '+x]});
-  const bad=pick(r,AKAR_FALSE,1,[])[0],o4=shuf(r,[bad,...pts.map(p=>p[1])]);quiz.push(['Mana pernyataan yang KELIRU menurut materi ini?',o4,o4.indexOf(bad),'Pernyataan “'+bad+'” tidak sesuai dengan materi ini.']);
-  const o5=shuf(r,AKAR_ADAB);quiz.push(['Sikap terbaik setelah mempelajari materi ini adalah…',o5,o5.indexOf(AKAR_ADAB[0]),'Adab menuntut ilmu: catat, amalkan bertahap, dan bertanya kepada guru.']);
-  TCOL[id]=['#141A3F','#0A7D79'];
-  AKAR.push({id,n,lv:'akar',unit:u,emo:AKAR_UNIT[u][0],t,tag:sub,mod:[],why:sub,out:'Catatan tangan 3 poin + 1 amalan',clips:[],ep:[ep],quiz,misi:[],ref})});
+/* isi materi {t,sub,poin:[{h,n}],ref} → video, bacaan, dan kuis; dipanggil lagi saat penyelenggara mengubah isinya */
+const akarAcak=s=>{let h=11;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return ()=>(h=(h*1103515245+12345)>>>0)};
+const akarShuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function akarKuis(n,poin){const r=akarAcak('A'+n),salah=k=>akarShuf(r,AKAR_FALSE).slice(0,k);
+ const quiz=poin.map(({h,n:x})=>{const o=akarShuf(r,[x,...salah(3)]);return ['Materi '+n+': mana penjelasan yang tepat tentang “'+h+'”?',o,o.indexOf(x),h+': '+x]});
+ const bad=salah(1)[0],o4=akarShuf(r,[bad,...poin.map(p=>p.n)]);quiz.push(['Mana pernyataan yang KELIRU menurut materi ini?',o4,o4.indexOf(bad),'Pernyataan “'+bad+'” tidak sesuai dengan materi ini.']);
+ const o5=akarShuf(r,AKAR_ADAB);quiz.push(['Sikap terbaik setelah mempelajari materi ini adalah…',o5,o5.indexOf(AKAR_ADAB[0]),'Adab menuntut ilmu: catat, amalkan bertahap, dan bertanya kepada guru.']);return quiz}
+function akarAdegan(poin,am){const w=t=>t.split(/\s+/).length,
+  sc=[...poin.map(({h,n},k)=>({e:['1️⃣','2️⃣','3️⃣'][k],h,n,w:w(n)})),{e:'✅',h:'Rangkuman',n:'Pegang tiga hal: '+poin.map(p=>p.h).join(', ')+'. Tulis dengan tanganmu sendiri, lalu jalankan praktik pekan ini: '+am}];
+  sc[3].w=w('Pegang tiga hal: '+poin.map(p=>p.h).join(', ')+'. Tulis dengan tanganmu sendiri di buku catatan, lalu amalkan satu hal minggu ini.');
+  let secs=sc.map(x=>Math.max(16,Math.min(30,Math.round(x.w*0.8)+8))),tot=secs.reduce((a,b)=>a+b,0);
+  const target=Math.min(150,Math.max(100,tot));secs=secs.map(s=>Math.round(s*target/tot));tot=secs.reduce((a,b)=>a+b,0);sc.forEach((x,j)=>x.s=secs[j]);return {sc,secs:tot,dur:Math.floor(tot/60)+':'+String(tot%60).padStart(2,'0')}}
+(function(){AKAR_RAW.forEach((_,i)=>{const n=i+1,id='A'+n,u=Math.floor(i/10);TCOL[id]=['#141A3F','#0A7D79'];
+  AKAR.push({id,n,lv:'akar',unit:u,emo:AKAR_UNIT[u][0],mod:[],out:'Catatan 3 poin + jawaban refleksi + 1 praktik pekan ini',clips:[],ep:[{id:id+'E1',ch:'islam',mod:''}],quiz:[],misi:[]})});
  TAHAP.push(...AKAR);
  BADGES.push(['b-akar','Fondasi Kokoh','Tuntas 100 materi Kelas Fondasi','🔭']);})();
 const akarOf=id=>AKAR.find(x=>x.id===id);
@@ -4844,12 +4847,12 @@ const AKAR_X=[
 
 /* ================= v15 · KELAS PELITA · FONDASI ISLAM (pengganti nama "Akar") ================= */
 /* satu sumber data: AKAR_RAW (judul, ringkas, 3 poin, rujukan) + AKAR_X (refleksi, amalan) → aplikasi & PDF kurikulum */
-AKAR.forEach((T,i)=>{const [rf,am]=AKAR_X[i],e=T.ep[0],kw=e.poin;
- T.rf=rf;T.am=am;T.kw=kw;
- T.tj=['Menjelaskan tiga poin kunci dengan kata-katamu sendiri: “'+kw[0]+'”, “'+kw[1]+'”, dan “'+kw[2]+'”.','Menyebutkan rujukan yang dipakai materi ini: '+T.ref+'.','Menjawab pertanyaan refleksi dan memilih satu praktik untuk pekan ini.'];
- T.out='Catatan 3 poin + jawaban refleksi + 1 praktik pekan ini';T.why=T.tag;
- const last=e.sc[e.sc.length-1];last.n='Pegang tiga hal: '+kw.join(', ')+'. Tulis dengan tanganmu sendiri, lalu jalankan praktik pekan ini: '+am;
- e.aksi=am});
+const AKAR_AWAL=AKAR_RAW.map(([t,sub,p,ref],i)=>({t,sub,poin:p.map(([h,n])=>({h,n})),ref,rf:AKAR_X[i][0],am:AKAR_X[i][1]}));
+function akarPasang(T,d){const awal=d===AKAR_AWAL[T.n-1],kw=d.poin.map(p=>p.h);
+ Object.assign(T,{t:d.t,tag:d.sub,why:d.sub,ref:d.ref,rf:d.rf,am:d.am,kw,isi:d,quiz:d.quiz?d.quiz.map(q=>[q.q,q.o,q.b,q.x]):akarKuis(T.n,d.poin),
+  tj:['Menjelaskan tiga poin kunci dengan kata-katamu sendiri: “'+kw[0]+'”, “'+kw[1]+'”, dan “'+kw[2]+'”.',...(d.ref?['Menyebutkan rujukan yang dipakai materi ini: '+d.ref+'.']:[]),'Menjawab pertanyaan refleksi dan memilih satu praktik untuk pekan ini.']});
+ Object.assign(T.ep[0],{t:d.t,hook:d.sub,aksi:d.am,poin:kw,dalil:d.ref?d.ref+(awal?' · direviu guru pengampu':''):''},akarAdegan(d.poin,d.am))}
+AKAR.forEach((T,i)=>akarPasang(T,AKAR_AWAL[i]));
 (function(){const b=BADGES.find(x=>x[0]==='b-akar');if(b){b[1]='Fondasi Kokoh';b[2]='Tuntas 100 materi Kelas Fondasi';b[3]='🪔'}})();
 const PL_NAME='Fondasi',PL_EMO='🪔';
 const plUnitOpen=k=>{const T=AKAR[k*10];return !!T&&tahapOpen(T)};
@@ -4867,8 +4870,9 @@ vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
   return `<details class="card runbox" ${cur&&cur.unit===k?'open':''}><summary><b>${e} ${esc(u)}</b><span class="small muted">${ms.filter(tahapDone).length}/10</span></summary><div class="matlist lip">${(prev||all?ms:ms.filter(tahapOpen)).map(card).join('')}${prev||all||ms.every(tahapOpen)?'':'<span class="small muted">🔒 Materi berikutnya terbuka setelah yang ini tuntas.</span>'}</div></details>`}).join('')}
  ${tutup?`<p class="catatan no-gloss">🔒 ${tutup} bagian lain terbuka berurutan.</p>`:''}
  <details class="card runbox"><summary><b>Cara belajar dan aturan kelas</b></summary><ul class="kp lip"><li>Tonton video sekitar 2 menit, baca materinya, lalu tulis catatanmu.</li><li>Lulus kuis minimal 4 dari 5 untuk membuka materi berikutnya. Yang sudah tuntas bisa diulang.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi atau mencetak, layar berubah gelap. Ketuk untuk kembali.</li><li>Kalau ada yang belum jelas, tanyakan kepada pengajar.</li></ul></details></section>
- ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small pl-cur">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)}<br><span class="muted">Kata kunci: ${T.kw.map(esc).join(' · ')}</span><br><span class="muted">Refleksi: ${esc(T.rf)}</span><br><span class="muted">Praktik: ${esc(T.am)}</span><br><span class="muted">Rujukan: ${esc(T.ref)}</span></li>`).join('')}</ol></details>`).join('')}</section>`:''}
- ${isAdmin()&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`:''}`;
+ ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small pl-cur">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)}<br><span class="muted">Kata kunci: ${T.kw.map(esc).join(' · ')}</span><br><span class="muted">Refleksi: ${esc(T.rf)}</span><br><span class="muted">Praktik: ${esc(T.am)}</span>${T.ref?`<br><span class="muted">Rujukan: ${esc(T.ref)}</span>`:''}</li>`).join('')}</ol></details>`).join('')}</section>`:''}
+ ${isAdmin()?`<div class="row" style="gap:8px"><button class="btn sm" id="fdBuka">Ubah isi materi</button>${all?'':`<button class="btn sm" id="akPrev">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`}</div>`:''}`;
+ const fb=$('#fdBuka');if(fb)fb.onclick=()=>{S.kl={tab:'atur',buka:'fondasi',unit:cur?cur.unit:0};location.hash='kelola'};
  v.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const T=akarOf(b.dataset.pm);if(!T)return;if(!tahapOpen(T)&&!prev){toast('Materi '+T.n+' masih terkunci. Tuntaskan Materi '+(T.n-1)+' dulu ya 🔒');return}
   S.ak={t:T.id,ep:null,quiz:false,mod:null};location.hash='akademi';render();const m=$('#main');if(m)m.scrollTop=0});
  const pv=$('#akPrev');if(pv)pv.onclick=()=>{S.akPrev=!S.akPrev;render()}};
@@ -4888,6 +4892,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  const wire=()=>{const rf=$('#plRf'),nt=$('#plNote'),am=$('#plAm');if(rf)rf.oninput=()=>{g.akr[T.n]=rf.value;sv()};if(nt)nt.oninput=()=>{g.akn[T.n]=nt.value;sv()};if(am)am.onchange=()=>{g.aka[T.n]=am.checked;saveProg();toast(am.checked?'Keren, semoga konsisten ✨':'Oke, dicoba lagi pekan ini ya')}};
  const tuj=`<section class="card stack pl-tj"><b>🎯 Setelah materi ini kamu bisa…</b><ul class="kp">${T.tj.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="row" style="gap:6px"><span class="small muted">Kata kunci:</span>${T.kw.map(k=>`<span class="tagm isl">${esc(k)}</span>`).join('')}</div></section>`;
  const bk=$('#back');
+ if(isAdmin()&&bk&&!S.ak.quiz){bk.insertAdjacentHTML('afterend','<button class="btn sm" id="fdUbah" style="align-self:flex-end">Ubah materi ini</button>');$('#fdUbah').onclick=()=>openFondasi(T.n)}
  if(S.ak.mod){ // bacaan materi
   if(bk)bk.textContent='‹ Materi '+T.n+': '+T.t;
   const hd=v.querySelector('.mod-h');if(hd){const ey=hd.querySelector('.eyebrow'),h=hd.querySelector('h1');if(ey)ey.textContent='Bacaan · Kelas Fondasi · Materi '+T.n+' dari 100';if(h)h.textContent=T.t;hd.insertAdjacentHTML('afterend',tuj)}
@@ -4898,7 +4903,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
   if(bk){bk.textContent='‹ Kelas Fondasi';bk.onclick=()=>{S.ak={t:null};location.hash='pelita'}}
   const hero=v.querySelector('.tahap-hero');if(hero){const ey=hero.querySelector('.eyebrow');if(ey)ey.textContent='Kelas Fondasi · Unit '+(T.unit+1)+' · Materi '+T.n+' dari 100';hero.insertAdjacentHTML('afterend',tuj)}
   const mg=v.querySelector('.modgrid');if(mg){const h2=mg.parentElement.querySelector('h2');if(h2)h2.textContent='📖 Bacaan materi';const c=mg.querySelector('.modcard.isl');
-   if(c){c.querySelector('.eyebrow').textContent='Bacaan & rujukan';c.querySelector('b').textContent='3 poin kunci, rangkuman, dan rujukan';c.querySelector('.small').textContent=T.ref;const bt=c.querySelector('.btn');if(bt){bt.textContent='Baca materi';bt.classList.add('primary')}}}
+   if(c){c.querySelector('.eyebrow').textContent=T.ref?'Bacaan & rujukan':'Bacaan';c.querySelector('b').textContent=T.ref?'3 poin kunci, rangkuman, dan rujukan':'3 poin kunci dan rangkuman';c.querySelector('.small').textContent=T.ref;const bt=c.querySelector('.btn');if(bt){bt.textContent='Baca materi';bt.classList.add('primary')}}}
   const as=v.querySelector('.grid-ak aside');if(as)as.innerHTML=`<div class="card stack" style="gap:8px"><span class="eyebrow">Output materi ini</span><b>${esc(T.out)}</b><span class="small muted">Tulis dengan tangan atau ketik di bawah. Materi berikutnya terbuka setelah kuis lulus.</span></div>${notes}`;
   const qn=v.querySelector('.quizgate .small');if(qn&&!tahapEpDone(T))qn.textContent='Kebuka setelah video kamu konfirmasi paham.';
   wire();return}
@@ -5643,7 +5648,16 @@ const tglOk=t=>/^\d{4}-\d{2}-\d{2}$/.test(t||'')&&!isNaN(pd(t));
 const jamOk=t=>/^\d{2}:\d{2}$/.test(t||'');
 const teksOk=(t,n)=>typeof t==='string'?t.trim().slice(0,n):'';
 const jam=(isi,awal)=>isi==='-'?'':jamOk(isi)?isi:awal;   // '-' = sengaja dikosongkan
-function terapkanAtur(){
+/* isi Kelas Fondasi dari penyelenggara: eventsMeta/F{nomor} = {fondasi:{t,sub,poin:[{h,n}×3],ref,rf,am,quiz?:[{q,o:[4],b,x}×5]}}; kosong = isi awal */
+const FD={t:120,sub:160,h:80,n:700,ref:300,rf:300,am:300,q:300,o:700,x:900};
+function fondasiBersih(d){if(!d||typeof d!=='object'||!Array.isArray(d.poin)||d.poin.length!==3)return null;
+ const k=(y,f)=>teksOk((y||{})[f],FD[f]),h={t:k(d,'t'),sub:k(d,'sub'),poin:d.poin.map(p=>({h:k(p,'h'),n:k(p,'n')})),ref:k(d,'ref'),rf:k(d,'rf'),am:k(d,'am')};
+ if(!h.t||!h.rf||!h.am||h.poin.some(p=>!p.h||!p.n))return null;
+ if(Array.isArray(d.quiz)&&d.quiz.length===5){const z=d.quiz.map(q=>({q:k(q,'q'),o:(Array.isArray((q||{}).o)?q.o:[]).map(o=>teksOk(o,FD.o)),b:(q||{}).b,x:k(q,'x')}));
+  if(z.every(q=>q.q&&q.o.length===4&&q.o.every(Boolean)&&[0,1,2,3].includes(q.b)))h.quiz=z}
+ return h}
+function terapkanFondasi(){AKAR.forEach((T,i)=>{const m=(S.meta['F'+T.n]||{}).fondasi||null;if((T.sumber||null)===m)return;T.sumber=m;akarPasang(T,fondasiBersih(m)||AKAR_AWAL[i])})}
+function terapkanAtur(){terapkanFondasi();
  EVENTS.forEach(e=>{const b=BAWAAN.ev[e.c],m=S.meta[e.c]||{},j=teksOk(m.judul,120),ses=sessOf(e.c),mt=teksOk(m.materi,120);
   e.d=tglOk(m.tgl)?m.tgl:b.d;e.s=jam(m.mulai,b.s);e.e=jam(m.selesai,b.e);e.place=teksOk(m.tempat,80)||b.place;e.poster=okPoster(m.poster)?m.poster:'';
   e.t=b.t;if(j)e.t=e.st==='s1'?'Pertemuan '+ses.pk+' · '+ses.j+' · '+j:e.st==='s2'?'Coaching '+e.c+' · '+j:e.st==='s3'?'Networking '+e.c+' · '+j:j;
@@ -5694,6 +5708,34 @@ function openAtur(c){const e=evOf(c),m=S.meta[c]||{},ses=sessOf(c),s1=e&&e.st===
   try{await metaSave(c,p)}catch(x){ev.submitter&&(ev.submitter.disabled=false);salah(pesanGagal(x));return}
   closeModal();render();toast(d?'Tersimpan. Tanggalnya sudah tampil ke peserta.':'Tersimpan. Peserta melihat “'+SOON+'”.')}}
 
+/* ubah isi satu materi Kelas Fondasi: judul, tiga poin, refleksi, praktik, rujukan, dan kuis */
+function openFondasi(n){const T=AKAR[n-1];if(!T||!isAdmin())return;const d=T.isi,ubah=d!==AKAR_AWAL[n-1];
+ const inp=(id,l,v,m)=>`<label>${l}<input type="text" id="${id}" maxlength="${m}" value="${esc(v)}"></label>`,area=(id,l,v,m,rows)=>`<label>${l}<textarea id="${id}" rows="${rows}" maxlength="${m}">${esc(v)}</textarea></label>`;
+ const soal=qz=>qz.map((q,i)=>`<fieldset class="card stack fd-q"><legend class="sr">Soal ${i+1}</legend>${area('fdQ'+i,'Soal '+(i+1),q[0],FD.q,2)}<span class="small muted">Pilih bulatan di jawaban yang benar.</span>${q[1].map((o,j)=>`<div class="fd-o"><input type="radio" name="fdB${i}" value="${j}" ${j===q[2]?'checked':''} aria-label="Jawaban ${j+1} benar"><textarea id="fdO${i}-${j}" rows="2" maxlength="${FD.o}" aria-label="Soal ${i+1}, jawaban ${j+1}">${esc(o)}</textarea></div>`).join('')}${area('fdX'+i,'Penjelasan jawaban (boleh kosong)',q[3],FD.x,2)}</fieldset>`).join('');
+ modal(`<form class="stack" id="fdF" novalidate><div class="row between"><h2>Ubah Materi ${n}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ ${inp('fdT','Judul',d.t,FD.t)}${inp('fdS','Ringkasan satu kalimat (boleh kosong)',d.sub,FD.sub)}
+ ${d.poin.map((p,i)=>`<fieldset class="card stack fd-q"><legend class="sr">Poin ${i+1}</legend>${inp('fdH'+i,'Poin '+(i+1),p.h,FD.h)}${area('fdN'+i,'Penjelasannya',p.n,FD.n,4)}</fieldset>`).join('')}
+ ${area('fdR','Pertanyaan refleksi',d.rf,FD.rf,2)}${area('fdA','Praktik pekan ini',d.am,FD.am,2)}${area('fdJ','Rujukan (boleh kosong)',d.ref,FD.ref,2)}
+ <section class="card stack"><b>Kuis 5 soal</b><label class="misi" style="margin:0"><input type="checkbox" id="fdK" ${d.quiz?'checked':''}><span>Tulis soal sendiri</span></label><span class="small muted" id="fdKi"></span><div class="stack" id="fdKs"></div></section>
+ <span id="fdE" class="pill p-warn" role="alert" hidden></span>
+ <div class="row between">${ubah&&isUtama()?'<button type="button" class="btn bahaya" id="fdAwal">Kembalikan ke isi awal</button>':'<span></span>'}<button class="btn primary">Simpan</button></div></form>`);
+ const v=id=>$('#'+id).value.trim(),poin=()=>[0,1,2].map(i=>({h:v('fdH'+i),n:v('fdN'+i)}));let diisi=false;
+ const kuis=()=>{const on=$('#fdK').checked;$('#fdKi').textContent=on?'Isi lima soal di bawah. Peserta lulus kalau minimal 4 benar.':'Soalnya dibuat otomatis dari tiga poin di atas.';if(on&&!diisi){$('#fdKs').innerHTML=soal(d.quiz?T.quiz:akarKuis(n,poin()));diisi=true}$('#fdKs').hidden=!on};
+ $('#fdK').onchange=kuis;kuis();
+ const aw=$('#fdAwal');if(aw)aw.onclick=()=>yakin('Kembalikan Materi '+n+' ke isi awal?','Perubahan judul, isi, dan kuis di materi ini hilang untuk semua orang.','Kembalikan',()=>metaSave('F'+n,{fondasi:''}),'Materi '+n+' kembali ke isi awal');
+ $('#fdF').onsubmit=async e=>{e.preventDefault();const b=e.submitter,salah=(id,q)=>{const x=$('#fdE');x.hidden=false;x.textContent=q;const el=id&&$('#'+id);if(el)el.focus()};
+  const p=poin(),baru={t:v('fdT'),sub:v('fdS'),poin:p,ref:v('fdJ'),rf:v('fdR'),am:v('fdA')};
+  if(!baru.t)return salah('fdT','Judul tidak boleh kosong.');
+  for(let i=0;i<3;i++){if(!p[i].h)return salah('fdH'+i,'Poin '+(i+1)+' belum diisi.');if(!p[i].n)return salah('fdN'+i,'Penjelasan poin '+(i+1)+' belum diisi.')}
+  if(new Set(p.map(x=>x.n)).size<3)return salah('fdN0','Penjelasan tiap poin harus berbeda.');
+  if(!baru.rf)return salah('fdR','Pertanyaan refleksi belum diisi.');if(!baru.am)return salah('fdA','Praktik pekan ini belum diisi.');
+  if($('#fdK').checked){baru.quiz=[];for(let i=0;i<5;i++){const o=[0,1,2,3].map(j=>v('fdO'+i+'-'+j)),c=document.querySelector(`input[name=fdB${i}]:checked`),k=o.findIndex(x=>!x);
+   if(!v('fdQ'+i))return salah('fdQ'+i,'Soal '+(i+1)+' belum diisi.');if(k>=0)return salah('fdO'+i+'-'+k,'Soal '+(i+1)+': jawaban '+(k+1)+' belum diisi.');if(new Set(o).size<4)return salah('fdO'+i+'-0','Soal '+(i+1)+': ada jawaban yang sama.');
+   baru.quiz.push({q:v('fdQ'+i),o,b:+c.value,x:v('fdX'+i)})}}
+  if(b)b.disabled=true;
+  try{await metaSave('F'+n,{fondasi:JSON.stringify(baru)===JSON.stringify(AKAR_AWAL[n-1])?'':baru})}catch(q){if(b)b.disabled=false;return salah('',pesanGagal(q))}
+  closeModal();render();toast('Materi '+n+' tersimpan')}}
+
 const STGK={s2:'coaching',s3:'networking'};
 const KLG=[['pre','Pre-launch',e=>e.c==='PRE'],...JLV.map(L=>['s1-'+L.id,'Stage 1 · '+L.t,e=>e.st==='s1'&&sessOf(e.c).j===L.t]),['boot','Launching',e=>e.st==='boot'],['s2','Stage 2 · Coaching',e=>e.st==='s2'],['s3','Stage 3 · Networking',e=>e.st==='s3']];
 function vKelola(v){
@@ -5709,7 +5751,10 @@ function vKelola(v){
 }
 function klAtur(b){
  b.innerHTML=KLG.map(([k,l,f])=>{const ev=EVENTS.filter(f).sort((x,y)=>x.o-y.o),n=ev.filter(e=>e.d).length;
-  return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${STGK[k]?`<button class="kl-row" data-ubst="${STGK[k]}"><span><b>Tulisan di halaman depan</b><span class="small muted">${esc(labelStage(STG[STGK[k]]).label||'Tidak ditampilkan')}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`:''}${k.startsWith('s1-')?`<button class="kl-row" data-kemat="${k.slice(3)}"><span><b>Tambah atau ubah materi</b><span class="small muted">Di halaman ${esc(l.split(' · ')[1])}</span></span><span aria-hidden="true">›</span></button>`:''}${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('');
+  return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${STGK[k]?`<button class="kl-row" data-ubst="${STGK[k]}"><span><b>Tulisan di halaman depan</b><span class="small muted">${esc(labelStage(STG[STGK[k]]).label||'Tidak ditampilkan')}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`:''}${k.startsWith('s1-')?`<button class="kl-row" data-kemat="${k.slice(3)}"><span><b>Tambah atau ubah materi</b><span class="small muted">Di halaman ${esc(l.split(' · ')[1])}</span></span><span aria-hidden="true">›</span></button>`:''}${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('')+
+ `<details class="card runbox" data-klg="fondasi" ${S.kl.buka==='fondasi'?'open':''}><summary><b>Kelas Fondasi</b><span class="small muted">100 materi</span></summary><div class="lip">${AKAR_UNIT.map(([e,u],k)=>`<details class="fd-u" data-klu="${k}" ${S.kl.unit===k?'open':''}><summary class="kl-row"><span><b>${e} ${esc(u)}</b><span class="small muted">Materi ${k*10+1} sampai ${k*10+10}</span></span></summary>${AKAR.slice(k*10,k*10+10).map(T=>`<button class="kl-row" data-fd="${T.n}"><span><b>${T.n}. ${esc(T.t)}</b>${T.isi!==AKAR_AWAL[T.n-1]?'<span class="small muted">Sudah diubah</span>':''}</span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`).join('')}</details>`).join('')}</div></details>`;
+ b.querySelectorAll('[data-klu]').forEach(x=>x.ontoggle=()=>{if(x.open)S.kl.unit=+x.dataset.klu;else if(S.kl.unit===+x.dataset.klu)S.kl.unit=null});
+ b.querySelectorAll('[data-fd]').forEach(x=>x.onclick=()=>openFondasi(+x.dataset.fd));
  wireStage(b);b.querySelectorAll('[data-kemat]').forEach(x=>x.onclick=()=>{S.akLv=x.dataset.kemat;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
  b.querySelectorAll('[data-atur]').forEach(x=>x.onclick=()=>openAtur(x.dataset.atur))}
 /* semua komunitas, siapa pun pembuatnya */
@@ -5742,14 +5787,16 @@ function klHapus(b){
  `<section class="card stack"><h2>Reset</h2>
   <div class="kl-row"><span><b>Semua tanggal</b><span class="small muted">Kembali jadi ${SOON}</span></span><button class="btn sm bahaya" id="rsT">Reset</button></div>
   <div class="kl-row"><span><b>Semua judul</b><span class="small muted">Kembali ke judul awal</span></span><button class="btn sm bahaya" id="rsJ">Reset</button></div>
+  <div class="kl-row"><span><b>Isi Kelas Fondasi</b><span class="small muted">Kembali ke 100 materi awal</span></span><button class="btn sm bahaya" id="rsF">Reset</button></div>
   <div class="kl-row"><span><b>Daftar hadir</b><span class="small muted">Kosongkan pilihan Hadir semua orang</span></span><button class="btn sm bahaya" id="rsH">Reset</button></div></section>`;
  b.querySelectorAll('[data-hp]').forEach(x=>x.onclick=()=>{const a=aksi[x.dataset.hp];yakin('Hapus “'+pt(a[0],50)+'”?','Data ini hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus',a[2],'Sudah dihapus')});
  $('#rsT').onclick=()=>yakin('Reset semua tanggal?','Semua acara YC Networking kembali jadi '+SOON+'. Tanggal dan poster yang sudah diisi hilang.','Reset tanggal',()=>resetMeta(['tgl','mulai','selesai','poster']),'Semua tanggal kembali jadi '+SOON);
  $('#rsJ').onclick=()=>yakin('Reset semua judul?','Judul acara dan materi kembali ke judul awal.','Reset judul',()=>resetMeta(['judul','materi']),'Semua judul kembali ke awal');
+ $('#rsF').onclick=()=>yakin('Reset isi Kelas Fondasi?','Semua perubahan judul, isi, dan kuis Kelas Fondasi hilang untuk semua orang.','Reset isi',()=>resetMeta(['fondasi']),'Kelas Fondasi kembali ke isi awal');
  $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
 function klAkun(b){const A=[
   [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
-  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan narasumber. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengubah isi Kelas Fondasi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan narasumber. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
   [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
  b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k&&!DEMO?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
  b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}

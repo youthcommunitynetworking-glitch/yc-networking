@@ -79,6 +79,25 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
  await p.click('#gl-klaster summary');T('arti terbuka',await p.isVisible('#gl-klaster p'));
  await p.evaluate(()=>{S.glFocus='xp';render()});await p.waitForTimeout(150);T('dari istilah langsung terbuka',await p.isVisible('#gl-xp p'));
  T('tanpa error',!errs.length,errs);await b.close()}
+ /* 3b. isi Kelas Fondasi diubah penyelenggara */
+ {const {b,p,errs}=await start();await p.goto(URL);await p.waitForTimeout(400);const X='<img src=x onerror="window.__x=1"><b class="sus">';
+ T('isi awal utuh',await p.evaluate(()=>AKAR.length===100&&AKAR.every((T,i)=>T.id==='A'+(i+1)&&T.quiz.length===5&&T.quiz.every(q=>q[1].length===4&&new Set(q[1]).size===4&&q[2]>=0)&&T.isi===AKAR_AWAL[i])));
+ await go(p,'pelita');await p.click('#fdBuka');await p.waitForTimeout(150);T('dari kelas ke daftar materi',await p.isVisible('[data-fd="1"]')&&await p.locator('[data-fd]').count()===100);
+ await p.click('[data-fd="1"]');T('kuis awalnya otomatis',await p.isHidden('#fdKs'));
+ await p.fill('#fdT','');await p.click('#fdF button.primary');T('judul kosong ditolak',await p.isVisible('#fdE'));
+ await p.fill('#fdT','Judul baru '+X);await p.fill('#fdS','Ringkas '+X);await p.fill('#fdH0','Poin baru '+X);await p.fill('#fdN0','Penjelasan baru '+X);await p.fill('#fdR','Refleksi '+X);await p.fill('#fdA','Praktik '+X);await p.fill('#fdJ','');
+ await p.click('#fdF button.primary');await p.waitForTimeout(150);T('kuis otomatis ikut poin baru',await p.evaluate(()=>{const q=AKAR[0].quiz;return q.length===5&&q[0][1][q[0][2]].startsWith('Penjelasan baru')&&!S.meta.F1.fondasi.quiz}));
+ await p.click('[data-fd="1"]');await p.check('#fdK');T('soal sendiri terisi awal',await p.locator('#fdKs .fd-q').count()===5&&(await p.inputValue('#fdO0-0')).length>0);
+ await p.fill('#fdO1-2','');await p.click('#fdF button.primary');T('jawaban kosong ditolak',/Soal 2: jawaban 3/.test(await p.textContent('#fdE')));
+ await p.fill('#fdO1-2',await p.inputValue('#fdO1-1'));await p.click('#fdF button.primary');T('jawaban kembar ditolak',/sama/.test(await p.textContent('#fdE')));
+ await p.fill('#fdQ1','Soal sendiri '+X);for(const j of [0,1,2,3])await p.fill('#fdO1-'+j,'Jawaban '+j+' '+X);await p.check('input[name=fdB1][value="2"]');await p.click('#fdF button.primary');await p.waitForTimeout(150);
+ await p.reload();await p.waitForTimeout(400);T('isi dan kuis tersimpan',await p.evaluate(()=>AKAR[0].t.startsWith('Judul baru')&&AKAR[0].quiz[1][0].startsWith('Soal sendiri')&&AKAR[0].quiz[1][2]===2&&AKAR[1].isi===AKAR_AWAL[1]));
+ await go(p,'pelita');for(const ak of [{},{mod:'islam-A1'},{ep:0},{quiz:true}]){await p.evaluate(a=>{S.ak={t:'A1',ep:null,quiz:false,mod:null,...a};if(a.quiz){S.prog.game=S.prog.game||{};G().ep=G().ep||{}}location.hash='akademi';render()},ak);await p.waitForTimeout(150);
+  T('peserta melihat isi baru '+JSON.stringify(ak),await p.evaluate(()=>/Judul baru <img/.test(document.querySelector('#view').textContent)&&!document.querySelector('.sus')&&!window.__x&&!/undefined|NaN/.test(document.querySelector('#view').textContent)))}
+ await p.evaluate(()=>{S.ak={t:'A1',ep:null,quiz:false,mod:null};render()});T('tanpa rujukan tidak ada label rujukan',!/[Rr]ujukan/.test(await isi(p)));
+ await p.click('#fdUbah');await p.click('#fdAwal');await p.click('#ykOk');await p.waitForTimeout(150);T('kembali ke isi awal',await p.evaluate(()=>AKAR[0].isi===AKAR_AWAL[0]&&AKAR[0].t===AKAR_RAW[0][0]&&JSON.stringify(AKAR[0].quiz)===JSON.stringify(akarKuis(1,AKAR_AWAL[0].poin))));
+ T('isi rusak diabaikan',await p.evaluate(()=>{for(const m of [5,'x',{},{t:'a',poin:[1,2,3]},{t:'a',poin:null}]){S.meta.F2={fondasi:m};terapkanAtur();if(AKAR[1].isi!==AKAR_AWAL[1])return false}delete S.meta.F2;terapkanAtur();return true}));
+ T('fondasi tanpa error',!errs.length,errs);await b.close()}
  /* 4. tiga akun dengan data bersama */
  for(const [n,o,h] of [['utama',{pem:true,edit:true,id:'u1'},[1,1,1]],['admin',{pem:false,edit:true,id:'u2'},[1,0,0]],['pengguna',{pem:false,edit:false,id:'u3'},[0,0,0]],['tamu luar',{pem:false,edit:false,id:null},[0,0,0]],['belum masuk',{pem:false,edit:false,id:null,dbAda:false},[0,0,0]]]){
   const {b,p,errs}=await start();await p.addInitScript(tiruan,o);await p.goto(URL);await p.waitForTimeout(500);
@@ -92,6 +111,9 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
   await p.evaluate(()=>{S.ak={}});await go(p,'akademi');T(n+': tambah materi',!!await p.locator('#matAdd').count()===!!h[0]);
   if(h[0]){await p.click('#matAdd');await p.fill('#mtT','Bersama');await p.click('#mtF button.primary');await p.waitForTimeout(150);await p.click('[data-ubmt]');await p.fill('#mtT','Bersama 2');await p.click('#mtF button.primary');await p.waitForTimeout(150);T(n+': materi bersama',await p.evaluate(()=>Object.entries(__D).filter(([k,v])=>k.startsWith('materi/')&&v.t==='Bersama 2'&&v.lv==='mikro').length===1))}
   if(h[0]){await p.evaluate(()=>openAtur('C1'));await p.fill('#atD','2031-01-02');await p.click('#atF button.primary');await p.waitForTimeout(150);T(n+': simpan bersama',await p.evaluate(()=>__D['eventsMeta/C1'].tgl==='2031-01-02'&&evOf('C1').d==='2031-01-02'))}
+  await go(p,'pelita');T(n+': tombol ubah isi fondasi',await p.locator('#fdBuka').count()===(h[0]?1:0));await p.evaluate(()=>openFondasi(1));T(n+': formulir fondasi',await p.locator('#fdF').count()===(h[0]?1:0));
+  if(h[0]){await p.fill('#fdT','Fondasi bersama');await p.click('#fdF button.primary');await p.waitForTimeout(150);T(n+': fondasi bersama',await p.evaluate(()=>__D['eventsMeta/F1'].fondasi.t==='Fondasi bersama'&&AKAR[0].t==='Fondasi bersama'));await p.evaluate(()=>openFondasi(1));T(n+': kembalikan isi awal',await p.locator('#fdAwal').count()===(h[1]?1:0));await p.evaluate(()=>closeModal())}
+  if(h[1]){await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');await p.click('#rsF');await p.click('#ykOk');await p.waitForTimeout(150);T('reset isi fondasi',await p.evaluate(()=>AKAR.every((T,i)=>T.isi===AKAR_AWAL[i])))}
   if(h[1]){await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');await p.click('[data-delpost=p1]');await p.click('#ykOk');await p.waitForTimeout(150);T('kabar terhapus',await p.evaluate(()=>!__D['posts/p1']));
    await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===0))}
   /* semua komunitas bisa diatur admin; hapus hanya pengelola utama; tersimpan di dokumen pemiliknya */
