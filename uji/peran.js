@@ -24,6 +24,16 @@ let ok=0,no=0;const T=(n,c,x)=>{c?ok++:no++;if(!c)console.log('GAGAL',n,x===unde
  await p.reload();await p.waitForTimeout(400);T('peran diingat',await p.evaluate(()=>sbg().k==='kre'));
  await p.click('#spSwM');await p.click('#modal [data-pr=""]');await p.waitForTimeout(150);T('kembali jadi anggota',await p.evaluate(()=>sbg().k===''&&location.hash==='#beranda'&&!('sbg' in capPeran())));
  T('peran tidak sah jatuh ke anggota',await p.evaluate(()=>['kom:orbit','kom:langkah-hijau','kom:x','zzz'].every(x=>{S.prog.sbg=x;return sbg().k===''})));
+ /* hasil Kelas Fondasi masuk ke nilai pribadi, level komunitas tidak berubah */
+ T('nilai awal nol',await p.evaluate(()=>nilaiFondasi().skor===0&&nilaiPribadi(1,100)===100&&nilaiPribadi(.5,0)===35));
+ await p.evaluate(()=>{closeModal();const g=G(),lulus=(T,b)=>{T.ep.forEach(e=>{g.ep[e.id]=1});g.quiz[T.id]={best:b,n:1,pass:true}};AKAR.slice(0,10).forEach(T=>lulus(T,5));AKAR.slice(10,20).forEach(T=>lulus(T,4));asmPush('pri',{sc:{},avg:.5,focus:[],fd:nilaiFondasi().skor});saveProg()});
+ T('skor dari materi tuntas dan kuis',await p.evaluate(()=>{const f=nilaiFondasi();return f.tuntas===20&&f.skor===18&&f.unit[0].skor===100&&f.unit[1].skor===80&&f.unit[2].skor===0}),await p.evaluate(()=>JSON.stringify(nilaiFondasi())));
+ await p.evaluate(()=>{S.asm='ring'});await go('asesmen');T('tampil di asesmen',/40\/100/.test(await p.textContent('[data-asm=pri]'))&&/18\/100/.test(await p.textContent('[data-asm=fon]')));
+ await p.click('[data-asm=fon]');T('halaman hasil fondasi',/5 dari 30 poin/.test(await p.textContent('#view'))&&/Materi 21/.test(await p.textContent('#fonLanjut')));
+ await p.evaluate(()=>{S.asm='pri';render()});T('nilai gabungan di asesmen pribadi',await p.textContent('section[aria-label="Nilai pribadi"] .score')==='40');
+ await p.evaluate(()=>{S.asm='hist';render()});T('tercatat di riwayat',/Nilai pribadi 40\/100/.test(await p.textContent('#view')));
+ T('level komunitas tetap',await p.evaluate(()=>!S.prog.assess&&myLevel()===null));
+ await go('pelita');await p.click('#keNilai');await p.waitForTimeout(150);T('dari kelas ke nilainya',await p.evaluate(()=>S.asm==='fon'&&location.hash==='#asesmen'));
  for(const w of [360,768,1280]){await p.setViewportSize({width:w,height:800});await go('jelajah');await p.evaluate(()=>openSwitcher());T('tidak melebar '+w,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&(m=>m.scrollWidth<=m.clientWidth+1)(document.querySelector('.swsheet'))));await p.evaluate(()=>closeModal())}
  T('tanpa error',!errs.length,errs);
  console.log('LULUS',ok,'GAGAL',no);await b.close();process.exit(no?1:0)})();

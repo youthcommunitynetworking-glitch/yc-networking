@@ -26,6 +26,9 @@ Satu akun bisa berganti peran lewat "Masuk sebagai" (logo atau foto kanan atas):
 - Formulir pendaftaran mengecek data awal supaya tidak ada profil dobel. Profil berlabel Contoh hanya tampil di pratinjau dan berkas lokal, tidak di aplikasi bersama.
 - Aturan database baru: `awal`, `klaim`, `kreator` (lihat `aturan-db.json`).
 
+## Kelas Fondasi di Asesmen
+Nilai pribadi (0-100) = kebiasaan 10 karakter (maks. 70) + Kelas Fondasi (maks. 30), bobotnya di `BOBOT_PRI` dan masih usulan. Skor Kelas Fondasi = jumlah nilai kuis terbaik materi yang tuntas (sampai 1 poin per materi, dari 100). Level komunitas tetap hanya dari 10 indikator komunitas.
+
 ## Isi Kelas Fondasi bisa diubah penyelenggara
 Isi awalnya (keislaman) tetap ada di kode: `AKAR_RAW` dan `AKAR_X`. Admin dan pengelola utama mengubah judul, tiga poin, refleksi, praktik, rujukan, dan kuis lewat Kelola > Acara > Kelas Fondasi, atau tombol "Ubah materi ini" di halaman materi. Perubahan tersimpan di `eventsMeta/F{nomor}` (`fondasi`); kuis otomatis mengikuti tiga poin kecuali ditulis sendiri. Kembali ke isi awal hanya untuk pengelola utama.
 

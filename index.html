@@ -1158,6 +1158,7 @@ a.mat{text-decoration:none}.mat-t{flex:1;min-width:0;display:flex;flex-direction
 .gchip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 .92rem/1 var(--f-body);cursor:pointer;white-space:nowrap}.gchip[aria-pressed=true]{background:#F2A93B;border-color:#F2A93B;color:#141A3F}
 .kejut{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.kejut .kc-t{width:calc(100% + 24px);border-radius:20px;height:110px}.kejut h2,.kejut p{margin:0}
 .spav.bulat{border-radius:50%;font-weight:700;background:var(--c)}.spav.bulat>span{font-size:.42em}.tautan{border:0;background:none;padding:6px 2px;color:var(--accent-text);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.bars.lega .bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 6ch}.bars.lega .mono{text-align:right}
 .klm{padding:14px;border-radius:18px;background:var(--gold-soft);display:flex;flex-direction:column;gap:8px}.klm p{margin:0}.klm .btn{align-self:flex-start}
 @media(prefers-reduced-motion:reduce){.kc-t .spav{transition:none}}
 .krg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:center}.kr-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.kr-b b{margin-top:4px}.kr-b small{color:var(--muted);line-height:1.3}
@@ -3789,7 +3790,13 @@ xpParts=function(){const g=G(),a=_xpParts();a[0][0]='Nonton video belajar';
 const _lpEarned=lpEarned;lpEarned=function(){return _lpEarned()+Object.keys(G().fb||{}).length*LPR.fb};
 
 /* ================= CEK KESEHATAN: PUSAT ASESMEN ================= */
-const ASMT=[['ring','Ringkasan'],['kom','Komunitas'],['pri','Pribadi · 10 Karakter'],['eng','Keaktifan'],['materi','Materi'],['hist','Riwayat']];
+const ASMT=[['ring','Ringkasan'],['kom','Komunitas'],['pri','Pribadi · 10 Karakter'],['fon','Kelas Fondasi'],['eng','Keaktifan'],['materi','Materi'],['hist','Riwayat']];
+/* Nilai pribadi 0–100 = kebiasaan (10 karakter) maks. 70 + Kelas Fondasi maks. 30. Bobot = usulan, diatur di sini.
+   Kelas Fondasi 0–100: tiap materi tuntas bernilai sampai 1 poin sesuai nilai kuis terbaiknya. Level komunitas tidak ikut berubah. */
+const BOBOT_PRI={biasa:70,fondasi:30};
+function nilaiFondasi(){const g=G(),poin=T=>tahapDone(T)?Math.min(5,Math.max(0,+(g.quiz[T.id]||{}).best||0))/5:0,skor=l=>l.reduce((a,T)=>a+poin(T),0);
+ return {tuntas:akarDone(),skor:Math.round(skor(AKAR)),unit:AKAR_UNIT.map(([e,n],k)=>{const l=AKAR.slice(k*10,k*10+10);return {e,n,tuntas:l.filter(tahapDone).length,skor:Math.round(skor(l)*10)}})}}
+const poinFondasi=skor=>Math.round(skor*BOBOT_PRI.fondasi/100),nilaiPribadi=(avg,skor)=>Math.round(avg*BOBOT_PRI.biasa)+poinFondasi(skor);
 function asmLast(k){const a=(G().asm||{})[k];return a&&a.length?a[a.length-1]:null}
 function asmPush(k,rec){const g=G();g.asm=g.asm||{};const first=!(g.asm[k]&&g.asm[k].length);g.asm[k]=[...(g.asm[k]||[]),{...rec,at:Date.now()}].slice(-24);if(first)gain(XPR.asm,0,'Asesmen pertama');else saveProg()}
 function radarSVG(labels,vals,size=300){const n=labels.length,c=size/2,r=size/2-72,pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+r*f*Math.cos(a),c+r*f*Math.sin(a)]};
@@ -3804,15 +3811,16 @@ const _vAsesmen=vAsesmen;
 vAsesmen=function(v){const t=S.asm;const tabs=t==='ring'?'':'<button class="btn sm" data-asm="ring" style="align-self:flex-start">‹ Semua asesmen</button>';
  if(t==='kom'){v.innerHTML=tabs+'<div id="asmBody" class="stack"></div>';_vAsesmen($('#asmBody'));const sub=$('#asForm');if(sub){const o=sub.onsubmit;sub.onsubmit=e=>{o(e);const a=S.prog.assess;if(a){const g=G();g.komH=[...(g.komH||[]),{total:a.total,cl:a.cl,ans:a.ans,at:Date.now()}].slice(-24);saveProg()}}}
   const r=$('#asmBody section[aria-label="Rapor"]');if(r&&!r.querySelector('.tojj'))r.insertAdjacentHTML('beforeend',`<a class="btn tojj" href="#jenjang" style="align-self:flex-start">${ico('layers')} Lihat Orbit ${esc(S.prog.assess.cl)}</a>`)}
- else v.innerHTML=tabs+({ring:asmRing,pri:asmPri,eng:asmEng,materi:asmMat,hist:asmHist}[t]||asmRing)();
+ else v.innerHTML=tabs+({ring:asmRing,pri:asmPri,fon:asmFon,eng:asmEng,materi:asmMat,hist:asmHist}[t]||asmRing)();
  v.querySelectorAll('[data-asm]').forEach(b=>b.onclick=()=>{S.asm=b.dataset.asm;render();$('#main').scrollTop=0});
- ({pri:wirePri,eng:wireEng,materi:wireMat}[t]||(()=>{}))(v);
+ ({pri:wirePri,fon:wireFon,eng:wireEng,materi:wireMat}[t]||(()=>{}))(v);
 };
-function asmRing(){const a=S.prog.assess,p=asmLast('pri'),e=asmLast('eng'),k=asmLast('engk'),tq=TAHAP.filter(quizPassed).length;
+function asmRing(){const a=S.prog.assess,p=asmLast('pri'),e=asmLast('eng'),k=asmLast('engk'),tq=TAHAP.filter(T=>T.lv!=='akar'&&quizPassed(T)).length,fd=nilaiFondasi();
  const card=(tab,emo,t,desc,val)=>`<button class="mat" data-asm="${tab}"><span class="mat-e" aria-hidden="true">${emo}</span><span class="mat-t"><b>${t}</b><small>${desc}</small></span>${val?`<span class="pill p-ok">${val}</span>`:''}<span aria-hidden="true">›</span></button>`;
  return head('cek','r','Asesmen','Asesmen','Isi seperlunya, tidak harus sekaligus. Hasil asesmen pribadi dan keaktifan hanya kamu yang bisa lihat. Asesmen keaktifan diadaptasi dari SCI-2 (Chavis dkk., 2008) dan UWES-9, masih tahap uji coba.')+
  `<div class="matlist">${card('kom','🏘️','Level komunitasmu',a?'Hasil terakhir':'10 pertanyaan, sekitar 10 menit',a?esc(lvNm(a.cl)):'')}
- ${card('pri','⭐','Karakter pribadi','30 kebiasaan, sekitar 7 menit',p?Math.round(p.avg*100)+'%':'')}
+ ${card('pri','⭐','Karakter pribadi',p?'Kebiasaan dan Kelas Fondasi':'30 kebiasaan, sekitar 7 menit',p?nilaiPribadi(p.avg,fd.skor)+'/100':'')}
+ ${card('fon','🧭','Kelas Fondasi',fd.tuntas?fd.tuntas+' dari 100 materi tuntas':'Hasil belajarmu masuk ke nilai pribadi',fd.tuntas?fd.skor+'/100':'')}
  ${card('eng','🤝','Keaktifan','Untuk anggota dan pengurus, 4 menit',e?String(e.score):k?Math.round(k.ar*100)+'% aktif':'')}
  ${card('materi','📚','Penerapan materi','Kuis dan cek praktik tiap modul',tq?tq+' lulus':'')}
  ${card('hist','🕘','Riwayat','Hasil asesmenmu sebelumnya','')}</div>
@@ -3820,11 +3828,22 @@ function asmRing(){const a=S.prog.assess,p=asmLast('pri'),e=asmLast('eng'),k=asm
 // ----- Pribadi: 10 karakter -----
 function asmPri(){const d=S.priD=S.priD||ls.get('priD',{}),last=asmLast('pri');const n=Object.keys(d).length;
  return head('star','o','Asesmen pribadi','10 Karakter Pribadi','Sepuluh karakter yang membantu kamu dan komunitasmu bertumbuh. Yang ditanyakan adalah kebiasaan yang bisa diamati dalam 7 hari terakhir, bukan menilai keyakinan. Hasilnya privat, cuma kamu yang lihat.')+
- (last?priResult(last):'')+
+ (last?priNilai(last)+priResult(last):'')+
  `<form class="card stack" id="priF" style="padding:6px 18px 18px"><div class="row between" style="padding-top:12px"><b>${last?'Isi ulang pekan ini':'Isi asesmen'}</b><span class="mono" id="priC">${n}/30</span></div><div class="prog"><i id="priB" style="width:${n/30*100}%"></i></div>
  <span class="small muted">Dalam 7 hari terakhir, berapa hari kamu melakukan ini? Pilih “Tidak berlaku” bila tidak relevan.</span>
  ${MUWA.map(([k,ar,id,emo,its],mi)=>`<fieldset class="mw"><legend><span aria-hidden="true">${emo}</span> <b>${mi+1}. ${esc(ar)}</b> <span class="muted small">· ${esc(id)}</span></legend>${its.map((t,ii)=>`<div class="mwi"><span>${esc(t)}</span><div class="seg4" role="radiogroup" aria-label="${esc(t)}">${[...MUWA_SC,['Tidak berlaku',-1]].map(([l,val])=>`<label><input type="radio" name="p-${k}-${ii}" value="${val}" ${d[k+'-'+ii]===val?'checked':''}><span>${l}</span></label>`).join('')}</div></div>`).join('')}</fieldset>`).join('')}
  <div class="row between"><span class="small muted">Semua karakter sama pentingnya; mulai dari yang paling dekat denganmu.</span><button class="btn primary" id="priS" ${n<30?'disabled':''}>Lihat hasil</button></div></form>`}
+function priNilai(p){const fd=nilaiFondasi(),a=Math.round(p.avg*BOBOT_PRI.biasa),b=poinFondasi(fd.skor),bar=(l,v,m)=>`<div class="bar"><span>${l}</span><span class="t"><i style="width:${v/m*100}%"></i></span><span class="mono">${v}/${m}</span></div>`;
+ return `<section class="card stack" aria-label="Nilai pribadi"><span class="eyebrow">Nilai pribadimu</span><div class="row" style="align-items:baseline;gap:8px"><span class="score">${a+b}</span><span class="muted">/100</span></div>
+ <div class="bars lega">${bar('⭐ Kebiasaan',a,BOBOT_PRI.biasa)}${bar('🧭 Kelas Fondasi',b,BOBOT_PRI.fondasi)}</div>
+ ${infoHTML(CARA_FONDASI)}<button class="btn sm" data-asm="fon" style="align-self:flex-start">Lihat hasil Kelas Fondasi</button></section>`}
+const CARA_FONDASI='Nilai pribadi paling tinggi 100: kebiasaan sampai '+BOBOT_PRI.biasa+' poin dan Kelas Fondasi sampai '+BOBOT_PRI.fondasi+' poin. Di Kelas Fondasi, tiap materi yang tuntas bernilai sampai 1 poin sesuai nilai kuis terbaikmu, lalu totalnya dihitung dari 100 materi. Nilai ini milikmu sendiri dan tidak mengubah level komunitas.';
+function asmFon(){const fd=nilaiFondasi(),p=asmLast('pri'),cur=akarCur();
+ return head('book','o','Asesmen','Kelas Fondasi',CARA_FONDASI)+
+ `<section class="card stack"><div class="row" style="align-items:baseline;gap:8px"><span class="score">${fd.skor}</span><span class="muted">/100</span><span class="pill p-s2">${fd.tuntas} materi tuntas</span></div><span>Menyumbang <b>${poinFondasi(fd.skor)} dari ${BOBOT_PRI.fondasi} poin</b> di nilai pribadimu${p?', sekarang '+nilaiPribadi(p.avg,fd.skor)+'/100':''}.</span>
+ <div class="row">${cur?`<button class="btn primary" id="fonLanjut">${fd.tuntas?'Lanjut':'Mulai'} Materi ${cur.n}</button>`:''}${p?'':'<button class="btn" data-asm="pri">Isi asesmen kebiasaan</button>'}</div></section>
+ <details class="card runbox"><summary><b>Hasil tiap bagian</b></summary><div class="bars lega lip">${fd.unit.map(u=>`<div class="bar"><span>${u.e} ${esc(u.n)}</span><span class="t"><i style="width:${u.skor}%"></i></span><span class="mono">${u.tuntas}/10</span></div>`).join('')}</div></details>`}
+function wireFon(){const b=$('#fonLanjut');if(b)b.onclick=()=>{S.ak={t:akarCur().id,ep:null,quiz:false,mod:null};location.hash='akademi'}}
 function priScore(d){const sc={};MUWA.forEach(([k])=>{const v=[0,1,2].map(i=>d[k+'-'+i]).filter(x=>x!=null&&x>=0);sc[k]=v.length?v.reduce((a,b)=>a+b,0)/(v.length*3):null});
  const vals=Object.values(sc).filter(x=>x!=null);const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
  const focus=MUWA.filter(m=>sc[m[0]]!=null).sort((a,b)=>sc[a[0]]-sc[b[0]]).slice(0,3).map(m=>m[0]);return {sc,avg,focus}}
@@ -3835,7 +3854,7 @@ function priResult(r){const prev=(G().asm.pri||[]).slice(-2,-1)[0];
  <div class="notice"><b>Pilih maksimal 3 fokus.</b> Saran fokus pekan depan: ${r.focus.map(f=>{const m=MUWA.find(x=>x[0]===f);return `<b>${esc(m[1])}</b> (${esc(m[2].toLowerCase())})`}).join(', ')}. Mulai dari satu kebiasaan kecil yang konsisten.</div></section>`}
 function wirePri(v){const f=$('#priF');if(!f)return;const d=S.priD;
  f.onchange=e=>{const m=e.target.name&&e.target.name.match(/^p-(\w+)-(\d)$/);if(!m)return;d[m[1]+'-'+m[2]]=+e.target.value;ls.set('priD',d);const n=Object.keys(d).length;$('#priC').textContent=n+'/30';$('#priB').style.width=n/30*100+'%';$('#priS').disabled=n<30};
- f.onsubmit=e=>{e.preventDefault();const r=priScore(d);asmPush('pri',r);render();$('#main').scrollTo({top:0,behavior:'smooth'})}}
+ f.onsubmit=e=>{e.preventDefault();const r=priScore(d);asmPush('pri',{...r,fd:nilaiFondasi().skor});render();$('#main').scrollTo({top:0,behavior:'smooth'})}}
 // ----- Engagement -----
 function asmEng(){const d=S.engD=S.engD||ls.get('engD',{}),last=asmLast('eng'),lk=asmLast('engk'),n=Object.keys(d).filter(k=>k!=='lad').length;
  return head('kom','o','Asesmen keaktifan','Keaktifan','Dua sisi: seberapa terhubung kamu dengan komunitasmu (diisi tiap anggota), dan seberapa hidup komunitasnya (diisi pengurus dengan angka 90 hari terakhir).')+
@@ -3874,7 +3893,7 @@ function wireMat(v){v.querySelectorAll('[data-tq]').forEach(a=>a.onclick=e=>{e.p
  v.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const [c,m]=b.dataset.pq.split('|');openQuiz(c,m)});
  v.querySelectorAll('[data-mc]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const g=G(),id=f.dataset.mc,first=!g.mcek[id];g.mcek[id]=[...f.querySelectorAll('input')].map(x=>x.checked);if(first)gain(XPR.mcek,0,'Cek penerapan modul');else{saveProg();toast('Tersimpan')}render()})}
 // ----- Riwayat asesmen -----
-function asmHist(){const g=G(),rows=[...(g.komH||[]).map(x=>['🏘️','Asesmen komunitas',x.total+'/30 · '+lvNm(x.cl),x.at]),...((g.asm||{}).pri||[]).map(x=>['⭐','10 Karakter','Rata-rata '+Math.round(x.avg*100)+'%',x.at]),...((g.asm||{}).eng||[]).map(x=>['🤝','Keaktifan anggota',x.score+'/100 · '+x.band,x.at]),...((g.asm||{}).engk||[]).map(x=>['📊','Keaktifan komunitas','Aktif '+(x.ar!=null?Math.round(x.ar*100)+'%':'–'),x.at])].sort((a,b)=>b[3]-a[3]);
+function asmHist(){const g=G(),rows=[...(g.komH||[]).map(x=>['🏘️','Asesmen komunitas',x.total+'/30 · '+lvNm(x.cl),x.at]),...((g.asm||{}).pri||[]).map(x=>['⭐','10 Karakter',x.fd==null?'Kebiasaan '+Math.round(x.avg*100)+'%':'Nilai pribadi '+nilaiPribadi(x.avg,x.fd)+'/100 · Kelas Fondasi '+x.fd+'/100',x.at]),...((g.asm||{}).eng||[]).map(x=>['🤝','Keaktifan anggota',x.score+'/100 · '+x.band,x.at]),...((g.asm||{}).engk||[]).map(x=>['📊','Keaktifan komunitas','Aktif '+(x.ar!=null?Math.round(x.ar*100)+'%':'–'),x.at])].sort((a,b)=>b[3]-a[3]);
  if(!g.komH&&S.prog.assess)rows.push(['🏘️','Asesmen komunitas',S.prog.assess.total+'/30 · '+S.prog.assess.cl,S.prog.assess.at||0]);
  return head('hist','o','Riwayat','Riwayat asesmen','Semua hasil asesmen dari waktu ke waktu. Ulangi asesmen pribadi tiap pekan dan keaktifan tiap kuartal untuk melihat perkembangan.')+
  `<div class="card list">${rows.map(([e,t,s,at])=>`<div class="lesson" style="cursor:default"><span class="th" aria-hidden="true" style="font-size:1.2rem">${e}</span><span style="min-width:0"><b style="display:block">${esc(t)}</b><span class="muted small">${esc(s)}</span></span><span class="small muted">${at?esc(fmtDT(at)):''}</span></div>`).join('')||'<div class="empty" style="padding:20px"><b>Belum ada riwayat</b><span>Mulai dari asesmen mana pun di tab Ringkasan.</span></div>'}</div>
@@ -4903,10 +4922,12 @@ vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
   :`<span class="eyebrow">Selamat</span><h2>100 materi tuntas ${PL_EMO}</h2><p>Kurikulum lengkapnya sekarang terbuka di bawah.</p>`}</div></section>
  <section class="stack pl-units" style="gap:10px">${buka.map(k=>{const [e,u]=AKAR_UNIT[k],ms=AKAR.slice(k*10,k*10+10);
   return `<details class="card runbox" ${cur&&cur.unit===k?'open':''}><summary><b>${e} ${esc(u)}</b><span class="small muted">${ms.filter(tahapDone).length}/10</span></summary><div class="matlist lip">${(prev||all?ms:ms.filter(tahapOpen)).map(card).join('')}${prev||all||ms.every(tahapOpen)?'':'<span class="small muted">🔒 Materi berikutnya terbuka setelah yang ini tuntas.</span>'}</div></details>`}).join('')}
+ ${dn?`<button class="kl-row" id="keNilai"><span><b>Nilai Kelas Fondasi ${nilaiFondasi().skor}/100</b><span class="small muted">Ikut dihitung di asesmen pribadimu</span></span><span aria-hidden="true">›</span></button>`:''}
  ${tutup?`<p class="catatan no-gloss">🔒 ${tutup} bagian lain terbuka berurutan.</p>`:''}
  <details class="card runbox"><summary><b>Cara belajar dan aturan kelas</b></summary><ul class="kp lip"><li>Tonton video sekitar 2 menit, baca materinya, lalu tulis catatanmu.</li><li>Lulus kuis minimal 4 dari 5 untuk membuka materi berikutnya. Yang sudah tuntas bisa diulang.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi atau mencetak, layar berubah gelap. Ketuk untuk kembali.</li><li>Kalau ada yang belum jelas, tanyakan kepada pengajar.</li></ul></details></section>
  ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small pl-cur">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)}<br><span class="muted">Kata kunci: ${T.kw.map(esc).join(' · ')}</span><br><span class="muted">Refleksi: ${esc(T.rf)}</span><br><span class="muted">Praktik: ${esc(T.am)}</span>${T.ref?`<br><span class="muted">Rujukan: ${esc(T.ref)}</span>`:''}</li>`).join('')}</ol></details>`).join('')}</section>`:''}
  ${isAdmin()?`<div class="row" style="gap:8px"><button class="btn sm" id="fdBuka">Ubah isi materi</button>${all?'':`<button class="btn sm" id="akPrev">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`}</div>`:''}`;
+ const kn=$('#keNilai');if(kn)kn.onclick=()=>{S.asm='fon';location.hash='asesmen'};
  const fb=$('#fdBuka');if(fb)fb.onclick=()=>{S.kl={tab:'atur',buka:'fondasi',unit:cur?cur.unit:0};location.hash='kelola'};
  v.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const T=akarOf(b.dataset.pm);if(!T)return;if(!tahapOpen(T)&&!prev){toast('Materi '+T.n+' masih terkunci. Tuntaskan Materi '+(T.n-1)+' dulu ya 🔒');return}
   S.ak={t:T.id,ep:null,quiz:false,mod:null};location.hash='akademi';render();const m=$('#main');if(m)m.scrollTop=0});
