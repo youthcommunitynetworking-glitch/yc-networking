@@ -1,13 +1,21 @@
 # YC Networking
 
-Aplikasi komunitas pemuda: belajar bertahap (Upgrading Community, Kelas Live, Kelas Fondasi), event, circle, ruang ngobrol, XP & rank, dan cek kesehatan komunitas.
+Aplikasi komunitas pemuda: belajar bertahap (Upgrading Community, Rekaman Kelas, Kelas Fondasi), acara, komunitas, obrolan, XP & peringkat, dan asesmen komunitas.
 
-- `index.html` — seluruh aplikasi dalam satu berkas (vanilla JS, tanpa build step). Versi **v26.3**.
+- `index.html` — seluruh aplikasi dalam satu berkas (vanilla JS, tanpa build step). Versi **v26.4** (pratinjau).
 - `patch/v262.py` — skrip patch v26.1 → v26.2 (setiap penggantian dicek jumlah kemunculannya).
 - `uji/` — uji Playwright. Jalankan: `npm i playwright && npx playwright install chromium`, lalu `node uji/monkey.js` (atau skrip lain). Set `APP=file:///path/ke/index.html` bila perlu.
 
 ## Menjalankan
 Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lokal**: data tersimpan di localStorage perangkat itu saja. Saat dibuka sebagai artifact Claude (dengan kapabilitas `db`, `user`, `assets`), data tersimpan di database artifact.
+
+## Perubahan v26.4 (istilah mudah, tanpa dobel)
+- Satu nama untuk satu hal: Jenjang/Klaster/Jalur → **Level**, Cek Kesehatan → **Asesmen**, Kelas Live → **Rekaman Kelas**, Circle/Jelajah → **Komunitas**, Ruang (chat) → **Obrolan**, Event → **Acara**, Rank → **Peringkat**, LP → **Koin**, Feed → **Kabar**, Glosarium → **Kamus istilah**.
+- Bahasa umum: label dan sapaan bernuansa dakwah diganti. Isi materi Kelas Fondasi dan Kelas Kelompok Belajar tidak diubah.
+- Satu halaman Komunitas (Cari komunitas, Kabar, Kreator) dan satu formulir "Daftarkan komunitas". Tautan lama `#circle` dan `#komunitas` diarahkan ke `#jelajah`.
+- Tiap modul punya satu nama di semua halaman; jadwal dan durasi mengikuti PDF.
+- Id internal dan kunci localStorage tidak berubah, jadi data lama tetap terbaca.
+- Uji baru: `uji/alur.js` (alur) dan `uji/tombol.js` (menekan semua tombol, bisa per halaman: `node uji/tombol.js beranda,acara`).
 
 ## Perubahan v26.3 (selaras PDF "Konsep Utuh & Launching 2027")
 - Istilah: "Kelas Serambi" → **Kelas Kelompok Belajar** (lencana "Kelompok Belajar Tuntas"); "Modul Dasar" → **Upgrading Community**; sisa struktur "5 tahap" → 18 pertemuan; glosarium tanpa halaqah/liqa/muwashafat.

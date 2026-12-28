@@ -4,7 +4,7 @@ for(const h of ['beranda','profil','jenjang','akademi']){await p.evaluate(h=>loc
  console.log('#'+h, await p.evaluate(()=>[...document.querySelectorAll('button,a[href],input,select,[role=button]')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return {t:(e.getAttribute('aria-label')||e.innerText||e.tagName).trim().replace(/\s+/g,' ').slice(0,22),w:Math.round(r.width),h:Math.round(r.height)}}).filter(x=>x.w>0&&(x.h<32||x.w<32)).slice(0,10).map(x=>`${x.t}(${x.w}x${x.h})`).join(', ')));}
 // Esc closes modal + focus return
 await p.evaluate(()=>location.hash='acara');await p.waitForTimeout(500);
-const btn=p.getByRole('button',{name:/Bikin event/}).first();await btn.focus();await p.keyboard.press('Enter');await p.waitForTimeout(400);
+const btn=p.getByRole('button',{name:/Bikin acara/}).first();await btn.focus();await p.keyboard.press('Enter');await p.waitForTimeout(400);
 console.log('modal buka:',!!await p.$('#modal .dialog'),'fokus di dalam modal:',await p.evaluate(()=>!!document.activeElement.closest('#modal')));
 for(let i=0;i<30;i++)await p.keyboard.press('Tab');
 console.log('setelah 30x Tab fokus masih di modal (focus trap):',await p.evaluate(()=>!!document.activeElement.closest('#modal')));
