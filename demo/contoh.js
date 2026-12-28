@@ -5,14 +5,14 @@
  const nama={'c-rani':'Rani (contoh)','c-bagas':'Bagas (contoh)','c-sinta':'Sinta (contoh)','c-yoga':'Yoga (contoh)'};
  const kom=(id,by,n,emo,col,cat,kota,prov,d,x)=>Object.assign({id,by,n,emo,col,cat,kota,prov,d,bid:[],basis:'Hybrid',since:'2023',size:'< 100 anggota',kuat:[],butuh:[],logo:'',poster:'',ch:['umum','diskusi','pengumuman'],pub:true,at:kini-20*hari},x);
  const v7spaces=[
-  kom('c-taman-baca','c-rani','Taman Baca Contoh','📚','#0A7D79','Membaca bareng tiap akhir pekan','Bandung','Jawa Barat','Komunitas contoh. Anggota bertemu tiap Sabtu untuk membaca dan bertukar buku.',{kur:[{id:'c-kur1',u:'Sesi 1 · Dasar',t:'Menyiapkan pojok baca (contoh)',jenis:'bacaan',url:'',note:'Daftar perlengkapan dan pembagian tugas.',dur:'15 menit',poin:['Pilih tempat','Bagi jadwal jaga']}]}),
-  kom('c-lari-sore','c-bagas','Lari Sore Contoh','🏃','#C2410C','Lari santai untuk pemula','Surabaya','Jawa Timur','Komunitas contoh. Lari 3 km tiap Rabu sore.',{}),
-  kom('c-kebun-kota','c-sinta','Kebun Kota Contoh','🌿','#15803D','Berkebun di lahan sempit','Yogyakarta','DI Yogyakarta','Komunitas contoh. Belajar menanam sayur di rumah.',{}),
+  kom('c-taman-baca','c-rani','Taman Baca Contoh','📚','#0A7D79','Membaca bareng tiap akhir pekan','Bandung','Jawa Barat','Komunitas contoh. Anggota bertemu tiap pekan untuk membaca dan bertukar buku.',{kur:[{id:'c-kur1',u:'Sesi 1 · Dasar',t:'Menyiapkan pojok baca (contoh)',jenis:'bacaan',url:'',note:'Daftar perlengkapan dan pembagian tugas.',dur:'15 menit',poin:['Pilih tempat','Bagi jadwal jaga']}]}),
+  kom('c-lari-sore','c-bagas','Lari Sore Contoh','🏃','#C2410C','Lari santai untuk pemula','Surabaya','Jawa Timur','Komunitas contoh. Lari 3 km tiap pekan.',{}),
+  kom('c-kebun-kota','c-sinta','Kota Bersih Contoh','♻️','#15803D','Memilah sampah dari rumah','Yogyakarta','DI Yogyakarta','Komunitas contoh. Belajar memilah sampah di rumah.',{}),
   kom('c-kelas-desain','c-yoga','Kelas Desain Contoh','🎨','#6D28D9','Belajar desain dari nol','Online','','Komunitas contoh yang hanya terbuka untuk anggota.',{pub:false})];
  const local={
-  posts:[{id:'c-p1',sp:'c-taman-baca',by:'c-rani',kom:'Taman Baca Contoh',text:'Contoh kabar: Sabtu ini kita tukar buku, bawa satu buku favoritmu ya.',at:kini-3*jam,likes:['c-bagas','c-sinta'],replies:[]},
-   {id:'c-p2',sp:'orbit',by:'c-sinta',kom:'Kebun Kota Contoh',text:'Contoh kabar: panen kangkung pertama kami berhasil. Ada yang mau bibitnya?',at:kini-9*jam,likes:['c-rani'],replies:[]},
-   {id:'c-p3',sp:'c-lari-sore',by:'c-bagas',kom:'Lari Sore Contoh',text:'Contoh kabar: titik kumpul Rabu pindah ke lapangan utama.',at:kini-30*jam,likes:[],replies:[]}],
+  posts:[{id:'c-p1',sp:'c-taman-baca',by:'c-rani',kom:'Taman Baca Contoh',text:'Contoh kabar: Pekan ini kita tukar buku, bawa satu buku favoritmu ya.',at:kini-3*jam,likes:['c-bagas','c-sinta'],replies:[]},
+   {id:'c-p2',sp:'orbit',by:'c-sinta',kom:'Kota Bersih Contoh',text:'Contoh kabar: aksi pilah sampah pertama kami berhasil. Ada yang mau ikut?',at:kini-9*jam,likes:['c-rani'],replies:[]},
+   {id:'c-p3',sp:'c-lari-sore',by:'c-bagas',kom:'Lari Sore Contoh',text:'Contoh kabar: titik kumpul pindah ke lapangan utama.',at:kini-30*jam,likes:[],replies:[]}],
   communities:[],
   recordings:[{id:'c-r1',session:'M1',title:'Rekaman contoh pertemuan 1',url:'https://zoom.us/',segments:[{t:'Pembukaan (contoh)',start:'00:00',end:'10:00',note:'Ringkasan contoh.'},{t:'Isi materi (contoh)',start:'10:00',end:'40:00',note:'Ringkasan contoh.'}],at:kini-5*hari,by:'c-rani'}],
   msgs:{umum:[{id:'c-m1',text:'Halo semua, ini pesan contoh.',kom:'Lari Sore Contoh',by:'c-bagas',at:kini-2*jam},{id:'c-m2',text:'Halo juga! Ini balasan contoh.',kom:'Taman Baca Contoh',by:'c-rani',at:kini-jam}]},

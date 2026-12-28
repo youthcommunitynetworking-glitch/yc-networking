@@ -10,7 +10,7 @@ Aplikasi komunitas pemuda: belajar bertahap (Upgrading Community, Rekaman Kelas,
 Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lokal**: data tersimpan di localStorage perangkat itu saja. Saat dibuka sebagai artifact Claude (dengan kapabilitas `db`, `user`, `assets`), data tersimpan di database artifact.
 
 ## Istilah orbit dan planet
-Level komunitas tampil sebagai **Orbit Awal** (dulu Mikro), **Orbit Tumbuh** (dulu Menengah), dan **Orbit Inti** (dulu Makro). Id internal tetap `mikro`/`menengah`/`makro`; hasil asesmen lama dibaca lewat `lvNm()`. Gambarnya planet SVG (`PLANET`, `orbitLv()`).
+Nama agenda Stage 1 adalah **Orbit** (dulu Upgrading Community). Level komunitas tampil sebagai **Orbit Awal** (dulu Mikro), **Orbit Tumbuh** (dulu Menengah), dan **Orbit Inti** (dulu Makro). Id internal tetap `mikro`/`menengah`/`makro`; hasil asesmen lama dibaca lewat `lvNm()`. Gambarnya planet SVG (`PLANET`, `orbitLv()`).
 Semua acara tanpa tanggal tampil "Coming soon". Pembuat acara (atau admin) mengisinya lewat "Isi tanggal dan poster"; acara program lewat Kelola, yang kini juga menerima poster.
 
 ## Tiga pratinjau per akun

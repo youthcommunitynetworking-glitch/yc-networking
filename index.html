@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>YC Networking</title>
-<meta name="claude:search" content="Aplikasi YC Networking untuk komunitas pemuda: belajar bertahap lewat Upgrading Community, Rekaman Kelas, dan Kelas Fondasi, ikut acara, mengobrol, dan berkenalan dengan komunitas lain. Ada asesmen komunitas, level, XP, peringkat, dan kuis. Nyaman di HP dengan mode terang dan gelap.">
+<meta name="claude:search" content="Aplikasi YC Networking untuk komunitas pemuda: belajar bertahap lewat Orbit, Rekaman Kelas, dan Kelas Fondasi, ikut acara, mengobrol, dan berkenalan dengan komunitas lain. Ada asesmen komunitas, level, XP, peringkat, dan kuis. Nyaman di HP dengan mode terang dan gelap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Carlito:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -1125,7 +1125,7 @@ label.chk{flex-direction:row;font-weight:400}
 
 <script>
 /* ================= DATA PROGRAM v26 · 3 tahap =================
-   Stage 1 Upgrading Community: 18 pertemuan (Orbit Awal 6 · Orbit Tumbuh 6 · Orbit Inti 6)
+   Stage 1 Orbit: 18 pertemuan (Orbit Awal 6 · Orbit Tumbuh 6 · Orbit Inti 6)
    Stage 2 Coaching: 3 sesi · Stage 3 Networking: 3 sesi
    Tanggal acara YC Networking TIDAK ditulis di sini, karena siapa pun bisa membaca kode halaman.
    Pengelola mengisinya di menu Kelola; selama kosong, semua halaman menampilkan "Coming soon". */
@@ -1166,14 +1166,14 @@ const EVENTS=[
 /* yang belum bertanggal selalu di belakang, urut sesuai program */
 const urutTgl=(a,b)=>(a.d||'9').localeCompare(b.d||'9')||(a.o||0)-(b.o||0);
 const STT={pre:'pra',s1:'s1',s2:'s2',s3:'s3',boot:'boot'};
-const STAGE={pre:'Persiapan',s1:'Stage 1 · Upgrading Community',s2:'Stage 2 · Coaching',s3:'Stage 3 · Networking',boot:'Launching'};
+const STAGE={pre:'Persiapan',s1:'Stage 1 · Orbit',s2:'Stage 2 · Coaching',s3:'Stage 3 · Networking',boot:'Launching'};
 const COURSES=[
  {id:'orientasi',t:'Orientasi YC Networking',sub:'Mulai di sini · 4 materi singkat · bisa dibaca tanpa video',cv:'c0'},
- {id:'webinar',t:'Upgrading Community',sub:'Stage 1 · 18 pertemuan',cv:'',sessions:MODULES},
+ {id:'webinar',t:'Orbit',sub:'Stage 1 · 18 pertemuan',cv:'',sessions:MODULES},
  {id:'clinic',t:'Coaching',sub:'Stage 2 · 3 sesi',cv:'c2',sessions:CLINICS},
  {id:'inti',t:'Networking',sub:'Stage 3 · 3 sesi',cv:'c3',sessions:INTI}];
 const ORIENT=[
- {t:'Kenalan dengan menu aplikasi',min:3,body:'YC Networking punya beberapa menu. Beranda berisi langkah berikutnya dan peta komunitas. Upgrading Community berisi 18 pertemuan belajar untuk level Orbit Awal, Orbit Tumbuh, dan Orbit Inti. Rekaman Kelas berisi rekaman sesi. Acara berisi jadwal, tombol Hadir atau Tidak hadir, tautan Zoom, dan pengingat. Obrolan adalah tempat mengobrol per topik. Komunitas adalah tempat mencari, mengikuti, dan mendaftarkan komunitas. Asesmen berisi 10 pertanyaan untuk tahu level komunitasmu.'},
+ {t:'Kenalan dengan menu aplikasi',min:3,body:'YC Networking punya beberapa menu. Beranda berisi langkah berikutnya dan peta komunitas. Orbit berisi 18 pertemuan belajar untuk level Orbit Awal, Orbit Tumbuh, dan Orbit Inti. Rekaman Kelas berisi rekaman sesi. Acara berisi jadwal, tombol Hadir atau Tidak hadir, tautan Zoom, dan pengingat. Obrolan adalah tempat mengobrol per topik. Komunitas adalah tempat mencari, mengikuti, dan mendaftarkan komunitas. Asesmen berisi 10 pertanyaan untuk tahu level komunitasmu.'},
  {t:'Alur ikut sesi: daftar, tautan Zoom, lalu rekaman',min:3,body:'Buka Acara, pilih sesi, lalu tekan Hadir. Setelah itu tautan Zoom muncul di kartu acara begitu panitia memasangnya, beserta tombol tambah ke kalender. Setelah sesi selesai, rekamannya terbit di Rekaman Kelas. Rekaman dibagi menjadi beberapa bagian pendek agar mudah diikuti dan diulang.'},
  {t:'Belajar per bagian dan mengerjakan kuis akhir',min:3,body:'Setiap bagian punya judul, menit mulai dan selesai, serta ringkasan teks yang bisa dibaca tanpa memutar video. Tandai bagian selesai untuk menambah kemajuan. Kuis awal bisa dikerjakan sebelum menonton. Kuis akhir terbuka setelah semua bagian selesai, atau setelah sesi berlangsung bila kamu hadir langsung. Tidak ada batas waktu, dan kamu boleh mengulang.'},
  {t:'Etika mengobrol, privasi, dan aksesibilitas',min:2,body:'Satu pesan satu gagasan, saling menghormati, dan jangan membagikan data pribadi anggota. Wajah, kutipan, dan cerita komunitas lain dipublikasikan hanya dengan izin. Lewat tombol Aksesibilitas kamu bisa memperbesar teks, menyalakan kontras tinggi, melonggarkan spasi baca, dan mematikan animasi.'}];
@@ -1194,10 +1194,10 @@ const COMMUNITIES=[
  {n:'Teman Belajar',w:'Yogyakarta, DI Yogyakarta',b:'Basis offline',r:'Contoh basis offline',by:''}];
 const CHANNELS=[
  {id:'umum',n:'Umum',e:'💬',d:'Sapa semua komunitas'},{id:'kenalan',n:'Kenalan',e:'👋',d:'Perkenalkan komunitasmu'},
- {id:'stage-1',n:'Upgrading Community',e:'🎥',d:'Diskusi materi & tugas'},{id:'stage-2',n:'Coaching',e:'🧭',d:'Kasus & tugas 30 hari'},
+ {id:'stage-1',n:'Orbit',e:'🎥',d:'Diskusi materi & tugas'},{id:'stage-2',n:'Coaching',e:'🧭',d:'Kasus & tugas 30 hari'},
  {id:'circle',n:'Kelompok kecil',e:'🤝',d:'Obrolan kelompok 5–6 komunitas'},{id:'stage-3',n:'Networking',e:'⭐',d:'Kolaborasi antarkomunitas'},
  {id:'tanya',n:'Tanya Panitia',e:'❓',d:'Pertanyaan teknis & akses'}];
-const SPACES={umum:'Umum','stage-1':'Stage 1 · Upgrading','stage-2':'Stage 2 · Coaching','stage-3':'Stage 3 · Networking',kolab:'Ide kolaborasi'};
+const SPACES={umum:'Umum','stage-1':'Stage 1 · Orbit','stage-2':'Stage 2 · Coaching','stage-3':'Stage 3 · Networking',kolab:'Ide kolaborasi'};
 const RUBRIC=[
  ['Usia komunitas',['< 1 tahun','1–3 tahun','> 3 tahun']],
  ['Anggota terdaftar',['< 100','100–1.000','> 1.000']],
@@ -1226,7 +1226,7 @@ const daysTo=s=>!s?Infinity:Math.round((pd(s)-today())/864e5);
 const jamOf=e=>e.d&&e.s?' · '+e.s+(e.e?'–'+e.e:'')+' WIB':'';
 const isZoom=e=>/zoom/i.test(e.place||'');
 const hn=d=>d===0?'Hari ini':d===1?'Besok':'H-'+d;
-function ago(ts){if(!ts)return'';const s=(Date.now()-ts)/1000;if(s<60)return'baru saja';if(s<3600)return Math.floor(s/60)+' mnt';if(s<86400)return Math.floor(s/3600)+' jam';const x=new Date(ts);return x.getDate()+' '+BULAN[x.getMonth()]}
+function ago(ts){if(!ts)return'';const s=(Date.now()-ts)/1000;if(s<60)return'baru saja';if(s<3600)return Math.floor(s/60)+' mnt';if(s<86400)return Math.floor(s/3600)+' jam';if(s<604800)return Math.floor(s/86400)+' hari lalu';const x=new Date(ts);return x.getDate()+' '+BULAN[x.getMonth()]}
 const initials=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function avCls(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return ['','g','k'][Math.abs(h)%3]}
 /* Pratinjau per akun (demo/): window.YCN_DEMO = {role, isi}. Tanpa itu, semua baris DEMO di bawah tidak berpengaruh. */
@@ -1263,7 +1263,7 @@ const P={gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8
  cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3v-4.2M21.5 9.5v5"/>',
  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-const ROUTES=[['beranda','Beranda','home'],['akademi','Upgrading Community','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Pembicara','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap'],['kelola','Kelola','gear']];
+const ROUTES=[['beranda','Beranda','home'],['akademi','Orbit','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Pembicara','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap'],['kelola','Kelola','gear']];
 
 /* ================= STATE ================= */
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
@@ -1331,7 +1331,7 @@ function courseProgress(id){
  c.sessions.forEach(s=>S.recordings.filter(r=>r.session===s.c).forEach(r=>(r.segments||[]).forEach((_,i)=>{n++;if(S.prog.done[r.id+':'+i])d++})));
  return {d,n};
 }
-/* 18 modul Upgrading Community, hitungan yang sama di semua halaman */
+/* 18 modul Orbit, hitungan yang sama di semua halaman */
 const CD_ALL=()=>TAHAP.filter(T=>JLV.some(l=>l.id===T.lv));
 function renderRail(){
  const ne=nextEvent(),a=S.prog.assess,up=upcomingGoing(14);
@@ -1400,7 +1400,7 @@ function vKelas(v){
  const k=S.k;
  if(k.lesson)return vLesson(v);
  if(k.course)return vCourse(v);
- v.innerHTML=head('kelas','','Rekaman Kelas','Rekaman Kelas','Rekaman sesi Upgrading Community, Coaching, dan Networking yang dipotong per bagian beberapa menit, plus lembar kerja dan kuis akhir. Semua ada ringkasan teksnya, jadi bisa dipelajari tanpa muter video.')+
+ v.innerHTML=head('kelas','','Rekaman Kelas','Rekaman Kelas','Rekaman sesi Orbit, Coaching, dan Networking yang dipotong per bagian beberapa menit, plus lembar kerja dan kuis akhir. Semua ada ringkasan teksnya, jadi bisa dipelajari tanpa muter video.')+
  `<div class="grid2">${COURSES.map(c=>{const p=courseProgress(c.id);return `<button class="card ccard" data-c="${c.id}"><div class="cover ${c.cv}">${coverSVG()}<b>${esc(c.t)}</b></div><div class="cbody"><span class="muted small">${esc(c.sub)}</span><div class="row between small"><span>${p.n?`${p.d} dari ${p.n} ${c.id==='orientasi'?'materi':'segmen'} selesai`:'Rekaman mulai terbit setelah sesi pertama'}</span><span class="mono">${p.n?Math.round(p.d/p.n*100):0}%</span></div><div class="prog"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div></div></button>`}).join('')}</div>
  ${isAdmin()?`<div class="notice row between"><span><b>Pengelola:</b> tambahkan rekaman Zoom dan bagi menjadi bagian per menit.</span><button class="btn sm primary" id="addRec">+ Tambah rekaman</button></div>`:''}`;
  v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.k={course:b.dataset.c,lesson:null};render();$('#main').scrollTop=0});
@@ -1674,7 +1674,7 @@ function resultHTML(a){
 const GLOSS=[
  // [id, istilah, kategori, definisi, pola teks yang otomatis bisa diketuk]
  ['pra','Persiapan','Program','Rangkaian sebelum program dimulai: Listening Session, FGD, dan pre-launch.',['pre-launch','Pre-launch']],
- ['akademi','Upgrading Community','Program','Nama program belajarnya. Isinya 3 stage: belajar (Stage 1), Coaching (Stage 2), dan Networking (Stage 3). Di aplikasi, menu ini berisi 18 modul Stage 1.',['Upgrading Community']],
+ ['akademi','Orbit','Program','Nama program belajarnya. Isinya 3 stage: belajar (Stage 1), Coaching (Stage 2), dan Networking (Stage 3). Di aplikasi, menu ini berisi 18 modul Stage 1.',[]],
  ['s1','Stage 1 · Belajar','Program','Tahap pertama untuk semua komunitas: 18 pertemuan lewat Zoom dalam tiga level, yaitu Orbit Awal, Orbit Tumbuh, dan Orbit Inti. Tiap level 6 pertemuan. Tanggalnya diumumkan di menu Acara.',['Stage 1']],
  ['s2','Stage 2 · Coaching','Program','Pendampingan kelompok kecil untuk komunitas yang rutin hadir di Stage 1: 3 sesi untuk menggarap rencana aksi 90 hari. Syarat masih usulan (hadir minimal 4 dari 6 pertemuan) dan diumumkan panitia.',['Stage 2']],
  ['s3','Stage 3 · Networking','Program','Tahap bertemu dan bekerja sama antarkomunitas: 3 sesi. Komunitas dari kota dan minat berbeda menyusun proyek bersama dan dikenalkan ke mitra. Syaratnya diumumkan panitia.',['Stage 3']],
@@ -1723,7 +1723,7 @@ const GPAT=GLOSS.flatMap(g=>g[4].map(x=>[x,g[0]])).sort((a,b)=>b[0].length-a[0].
 const GMAP=Object.fromEntries(GPAT);
 const GRE=new RegExp('(^|[^\\p{L}\\p{N}])('+GPAT.map(x=>x[0].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','u');
 const GSKIP='summary,a,button,label,legend,textarea,input,select,option,h1,h2,h3,.eyebrow,.big,script,style,svg,.term,[data-term],.q,.opts,.msgs,.post:not(.pin) .txt,.mono,.code,.pill,#gpop,.compose,.chans,.seg,.gl-list,.mtop,.no-gloss,.ladder,.cover';
-ORIENT[0].body+=' Komunitas baru sebaiknya mulai dari Upgrading Community level Orbit Awal (#1–#6), lalu lanjut ke Rekaman Kelas. Kata yang bergaris titik bisa diketuk untuk melihat artinya, dan semua istilah terkumpul di Kamus istilah.';
+ORIENT[0].body+=' Komunitas baru sebaiknya mulai dari Orbit Awal (#1–#6), lalu lanjut ke Rekaman Kelas. Kata yang bergaris titik bisa diketuk untuk melihat artinya, dan semua istilah terkumpul di Kamus istilah.';
 function glossify(root){
  if(!root)return;const seen=new Set();
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const pe=n.parentElement;if(!pe||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;return pe.closest(GSKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
@@ -1774,7 +1774,7 @@ function vGlosarium(v){
 /* ================= PANDUAN SINGKAT & MULAI DI SINI ================= */
 const TOUR=[
  ['Selamat datang di YC Networking','Satu tempat belajar dan berkenalan untuk komunitas pemuda. Panduan ini 5 langkah, kurang dari semenit. Gas!','home'],
- ['Upgrading Community: selesaikan modul, naik peringkat','Komunitas mulai dari Upgrading Community: 18 modul untuk 3 level, tiap modul punya video 2–3 menit, bacaan, lembar kerja, dan kuis. Konfirmasi paham, lulus kuis, pertemuan tercatat tuntas. Tiap langkah dapet XP buat naik peringkat 🏅','cap'],
+ ['Orbit: selesaikan modul, naik peringkat','Komunitas mulai dari Orbit: 18 modul untuk 3 level, tiap modul punya video 2–3 menit, bacaan, lembar kerja, dan kuis. Konfirmasi paham, lulus kuis, pertemuan tercatat tuntas. Tiap langkah dapet XP buat naik peringkat 🏅','cap'],
  ['Komunitas & Acara','Cari komunitas dan kreator lain di menu Komunitas, gabung atau ikuti, lalu ajak kolaborasi. Di Acara, tekan <b>Hadir</b>; bikin acara sendiri atau ikut acara program; link Zoom dan rekamannya nyambung ke Rekaman Kelas.','kom'],
  ['Kata bergaris titik bisa diketuk','Istilah seperti <span class="term" data-term="klaster">level</span> atau <span class="term" data-term="h">H+2</span> punya arti singkat. Ketuk untuk membaca, atau buka Kamus istilah kapan saja.','book'],
  ['Nyaman untuk semua','Perbesar teks, nyalakan kontras tinggi, atau hentikan animasi lewat tombol Aksesibilitas. Semua fitur bisa dipakai dengan keyboard dan pembaca layar.','access']];
@@ -1788,7 +1788,7 @@ function openTour(i){ls.set('tour',1);const [t,d,ic]=TOUR[i];
 function ladderHTML(){
  const nextOf=arr=>arr.map(m=>evOf(m.c)).filter(Boolean).find(e=>daysTo(e.d)>=0);
  const st=[
-  {k:'s1',n:'Stage 1',t:'Upgrading Community',d:'18 pertemuan',x:'Tiga level: Orbit Awal, Orbit Tumbuh, dan Orbit Inti. Tiap level 6 pertemuan lewat Zoom.',arr:MODULES},
+  {k:'s1',n:'Stage 1',t:'Orbit',d:'18 pertemuan',x:'Tiga level: Orbit Awal, Orbit Tumbuh, dan Orbit Inti. Tiap level 6 pertemuan lewat Zoom.',arr:MODULES},
   {k:'s2',n:'Stage 2',t:'Coaching',d:'3 sesi',x:'Coaching kelompok kecil per level untuk komunitas yang rutin hadir dan loyal: menggarap rencana aksi 90 hari.',arr:CLINICS},
   {k:'s3',n:'Stage 3',t:'Networking',d:'3 sesi',x:'Mempertemukan komunitas lintas kota dan minat, membentuk proyek kolaborasi, dan membuka akses ke mitra.',arr:INTI}];
  return `<section class="stack" aria-label="Tiga tahap program"><div class="row between"><div><span class="eyebrow">Perjalanan program</span><h2 style="margin-top:2px">3 tahap, satu per satu</h2></div><a class="btn sm" href="#acara">Semua acara ›</a></div>
@@ -1831,13 +1831,13 @@ const ILUS={
   ${tx(160,215,'Aa',{s:40,a:'start',ff:'Georgia'})}${tx(250,200,'Judul: Serif tebal',{s:15,a:'start'})}${tx(250,224,'Teks: Sans-serif',{s:15,a:'start',b:false})}${tx(300,280,'✓ benar   ✗ ditarik · warna diganti',{s:14,f:IC.mut})}`,undefined,'Brand guide mini'),
  ladder:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.tealS}"/>${['Anggota baru','Aktif','Relawan','Koordinator','Pengurus inti'].map((t,i)=>{const x=50+i*104,y=270-i*48;return `<rect x="${x}" y="${y}" width="104" height="${340-y-30}" fill="${[IC.lav,'#9FD6D2',IC.teal,IC.indigo,IC.navy][i]}"/>${tx(x+52,y+28,t,{s:14,f:i>1?IC.w:IC.ink})}`}).join('')}<text x="560" y="60" text-anchor="end" font-size="40">🧗</text>`,undefined,'Tangga anggota'),
  twocircle:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.w}"/><circle cx="230" cy="170" r="120" fill="${IC.teal}" opacity=".85"/><circle cx="370" cy="170" r="120" fill="${IC.orange}" opacity=".85"/>${tx(170,160,'DEVELOP',{s:20,f:IC.w})}${tx(170,185,'ilmu · skill · karakter',{s:13,f:IC.w,b:false})}${tx(430,160,'EMPOWER',{s:20,f:IC.navy})}${tx(430,185,'peran · kepercayaan',{s:13,f:IC.navy,b:false})}${tx(300,175,'Tumbuh',{s:18,f:IC.navy})}`,undefined,'Develop dan empower'),
- grow:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.gold}"/>${[['📚','Kelas rutin'],['👥','Mentoring'],['🛠️','Praktik nyata'],['🔁','Umpan balik']].map(([e,t],i)=>{const a=i*Math.PI/2-Math.PI/2,x=300+150*Math.cos(a),y=170+95*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="44" fill="${IC.w}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="28">${e}</text>${tx(x+(Math.abs(Math.cos(a))>0.5?(Math.cos(a)>0?54:-54):56),y+6,t,{s:15,a:Math.cos(a)<-0.5?'end':'start'})}`}).join('')}<circle cx="300" cy="170" r="40" fill="${IC.teal}"/><text x="300" y="182" text-anchor="middle" font-size="32">🌱</text>`,undefined,'Siklus pengembangan anggota'),
+ grow:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.gold}"/>${[['📚','Kelas rutin'],['👥','Mentoring'],['🛠️','Praktik nyata'],['🔁','Umpan balik']].map(([e,t],i)=>{const a=i*Math.PI/2-Math.PI/2,x=300+150*Math.cos(a),y=170+95*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="44" fill="${IC.w}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="28">${e}</text>${tx(x+(Math.abs(Math.cos(a))>0.5?(Math.cos(a)>0?54:-54):56),y+6,t,{s:15,a:Math.cos(a)<-0.5?'end':'start'})}`}).join('')}<circle cx="300" cy="170" r="40" fill="${IC.teal}"/><text x="300" y="182" text-anchor="middle" font-size="32">✨</text>`,undefined,'Siklus pengembangan anggota'),
  internal:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.navy}"/><path d="M180 200 L300 100 L420 200 L420 290 L180 290 Z" fill="${IC.teal}"/><rect x="270" y="220" width="60" height="70" rx="6" fill="${IC.navy}"/>${[[215,250],[385,250]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="${IC.orange}"/>`).join('')}${['📚','🤝','🗓️','🎉'].map((e,i)=>`<text x="${120+i*120}" y="70" text-anchor="middle" font-size="34">${e}</text>`).join('')}${tx(300,325,'Merawat anggota dari dalam',{s:14,f:IC.lav})}`,undefined,'Program internal'),
  '5w1h':()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.w}"/>${[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3-Math.PI/2;return `<line x1="300" y1="170" x2="${300+190*Math.cos(a)}" y2="${170+120*Math.sin(a)}" stroke="${IC.lav}" stroke-width="2"/>`}).join('')}<circle cx="300" cy="170" r="54" fill="${IC.navy}"/>${tx(300,165,'Program',{f:IC.w,s:15})}${tx(300,186,'kamu',{f:IC.w,s:15})}${[['What','apa'],['Why','kenapa'],['Who','siapa'],['When','kapan'],['Where','di mana'],['How','bagaimana']].map(([t,d],i)=>{const a=i*Math.PI/3-Math.PI/2,x=300+190*Math.cos(a),y=170+120*Math.sin(a);return `<rect x="${x-58}" y="${y-24}" width="116" height="48" rx="24" fill="${[IC.teal,IC.orange,IC.indigo,IC.red,IC.teal,IC.orange][i]}"/>${tx(x,y-2,t,{s:15,f:IC.w})}${tx(x,y+15,d,{s:12,f:IC.w,b:false})}`}).join('')}`,undefined,'Rumus 5W1H'),
  rundown:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.tint}"/>${[['Pembukaan',10,IC.lav],['Materi',35,IC.teal],['Diskusi kelompok',25,IC.orange],['Tanya jawab',15,IC.indigo],['Penutup',5,IC.red]].reduce((a,[t,m,c])=>{const w=m*5.6;a.s+=`<rect x="${a.x}" y="120" width="${w-4}" height="80" rx="10" fill="${c}"/>${tx(a.x+w/2-2,152,m+"'",{s:18,f:IC.w})}${w>70?tx(a.x+w/2-2,176,t,{s:12,f:IC.w,b:false}):''}`;a.x+=w;return a},{x:20,s:''}).s}${tx(300,250,'Rundown diskusi 90 menit · satu bagian, satu PIC',{s:16,f:IC.mut})}`,undefined,'Contoh rundown'),
  calendar:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.w}"/><rect x="60" y="40" width="480" height="260" rx="16" fill="${IC.tint}"/><rect x="60" y="40" width="480" height="44" rx="16" fill="${IC.navy}"/>${tx(300,68,'KALENDER',{s:14,f:IC.w})}
   ${Array.from({length:28},(_,i)=>{const x=72+(i%7)*66,y=96+Math.floor(i/7)*50,c=[1,8,15,22].includes(i)?IC.teal:[3,17].includes(i)?IC.orange:i===12?IC.red:IC.w;return `<rect x="${x}" y="${y}" width="58" height="42" rx="8" fill="${c}"/>${tx(x+12,y+18,i+1,{s:11,a:'start',f:c===IC.w?IC.mut:IC.w})}`}).join('')}`,undefined,'Kalender program'),
- external:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.tealS}"/><circle cx="300" cy="170" r="110" fill="${IC.w}"/><path d="M220 140 Q300 60 380 140 Q420 200 340 230 Q280 250 240 215 Q195 185 220 140Z" fill="#9FD6D2"/>${['🏫','🕌','🏘️','🌳','👧'].map((e,i)=>{const a=i*2*Math.PI/5-Math.PI/2;return `<text x="${300+150*Math.cos(a)}" y="${180+130*Math.sin(a)}" text-anchor="middle" font-size="32">${e}</text>`}).join('')}<text x="300" y="185" text-anchor="middle" font-size="44">🤝</text>`,undefined,'Program eksternal untuk masyarakat'),
+ external:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.tealS}"/><circle cx="300" cy="170" r="110" fill="${IC.w}"/><path d="M220 140 Q300 60 380 140 Q420 200 340 230 Q280 250 240 215 Q195 185 220 140Z" fill="#9FD6D2"/>${['🏫','🕌','🏘️','🏡','👧'].map((e,i)=>{const a=i*2*Math.PI/5-Math.PI/2;return `<text x="${300+150*Math.cos(a)}" y="${180+130*Math.sin(a)}" text-anchor="middle" font-size="32">${e}</text>`}).join('')}<text x="300" y="185" text-anchor="middle" font-size="44">🤝</text>`,undefined,'Program eksternal untuk masyarakat'),
  map:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.gold}"/><rect x="60" y="50" width="300" height="240" rx="12" fill="${IC.w}"/>${[[110,110],[250,90],[180,200],[300,230]].map(([x,y],i)=>`<path d="M${x} ${y} c-12 -20 -12 -34 0 -40 c12 6 12 20 0 40z" fill="${[IC.red,IC.teal,IC.orange,IC.indigo][i]}"/>`).join('')}<path d="M80 260 Q170 150 340 150" stroke="${IC.lav}" stroke-width="4" fill="none"/>
   ${['Amati','Ngobrol warga','Cek data','Pilih 1 masalah'].map((t,i)=>`<circle cx="410" cy="${85+i*55}" r="14" fill="${IC.teal}"/>${tx(410,90+i*55,i+1,{s:13,f:IC.w})}${tx(435,91+i*55,t,{s:16,a:'start'})}`).join('')}`,undefined,'Memetakan masalah'),
  impact:()=>sv(`<rect width="600" height="340" rx="24" fill="${IC.w}"/>${[['Masalah',IC.red,'anak sulit membaca'],['Kegiatan',IC.orange,'kelas baca 2×/minggu'],['Hasil',IC.teal,'25 anak ikut'],['Perubahan',IC.navy,'70% naik level']].map(([t,c,d],i)=>{const x=20+i*145;return `<path d="M${x} 110 L${x+125} 110 L${x+145} 170 L${x+125} 230 L${x} 230 L${x+20} 170 Z" fill="${c}"/>${tx(x+75,165,t,{s:17,f:IC.w})}${tx(x+75,262,d,{s:13,b:false,f:IC.mut})}`}).join('')}${tx(300,70,'Alur dampak',{s:20})}`,undefined,'Alur dampak'),
@@ -2126,7 +2126,7 @@ const TAHAP=[
     ['✅','Rangkuman','Form sederhana dan aman, hubungi cepat, orientasi, teman pendamping, pantau keaktifan 3 bulan.']],
     'Susun alur sambut anggota baru dari hari daftar sampai hari ke-30.'],
    ['islam','','Mulai dari orang terdekat','Lingkaran kecil dulu, baru melebar.',[
-    ['🌱','Lingkaran pertama','Banyak gerakan besar dimulai dari beberapa orang yang saling percaya: keluarga, sahabat, dan teman dekat.'],
+    ['⭕','Lingkaran pertama','Banyak gerakan besar dimulai dari beberapa orang yang saling percaya: keluarga, sahabat, dan teman dekat.'],
     ['🔗','Teman mengajak teman','Orang yang sudah percaya kepadamu akan mengajak orang yang percaya kepada mereka. Ajakan menyebar lewat hubungan, bukan lewat poster saja.'],
     ['🏠','Tempat berkumpul','Siapkan satu tempat dan waktu yang tetap untuk berkumpul dan belajar. Tempat yang nyaman membuat orang mau datang lagi.'],
     ['✅','Rangkuman','Mulai dari orang terdekat, siapkan tempat berkumpul, lalu biarkan mereka ikut mengajak.']],
@@ -2135,7 +2135,7 @@ const TAHAP=[
     ['🕊️','Nada yang ramah','Orang lebih mau mendengar ajakan yang ramah. Nada yang memaksa atau menghakimi membuat mereka menjauh.'],
     ['🚪','Permudah langkah pertama','Buat langkah pertama semudah mungkin: datang sekali, duduk, dan kenalan. Komitmen besar bisa dibicarakan belakangan.'],
     ['🎉','Tunjukkan sisi menyenangkan','Ceritakan hal seru dan manfaat yang benar-benar didapat anggota, bukan daftar aturan.'],
-    ['🌿','Hormati yang belum siap','Kalau ada yang belum mau ikut, tetap berteman baik. Pintu yang terbuka lebih kuat daripada dorongan.'],
+    ['🤲','Hormati yang belum siap','Kalau ada yang belum mau ikut, tetap berteman baik. Pintu yang terbuka lebih kuat daripada dorongan.'],
     ['✅','Rangkuman','Ajak dengan ramah, permudah langkah pertama, dan hormati pilihan orang.']],
     'Ubah satu kalimat ajakanmu jadi lebih ramah, lalu kirim ke satu teman.','']],
   quiz:[
@@ -2151,7 +2151,7 @@ const TAHAP=[
   out:'Peta talenta anggota + rencana pengembangan 3 bulan',
   clips:[
    ['org','CD3','Develop vs empower','Dua kata yang sering ketuker, padahal beda.',[
-    ['🌱','Develop','Developing artinya menumbuhkan kemampuan anggota: ilmu, skill, dan karakter. Komunitas jadi sekolah kecil untuk anggotanya.'],
+    ['🔧','Develop','Developing artinya menumbuhkan kemampuan anggota: ilmu, skill, dan karakter. Komunitas jadi sekolah kecil untuk anggotanya.'],
     ['⚡','Empower','Empowering artinya memberi kepercayaan dan ruang: anggota diberi peran, boleh mengambil keputusan, dan didukung saat mencoba.'],
     ['🔄','Butuh dua-duanya','Belajar tanpa diberi peran bikin bosan. Diberi peran tanpa dibekali bikin stres. Komunitas yang sehat melakukan keduanya.'],
     ['🪜','Tangga anggota','Bayangkan tangga: anggota baru → aktif → relawan → koordinator → pengurus inti. Tugasmu membantu orang naik satu anak tangga.'],
@@ -2187,7 +2187,7 @@ const TAHAP=[
    ['islam','','Semua memimpin, semua belajar','Tumbuh itu kebiasaan, bukan kebetulan.',[
     ['👑','Memimpin bagian sendiri','Setiap anggota adalah pemimpin untuk bagiannya dan bertanggung jawab atas hasilnya, sekecil apa pun tugasnya.'],
     ['📚','Belajar terus','Sisihkan waktu belajar yang rutin. Satu bacaan pendek tiap pekan sudah cukup untuk mulai.'],
-    ['🌱','Sedikit tapi rutin','Kebiasaan kecil yang rutin lebih kuat daripada semangat besar yang cuma sekali.'],
+    ['🔁','Sedikit tapi rutin','Kebiasaan kecil yang rutin lebih kuat daripada semangat besar yang cuma sekali.'],
     ['⚖️','Sesuai kemampuan','Bagi peran sesuai kemampuan dan waktu tiap orang, supaya tidak ada yang kewalahan.'],
     ['✅','Rangkuman','Pegang bagianmu, belajar rutin, dan bagi peran sesuai kemampuan.']],
     'Pilih satu kebiasaan belajar 10 menit dan jalankan selama 7 hari.','']],
@@ -2252,7 +2252,7 @@ const TAHAP=[
    ['islam','','Jadi komunitas yang bermanfaat','Kenapa program untuk orang luar itu penting.',[
     ['🌟','Manfaat jadi ukuran','Ukuran komunitas yang baik adalah manfaatnya bagi orang lain, bukan hanya jumlah anggotanya.'],
     ['🤝','Kerja sama untuk hal baik','Gandeng siapa saja yang tujuannya baik, dan tolak kerja sama yang merugikan orang.'],
-    ['🌾','Bantuan kecil yang berlipat','Bantuan kecil yang tepat sasaran bisa berlipat, misalnya satu kelas belajar yang melahirkan pengajar baru.'],
+    ['🎁','Bantuan kecil yang berlipat','Bantuan kecil yang tepat sasaran bisa berlipat, misalnya satu kelas belajar yang melahirkan pengajar baru.'],
     ['🧾','Catat dengan jujur','Catat setiap bantuan dan pengeluaran supaya adil dan bisa diperiksa siapa saja.'],
     ['✅','Rangkuman','Cari manfaat nyata, gandeng yang sejalan, dan catat dengan jujur.']],
     'Tanya satu warga sekitar: masalah apa yang paling ingin mereka selesaikan?','']],
@@ -2511,7 +2511,7 @@ function vQuizT(v,T){
   qhPush('tahap','Kuis '+tLbl(T)+' · '+T.t,T.quiz.map((q,qi)=>[q[0],q[1],+f['q'+qi].value,q[2],q[3]]),'T:'+T.id);f.querySelectorAll('input').forEach(x=>x.disabled=true);f.querySelector('button').remove();
   const g=G(),prev=g.quiz[T.id]||{best:0,n:0},firstPass=sc>=4&&prev.best<4;g.quiz[T.id]={best:Math.max(prev.best,sc),n:prev.n+1,at:Date.now()};
   const nxT=tNext(T);
-  $('#tqRes').innerHTML=`<div class="card stack result ${sc>=4?'pass':'fail'}" tabindex="-1" id="tqR"><span class="eyebrow">Hasil</span><h2>${sc}/5 · ${sc>=4?'Lulus! 🎉':'Belum lulus, coba lagi ya 💪'}</h2><p class="muted" style="margin:0">${sc>=4?(nxT?`${tLbl(nxT)} “${esc(nxT.t)}” sekarang kebuka.`:(T.lv==='akar'?'Selamat, 100 materi tuntas. Kurikulum lengkap Kelas Fondasi sekarang terbuka 🌳':T.lv==='serambi'?tLbl(T)+' tuntas. Sekarang bawa bahan diskusinya ke pertemuan komunitas 💬':T.lv?tLbl(T)+' tuntas. Lanjut ke Upgrading Community buat praktiknya 🚀':'Semua modul tuntas. Komunitasmu siap lanjut 🎓')):'Baca lagi pembahasan di atas, terus ulangi kuisnya.'}</p><div class="row">${sc>=4?(nxT?`<button class="btn primary" id="goNext">Buka ${tLbl(nxT)}</button>`:(T.lv?'<a class="btn primary" href="#jenjang">Ke Upgrading Community</a>':'<a class="btn primary" href="#kelas">Ke Rekaman Kelas</a>')):'<button class="btn primary" id="again">Ulangi kuis</button>'}<button class="btn" id="toMap">Lihat semua modul</button></div></div>`;
+  $('#tqRes').innerHTML=`<div class="card stack result ${sc>=4?'pass':'fail'}" tabindex="-1" id="tqR"><span class="eyebrow">Hasil</span><h2>${sc}/5 · ${sc>=4?'Lulus! 🎉':'Belum lulus, coba lagi ya 💪'}</h2><p class="muted" style="margin:0">${sc>=4?(nxT?`${tLbl(nxT)} “${esc(nxT.t)}” sekarang kebuka.`:(T.lv==='akar'?'Selamat, 100 materi tuntas. Kurikulum lengkap Kelas Fondasi sekarang terbuka 🪐':T.lv==='serambi'?tLbl(T)+' tuntas. Sekarang bawa bahan diskusinya ke pertemuan komunitas 💬':T.lv?tLbl(T)+' tuntas. Lanjut ke Orbit buat praktiknya 🚀':'Semua modul tuntas. Komunitasmu siap lanjut 🎓')):'Baca lagi pembahasan di atas, terus ulangi kuisnya.'}</p><div class="row">${sc>=4?(nxT?`<button class="btn primary" id="goNext">Buka ${tLbl(nxT)}</button>`:(T.lv?'<a class="btn primary" href="#jenjang">Ke Orbit</a>':'<a class="btn primary" href="#kelas">Ke Rekaman Kelas</a>')):'<button class="btn primary" id="again">Ulangi kuis</button>'}<button class="btn" id="toMap">Lihat semua modul</button></div></div>`;
   $('#tqR').focus();
   if(firstPass){const fin=tahapEpDone(T)===T.ep.length;gain(T.lv==='akar'?30:T.lv==='serambi'?40:XPR.quiz+(fin?XPR.tahap:0),T.lv==='akar'||T.lv==='serambi'?LPR.quiz:LPR.quiz+(fin?LPR.tahap:0),'Lulus kuis '+tLbl(T)+(fin&&T.lv!=='akar'&&T.lv!=='serambi'?' · badge baru!':''))}else{saveProg()}
   const gn=$('#goNext');if(gn)gn.onclick=()=>{S.ak={t:nxT.id,ep:null,quiz:false,mod:null};render();$('#main').scrollTop=0};
@@ -2633,7 +2633,7 @@ function vCircleProfile(v,c){const rm=roomOf(c),evs=circleEvents(c),mt=matches(c
   `<section class="kk"><div class="card stack"><b>💪 Kekuatan</b>${(c.kuat||[]).length?`<ul>${c.kuat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="small muted">Belum diisi</span>'}</div><div class="card stack"><b>🙏 Lagi butuh</b>${(c.butuh||[]).length?`<ul>${c.butuh.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="small muted">Belum diisi</span>'}</div></section>`}
   <section class="stack"><h2>Acara dari ${esc(c.n)}</h2>${evs.length?`<div class="pgrid">${evs.map(posterCard).join('')}</div>`:'<div class="card empty"><b>Belum ada acara</b>Ikuti dulu, nanti acara barunya muncul di Beranda.</div>'}</section></div>
   <aside class="stack">${mt.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">Cocok diajak kolaborasi</span>${mt.map(x=>`<button class="mini" data-circ="${x.id}"><span class="clogo sm ${x.type==='kreator'?'round':''}">${esc(initials(x.n))}</span><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${esc((x.kuat||x.open||[]).slice(0,2).join(' · '))}</span></span></button>`).join('')}<span class="small muted">Dicocokkan dari kebutuhan ${esc(c.n)} dan kekuatan komunitas lain.</span></div>`:''}
-  <div class="card stack" style="gap:6px"><span class="eyebrow">Tips kolab</span><span class="small">Petakan 3 kekuatan & 3 kebutuhan, lalu tulis kesepakatan: tujuan, peran, durasi. Materi lengkapnya ada di Upgrading Community, Modul #10.</span><a class="btn sm" href="#akademi">Buka materi</a></div></aside></div>`;
+  <div class="card stack" style="gap:6px"><span class="eyebrow">Tips kolab</span><span class="small">Petakan 3 kekuatan & 3 kebutuhan, lalu tulis kesepakatan: tujuan, peran, durasi. Materi lengkapnya ada di Orbit, Modul #10.</span><a class="btn sm" href="#akademi">Buka materi</a></div></aside></div>`;
  $('#back').onclick=()=>{S.ci.open=null;S.jv=c.type==='kreator'?'kre':'kom';location.hash='jelajah'};
  wireCircles(v);v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));
  $('#kolab').onclick=()=>{modal(`<form class="stack" id="kf2"><div class="row between"><h2>Ajak ${esc(c.n)} kolaborasi</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Ide kolaborasinya<textarea id="kT" rows="4" required maxlength="600" placeholder="Contoh: bikin kelas + aksi bersih sungai bareng, Desember ini…"></textarea></label><span class="small muted">Ajakan terbit di Kabar dengan topik “Ide kolaborasi” dan menyebut ${esc(c.n)}. Jangan cantumkan nomor pribadi; lanjutkan di Obrolan.</span><button class="btn primary">Kirim ajakan</button></form>`);
@@ -2786,7 +2786,7 @@ function vBeranda(v){
  const nx=epCount()?nextEp():null;
  v.innerHTML=`<section class="fh" aria-label="Pembuka"><h1>Tumbuh bareng.<br>Gerak bareng.</h1>${nx?`<button class="btn primary" id="goNx">${ico('play')} Lanjut belajar</button>`:''}</section>
  <section class="fst" aria-label="Tiga Stage">
-  <article class="fs1"><a class="fs-h" href="#akademi"><small>Stage 1</small><h2>Upgrading Community</h2></a>
+  <article class="fs1"><a class="fs-h" href="#akademi"><small>Stage 1</small><h2>Orbit</h2></a>
    ${orbitLv()}</article>
   ${Object.entries(STG).map(([h,x])=>{const l=labelStage(x);return `<div class="fs2w"><a class="fs2" href="#${h}"><small>${x.n}</small><h2>${x.t}</h2>${l.label?`<span class="soonp">${esc(l.label)}</span>`:''}${l.desk?`<p>${esc(l.desk)}</p>`:''}</a>${isAdmin()?`<button class="fs-ubah" data-ubst="${h}" aria-label="Ubah tulisan ${x.n}">Ubah</button>`:''}</div>`}).join('')}
  </section>`;
@@ -2798,7 +2798,7 @@ function vBeranda(v){
 /* ---------- Stage 1 · kumpulan materi per level ---------- */
 function vMateri(v){
  const cur=S.akLv||myLevel()||'mikro',L=JLV.find(l=>l.id===cur),ms=CD_LV[cur];
- v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">Stage 1 · Upgrading Community</span><h1>Materi ${L.t}</h1></div></header>
+ v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">Stage 1 · Orbit</span><h1>Materi ${L.t}</h1></div></header>
  <div class="seg lvseg" role="tablist" aria-label="Pilih level">${JLV.map(x=>`<button role="tab" aria-selected="${cur===x.id}" data-mlv="${x.id}" aria-label="${x.t}" style="--c1:${x.col[0]}">${planet(x.id,30)}${x.t.replace('Orbit ','')}</button>`).join('')}</div>
  <section class="matlist" aria-label="Kumpulan materi ${L.t}">${ms.map(m=>{const T=tFindMod(m),n=T.ep.length,k=tahapEpDone(T),d=tahapDone(T);
   return `<div class="matw"><button class="mat ${d?'done':''}" data-mat="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.emo}</span><b>${esc(MODUL[m].t)}</b>${d?'<small>Tuntas</small>':k?`<small>${k}/${n}</small>`:''}<span aria-hidden="true">›</span></button>${isAdmin()?`<button class="btn sm" data-ubmat="${m}" aria-label="Ubah judul ${esc(MODUL[m].t)}">Ubah</button>`:''}</div>`}).join('')}
@@ -2976,7 +2976,7 @@ async function boot(){
   subChat();resolveNames([S.myId]);render();
  }catch(e){clearTimeout(fb);goLocal()}
 }
-/* ================= ORBIT: Upgrading Community KOMUNITAS v2 · 3 jenjang × 6 pertemuan ================= */
+/* ================= ORBIT: Orbit KOMUNITAS v2 · 3 jenjang × 6 pertemuan ================= */
 // Revisi 19 Nov 2026. Orbit Awal diturunkan dari 7 "Community Development Modules" (Modul #4 + #5 digabung jadi 1 pertemuan).
 // Orbit Tumbuh & Orbit Inti diturunkan dari riset pain/gain komunitas internasional + teori (lihat JSRC). Angka & ambang = usulan, dikalibrasi tim.
 const JSRC={
@@ -3279,18 +3279,18 @@ Object.assign(P,{
  slide:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
  note:'<path d="M5 3.5h10l4 4V20.5H5z"/><path d="M15 3.5v4h4M8.5 12h7M8.5 15.5h7"/>'});
 ROUTES.push(['serambi','Kelas Kelompok Belajar','book'],['pelita','Kelas Fondasi','book'],['jelajah','Komunitas','globe'],['k','Ruang komunitas','kom'],['jenjang','Level','layers'],['riwayat','Riwayat Kuis','hist']);
-RT('akademi')[1]='Upgrading Community';RT('kelas')[1]='Rekaman Kelas';RT('beranda')[1]='Beranda';RT('jenjang')[1]='Level';RT('asesmen')[1]='Asesmen';
+RT('akademi')[1]='Orbit';RT('kelas')[1]='Rekaman Kelas';RT('beranda')[1]='Beranda';RT('jenjang')[1]='Level';RT('asesmen')[1]='Asesmen';
 XPR.ep=5;XPR.vq=10;XPR.vqok=5;XPR.att=30;XPR.stage=80;XPR.asm=30;XPR.mcek=10;LPR.fb=2;
 
 /* ---------- komunitas (spaces) ---------- */
 const SPX=[
- {id:'orbit',n:'YC Networking',emo:'🤝',col:'#141A3F',cat:'Pembinaan komunitas',official:1,pub:1,ch:['umum'],d:'Ruang belajar resmi: Upgrading Community (18 pertemuan Orbit Awal–Orbit Tumbuh–Orbit Inti), Coaching, dan Networking.'},
+ {id:'orbit',n:'YC Networking',emo:'🤝',col:'#141A3F',cat:'Pembinaan komunitas',official:1,pub:1,ch:['umum'],d:'Ruang belajar resmi: Orbit (18 pertemuan Orbit Awal–Orbit Tumbuh–Orbit Inti), Coaching, dan Networking.'},
  {id:'aveuros',n:'Averrous',emo:'🦅',col:'#3A4590',cat:'Kepemudaan',contoh:1,pub:1,ch:['umum','diskusi','pengumuman'],d:'Anchor wilayah Jawa Barat. Ruang ini contoh dan masih kosong sampai pengurus aslinya mengisi sendiri.'},
- {id:'langkah-hijau',n:'Langkah Hijau',emo:'🌿',col:'#2E7D4F',cat:'Lingkungan',contoh:1,pub:1,ch:['umum','aksi','pengumuman'],d:'Contoh komunitas lingkungan: aksi bersih sungai dan kelas lingkungan. Profil fiktif.'},
+ {id:'langkah-hijau',n:'Langkah Hijau',emo:'♻️',col:'#2E7D4F',cat:'Lingkungan',contoh:1,pub:1,ch:['umum','aksi','pengumuman'],d:'Contoh komunitas lingkungan: aksi bersih sungai dan kelas lingkungan. Profil fiktif.'},
  {id:'teman-mengaji',n:'Teman Belajar',emo:'📖',col:'#0A7D79',cat:'Pendidikan',contoh:1,pub:0,ch:['umum','tugas','info'],d:'Contoh komunitas privat: kelas belajar pekanan. Kabar hanya tampil untuk anggota.'}];
 const SAMPLE_POSTS=[
  {id:'sp1',sp:'pena-pemuda',by:'x-av1',nm:'Raka (contoh)',kom:'Pena Pemuda',text:'Minggu depan kami mau bikin kelas public speaking buat anggota baru. Ada yang punya template rundown 90 menit? 🙏',at:Date.now()-5*3600e3,likes:['a','b','c'],replies:[{by:'x-lh1',nm:'Nisa (contoh)',text:'Coba pakai rundown di Modul #4 bagian Rundown. Kami pakai, enak banget!',at:Date.now()-4*3600e3}],contoh:1},
- {id:'sp2',sp:'langkah-hijau',by:'x-lh1',nm:'Nisa (contoh)',kom:'Langkah Hijau',text:'Aksi bersih sungai kemarin dapat 42 karung sampah. Makasih yang udah datang! Dokumentasi menyusul di #aksi 🌿',at:Date.now()-26*3600e3,likes:['a','b','c','d','e'],replies:[],contoh:1},
+ {id:'sp2',sp:'langkah-hijau',by:'x-lh1',nm:'Nisa (contoh)',kom:'Langkah Hijau',text:'Aksi bersih sungai kemarin dapat 42 karung sampah. Makasih yang udah datang! Dokumentasi menyusul di #aksi ♻️',at:Date.now()-26*3600e3,likes:['a','b','c','d','e'],replies:[],contoh:1},
  {id:'sp3',sp:'muda-digital',by:'x-av2',nm:'Dimas (contoh)',kom:'Muda Digital',text:'Hasil asesmen kami: Orbit Tumbuh 19/30. Paling lemah di kemandirian finansial. Ada komunitas yang mau sharing soal unit usaha? 💡',at:Date.now()-50*3600e3,likes:['a','b'],replies:[],contoh:1}];
 const local7={spaces:ls.get('v7spaces',[]),joined:ls.get('v7joined',['orbit']),sposts:[],smsgs:{}};
 Object.assign(S,{spaces:[],memAll:[],kt:'feed',kch:'umum',jt:'semua',asm:'ring',jj:{open:null},rv:null,rvf:'all',fbAll:[]});
@@ -3583,7 +3583,7 @@ function vRiwayat(v){const all=G().qh||[];
  `<div class="qstats card"><div><span>Total percobaan</span><b>${all.length}</b></div><div><span>Rata-rata skor</span><b>${avg}</b></div><div><span>XP dari kuis pop-up</span><b>${vxp}</b></div><div><span>Kuis pertemuan lulus</span><b>${TAHAP.filter(quizPassed).length}/${TAHAP.filter(T=>T.lv!=='akar'&&T.lv!=='serambi').length}</b></div></div>
  <div class="notice small">💡 Nonton video aja dapat +${XPR.ep} XP. Nonton sambil jawab kuis pop-up bisa sampai +${XPR.ep+2*(XPR.vq+XPR.vqok)} XP per video. Lulus kuis modul +${XPR.quiz} XP.</div>
  <div class="chips" role="group" aria-label="Jenis kuis">${[['all','Semua'],['vq','Kuis di tengah video'],['tahap','Kuis modul'],['pp','Kuis awal/akhir']].map(([k,l])=>`<button class="chip" data-rvf="${k}" aria-pressed="${f===k}">${l}</button>`).join('')}</div>
- <div class="card list">${list.map(x=>`<button class="lesson" data-rv="${x.id}"><span class="th ${x.sc/x.n>=.8?'done':''}">${x.sc/x.n>=.8?ico('check'):ico('quiz')}</span><span style="min-width:0"><b style="display:block">${esc(x.title)}</b><span class="muted small">${esc(QK[x.kind]||'Kuis')} · ${esc(fmtDT(x.at))}</span></span><span class="rvmini"><b>${Math.round(x.sc/x.n*100)}</b><small>${x.sc}/${x.n}</small></span><span class="muted">Review ›</span></button>`).join('')||'<div class="empty" style="padding:20px"><b>Belum ada riwayat</b><span>Tonton video di Upgrading Community dan jawab kuis pop-up-nya.</span><a class="btn primary" href="#akademi">Mulai belajar</a></div>'}</div>`;
+ <div class="card list">${list.map(x=>`<button class="lesson" data-rv="${x.id}"><span class="th ${x.sc/x.n>=.8?'done':''}">${x.sc/x.n>=.8?ico('check'):ico('quiz')}</span><span style="min-width:0"><b style="display:block">${esc(x.title)}</b><span class="muted small">${esc(QK[x.kind]||'Kuis')} · ${esc(fmtDT(x.at))}</span></span><span class="rvmini"><b>${Math.round(x.sc/x.n*100)}</b><small>${x.sc}/${x.n}</small></span><span class="muted">Review ›</span></button>`).join('')||'<div class="empty" style="padding:20px"><b>Belum ada riwayat</b><span>Tonton video di Orbit dan jawab kuis pop-up-nya.</span><a class="btn primary" href="#akademi">Mulai belajar</a></div>'}</div>`;
  v.querySelectorAll('[data-rvf]').forEach(b=>b.onclick=()=>{S.rvf=b.dataset.rvf;render()});
  v.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{S.rv=b.dataset.rv;render();$('#main').scrollTop=0});
 }
@@ -3611,7 +3611,7 @@ function radarSVG(labels,vals,size=300){const n=labels.length,c=size/2,r=size/2-
 const _vAsesmen=vAsesmen;
 vAsesmen=function(v){const t=S.asm;const tabs=`<div class="chips asmtabs" role="tablist" aria-label="Jenis asesmen">${ASMT.map(([k,l])=>`<button class="chip" role="tab" data-asm="${k}" aria-selected="${t===k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>`;
  if(t==='kom'){v.innerHTML=tabs+'<div id="asmBody" class="stack"></div>';_vAsesmen($('#asmBody'));const sub=$('#asForm');if(sub){const o=sub.onsubmit;sub.onsubmit=e=>{o(e);const a=S.prog.assess;if(a){const g=G();g.komH=[...(g.komH||[]),{total:a.total,cl:a.cl,ans:a.ans,at:Date.now()}].slice(-24);saveProg()}}}
-  const r=$('#asmBody section[aria-label="Rapor"]');if(r&&!r.querySelector('.tojj'))r.insertAdjacentHTML('beforeend',`<a class="btn tojj" href="#jenjang" style="align-self:flex-start">${ico('layers')} Lihat Upgrading Community ${esc(S.prog.assess.cl)}</a>`)}
+  const r=$('#asmBody section[aria-label="Rapor"]');if(r&&!r.querySelector('.tojj'))r.insertAdjacentHTML('beforeend',`<a class="btn tojj" href="#jenjang" style="align-self:flex-start">${ico('layers')} Lihat Orbit ${esc(S.prog.assess.cl)}</a>`)}
  else v.innerHTML=tabs+({ring:asmRing,pri:asmPri,eng:asmEng,materi:asmMat,hist:asmHist}[t]||asmRing)();
  v.querySelectorAll('[data-asm]').forEach(b=>b.onclick=()=>{S.asm=b.dataset.asm;render();$('#main').scrollTop=0});
  ({pri:wirePri,eng:wireEng,materi:wireMat}[t]||(()=>{}))(v);
@@ -3624,7 +3624,7 @@ function asmRing(){const a=S.prog.assess,p=asmLast('pri'),e=asmLast('eng'),k=asm
  ${card('eng','🤝','Keaktifan anggota','11 butir rasa berkomunitas + 1 butir perilaku',e?e.score:'–',e?e.band+' · '+ENG_LADDER[e.lad][0]:'Isi ±4 menit',e&&e.at)}
  ${card('eng','📊','Keaktifan komunitas','Untuk pengurus: anggota aktif, kontributor, retensi',k?Math.round(k.ar*100)+'% aktif':'–',k?'Retensi '+(k.rt!=null?Math.round(k.rt*100)+'%':'–'):'Isi angka 90 hari',k&&k.at)}
  ${card('materi','📚','Asesmen materi','Kuis modul, kuis awal dan akhir, dan cek penerapan modul',tq+'/'+TAHAP.filter(T=>T.lv!=='akar'&&T.lv!=='serambi').length,'kuis pertemuan lulus · '+Object.keys(G().mcek||{}).length+' modul dicek',null)}</div>
- ${a?`<section class="card stack"><span class="eyebrow">Langkah berikutnya</span><b>Komunitasmu di level ${esc(lvNm(a.cl))}. Buka Upgrading Community levelmu: 6 pertemuan dengan masalah, hasil yang dikejar, materi, dan praktik.</b><a class="btn primary" href="#jenjang" style="align-self:flex-start">${ico('layers')} Upgrading Community ${esc(lvNm(a.cl))}</a></section>`:''}
+ ${a?`<section class="card stack"><span class="eyebrow">Langkah berikutnya</span><b>Komunitasmu di level ${esc(lvNm(a.cl))}. Buka levelmu: 6 pertemuan dengan masalah, hasil yang dikejar, materi, dan praktik.</b><a class="btn primary" href="#jenjang" style="align-self:flex-start">${ico('layers')} ${esc(lvNm(a.cl))}</a></section>`:''}
  <p class="small muted">Asesmen pribadi dan keaktifan tersimpan privat di akunmu. Tidak ada peringkat. Asesmen keaktifan diadaptasi dari SCI-2 (Chavis dkk., 2008) dan UWES-9, masih tahap uji coba dan belum divalidasi dalam Bahasa Indonesia.</p>`}
 // ----- Pribadi: 10 karakter -----
 function asmPri(){const d=S.priD=S.priD||ls.get('priD',{}),last=asmLast('pri');const n=Object.keys(d).length;
@@ -3674,8 +3674,8 @@ function wireEng(v){const f=$('#engF'),d=S.engD;if(f){f.onchange=e=>{const nm=e.
   asmPush('engk',{raw,ar:dv(raw.act,raw.tot),cr:dv(raw.kon,raw.act),rt:dv(raw.ret,raw.act3),mi:dv(raw.evm,raw.ev)});render()}}
 // ----- Materi -----
 function asmMat(){const g=G();g.mcek=g.mcek||{};
- return head('book','o','Asesmen materi','Asesmen semua materi','Setiap materi bisa diases: kuis tiap pertemuan Upgrading Community, kuis awal dan kuis akhir Rekaman Kelas, plus cek penerapan modul di komunitasmu.')+
- `<section class="stack"><h2>Kuis Upgrading Community</h2><div class="card list">${TAHAP.filter(T=>T.lv!=='akar'&&T.lv!=='serambi').map(T=>{const q=g.quiz[T.id]||{};return `<a class="lesson" href="#akademi" data-tq="${T.id}"><span class="th ${quizPassed(T)?'done':''}">${quizPassed(T)?ico('check'):ico('quiz')}</span><span style="min-width:0"><b style="display:block">${tLbl(T)} · ${esc(T.t)}</b><span class="muted small">5 soal · lulus ≥ 4 · ${q.best!=null?'nilai terbaik '+q.best+'/5 · '+q.n+' percobaan':'belum dikerjakan'}</span></span><span class="muted">${tahapOpen(T)?'Kerjakan ›':'🔒'}</span></a>`}).join('')}</div></section>
+ return head('book','o','Asesmen materi','Asesmen semua materi','Setiap materi bisa diases: kuis tiap pertemuan Orbit, kuis awal dan kuis akhir Rekaman Kelas, plus cek penerapan modul di komunitasmu.')+
+ `<section class="stack"><h2>Kuis Orbit</h2><div class="card list">${TAHAP.filter(T=>T.lv!=='akar'&&T.lv!=='serambi').map(T=>{const q=g.quiz[T.id]||{};return `<a class="lesson" href="#akademi" data-tq="${T.id}"><span class="th ${quizPassed(T)?'done':''}">${quizPassed(T)?ico('check'):ico('quiz')}</span><span style="min-width:0"><b style="display:block">${tLbl(T)} · ${esc(T.t)}</b><span class="muted small">5 soal · lulus ≥ 4 · ${q.best!=null?'nilai terbaik '+q.best+'/5 · '+q.n+' percobaan':'belum dikerjakan'}</span></span><span class="muted">${tahapOpen(T)?'Kerjakan ›':'🔒'}</span></a>`}).join('')}</div></section>
  <section class="stack"><h2>Kuis awal & kuis akhir Rekaman Kelas</h2><div class="card list">${Object.keys(QUIZ).filter(c=>c!=='ORI').map(c=>{const s=sessOf(c),q=S.prog.quiz[c]||{};return `<div class="lesson" style="cursor:default"><span class="th">${ico('quiz')}</span><span style="min-width:0"><b style="display:block">${esc(c)} · ${esc(s?s.t:'')}</b><span class="muted small">Kuis awal ${q.pre!=null?q.pre+'/5':'–'} · Kuis akhir ${q.post!=null?q.post+'/5':'–'}${q.pre!=null&&q.post!=null?' · '+(q.post-q.pre>=0?'+':'')+(q.post-q.pre)+' poin':''}</span></span><button class="btn sm" data-pq="${c}|pre">Kuis awal</button></div>`}).join('')}</div></section>
  <section class="stack"><h2>Cek penerapan modul</h2><p class="muted small" style="margin:0">Centang yang sudah benar-benar diterapkan di komunitasmu. Persentasenya jadi bahan diskusi pengurus. +${XPR.mcek} XP saat pertama kali menyimpan tiap modul.</p>
  <div class="mcgrid">${['CD1','CD2','CD3','CD4','CD5','CD6','CD7'].map(id=>{const M=EMOD.find(m=>m.id===id),ck=g.mcek[id]||[],pc=Math.round(ck.filter(Boolean).length/M.cek.length*100);return `<details class="card mc"><summary><b>Modul #${M.no} · ${esc(M.t)}</b><span class="mcp"><i style="width:${pc}%"></i></span><span class="mono small">${pc}%</span></summary><form data-mc="${id}" class="stack" style="gap:6px;margin-top:10px">${M.cek.map((c,i)=>`<label class="misi" style="margin:0"><input type="checkbox" ${ck[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}<button class="btn sm primary" style="align-self:flex-start">Simpan</button></form></details>`}).join('')}</div></section>`}
@@ -3689,7 +3689,7 @@ function asmHist(){const g=G(),rows=[...(g.komH||[]).map(x=>['🏘️','Asesmen 
  `<div class="card list">${rows.map(([e,t,s,at])=>`<div class="lesson" style="cursor:default"><span class="th" aria-hidden="true" style="font-size:1.2rem">${e}</span><span style="min-width:0"><b style="display:block">${esc(t)}</b><span class="muted small">${esc(s)}</span></span><span class="small muted">${at?esc(fmtDT(at)):''}</span></div>`).join('')||'<div class="empty" style="padding:20px"><b>Belum ada riwayat</b><span>Mulai dari asesmen mana pun di tab Ringkasan.</span></div>'}</div>
  <a class="btn" href="#riwayat" style="align-self:flex-start">${ico('hist')} Riwayat kuis</a>`}
 
-/* ================= Upgrading Community ================= */
+/* ================= Orbit ================= */
 const JPDF={url:'/_blob/b5b67a72ab05c0fb2d04121b7802015a'};
 function stageDone(id){const s=JST.find(x=>x.id===id),c=(G().jl||{})[id]||[];return !!s&&s.lulus.every((_,i)=>c[i])}
 function myLevel(){const a=S.prog.assess,L=a&&JLV.find(l=>l.t===lvNm(a.cl));return !a?null:L?L.id:jLevelOf(a.total)}
@@ -3697,13 +3697,13 @@ function recStage(){const lv=myLevel();if(!lv)return null;return JST.filter(s=>s
 function weakStages(){const a=S.prog.assess;if(!a)return [];return [...new Set(a.ans.map((v,i)=>v===1?JIND[i]:null).filter(Boolean))]}
 function jMapSVG(){const lv=myLevel(),rec=recStage();const W=900,H=330;
  const pos=JST.map((s,i)=>{const L=Math.floor(i/3),j=i%3;return [80+L*300+j*80,280-L*45-j*32]});
- return `<svg viewBox="0 0 ${W} ${H}" class="jmap" role="img" aria-label="Peta 9 stage Upgrading Community dari Orbit Awal ke Orbit Inti${rec?', stage yang disarankan: '+esc(rec.t):''}">
+ return `<svg viewBox="0 0 ${W} ${H}" class="jmap" role="img" aria-label="Peta 9 stage Orbit dari Orbit Awal ke Orbit Inti${rec?', stage yang disarankan: '+esc(rec.t):''}">
  ${JLV.map((L,i)=>`<rect x="${20+i*300}" y="20" width="280" height="300" rx="22" fill="${L.col[0]}" opacity="${lv===L.id?.16:.07}"/><text x="${40+i*300}" y="52" font-size="17" font-weight="800" fill="${L.col[0]}">${L.emo} ${L.t.toUpperCase()}</text><text x="${40+i*300}" y="72" font-size="12" fill="currentColor" opacity=".7">${L.tag} · skor ${L.skor}</text>`).join('')}
  <path d="M${pos.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="#F2A93B" stroke-width="4" stroke-dasharray="8 9" stroke-linecap="round"/>
  ${JST.map((s,i)=>{const [x,y]=pos[i],dn=stageDone(s.id),r=rec&&rec.id===s.id;return `<g class="jnd" data-js="${s.id}" tabindex="0" role="button" aria-label="Stage ${s.n}: ${esc(s.t)}${dn?', tuntas':''}${r?', disarankan':''}" transform="translate(${x} ${y})">${r?'<circle r="34" fill="none" stroke="#F2A93B" stroke-width="3" class="halo"/>':''}<circle r="26" fill="${dn?'#2E7D4F':JLV.find(l=>l.id===s.lv).col[0]}" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20">${dn?'✓':s.emo}</text><text y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${s.n}. ${esc(s.t.split(/ & |, /)[0].replace(/^(.{0,17}\S*).*/,'$1').replace(/ yang$/,''))}</text></g>`}).join('')}</svg>`}
 function vJenjang(v){const lv=myLevel(),rec=recStage(),wk=weakStages(),a=S.prog.assess;
  if(S.jj.open){const s=JST.find(x=>x.id===S.jj.open);if(s)return vStage(v,s)}
- v.innerHTML=head('layers','o','Upgrading Community · Level','Level komunitas','Acuan untuk tahu komunitasmu ada di tahap mana. asesmen menentukan level Orbit Awal, Orbit Tumbuh, atau Orbit Inti. Tiap level punya 3 stage dengan masalah khas yang makin kompleks, materi, praktik, dan indikator naik stage.')+
+ v.innerHTML=head('layers','o','Orbit · Level','Level komunitas','Acuan untuk tahu komunitasmu ada di tahap mana. asesmen menentukan level Orbit Awal, Orbit Tumbuh, atau Orbit Inti. Tiap level punya 3 stage dengan masalah khas yang makin kompleks, materi, praktik, dan indikator naik stage.')+
  `<section class="card jstat">${a?`<div><span class="eyebrow">Level komunitasmu${S.prog.kom?' · '+esc(S.prog.kom):''}</span><h2 style="margin:4px 0">${JLV.find(l=>l.id===lv).emo} ${JLV.find(l=>l.id===lv).t} · ${a.total}/30</h2><span class="small muted">Dari asesmen ${esc(fmtDT(a.at||Date.now()))}${a.corrected?' · dibatasi Orbit Tumbuh karena keuangan/tata kelola masih 1':''}</span></div>
   <div class="stack" style="gap:6px"><span class="small"><b>Mulai dari:</b> Stage ${rec.n} · ${esc(rec.t)}</span>${wk.length?`<span class="small"><b>Area lemah (skor 1) → cek juga:</b> ${wk.map(id=>{const s=JST.find(x=>x.id===id);return `<button class="spchip" data-js="${id}">${s.emo} ${esc(s.t)}</button>`}).join(' ')}</span>`:''}<button class="btn primary sm" data-js="${rec.id}" style="align-self:flex-start">Buka Stage ${rec.n}</button></div>`
   :`<div><span class="eyebrow">Level belum diketahui</span><h2 style="margin:4px 0">Isi asesmen dulu, 10 menit</h2><span class="small muted">Hasilnya otomatis menunjukkan level dan stage awal komunitasmu.</span></div><a class="btn primary" href="#asesmen" data-asmk>Asesmen komunitas</a>`}</section>
@@ -3711,19 +3711,19 @@ function vJenjang(v){const lv=myLevel(),rec=recStage(),wk=weakStages(),a=S.prog.
  ${JLV.map(L=>`<section class="jlv" style="--c1:${L.col[0]};--c2:${L.col[1]}"><header><span class="jlv-e" aria-hidden="true">${L.emo}</span><div><span class="eyebrow">Level · skor ${L.skor}</span><h2>${L.t}: ${L.tag}</h2><p>${esc(L.fokus)}</p></div>${lv===L.id?'<span class="pill p-ok">Levelmu</span>':''}</header>
   <div class="grid2"><div><b class="small">Ciri-ciri</b><ul class="small">${L.ciri.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div><div><b class="small">Risiko yang sering terjadi</b><ul class="small">${L.risiko.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><span class="small muted">🧭 ${esc(L.sirah)}</span></div></div>
   <div class="jstages">${JST.filter(s=>s.lv===L.id).map(s=>{const c=(G().jl||{})[s.id]||[],dn=stageDone(s.id),pc=Math.round(c.filter(Boolean).length/s.lulus.length*100);return `<button class="jsc ${dn?'done':''} ${rec&&rec.id===s.id?'rec':''}" data-js="${s.id}"><span class="jsn">Stage ${s.n}</span><span class="jse" aria-hidden="true">${s.emo}</span><b>${esc(s.t)}</b><span class="small">${esc(s.sub)}</span><span class="small muted">${s.masalah.length} masalah khas · ${s.dur}</span><span class="jsp"><i style="width:${pc}%"></i></span><span class="small">${dn?'✓ Tuntas':pc?pc+'% indikator':'Belum mulai'}${rec&&rec.id===s.id?' · disarankan':''}</span></button>`}).join('')}</div></section>`).join('')}
- <section class="card stack"><span class="eyebrow">Cara memakai kurikulum ini</span><ol class="small" style="margin:0;padding-left:20px"><li>Isi asesmen → ketahuan level (Orbit Awal/Orbit Tumbuh/Orbit Inti).</li><li>Buka stage yang disarankan, centang masalah yang “kami banget”.</li><li>Pelajari materinya (banyak yang terhubung ke Upgrading Community), jalankan praktiknya, hasilkan outputnya.</li><li>Centang indikator naik stage. Semua tercentang = stage tuntas (+${XPR.stage} XP).</li><li>Ulangi asesmen tiap 6 bulan. Area bisa matang tidak merata, jadi stage di level lain juga boleh dibuka.</li></ol>${JPDF.url?`<a class="btn" href="${esc(JPDF.url)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('book')} Buka PDF kurikulum lengkap</a>`:''}</section>`;
+ <section class="card stack"><span class="eyebrow">Cara memakai kurikulum ini</span><ol class="small" style="margin:0;padding-left:20px"><li>Isi asesmen → ketahuan level (Orbit Awal/Orbit Tumbuh/Orbit Inti).</li><li>Buka stage yang disarankan, centang masalah yang “kami banget”.</li><li>Pelajari materinya (banyak yang terhubung ke Orbit), jalankan praktiknya, hasilkan outputnya.</li><li>Centang indikator naik stage. Semua tercentang = stage tuntas (+${XPR.stage} XP).</li><li>Ulangi asesmen tiap 6 bulan. Area bisa matang tidak merata, jadi stage di level lain juga boleh dibuka.</li></ol>${JPDF.url?`<a class="btn" href="${esc(JPDF.url)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('book')} Buka PDF kurikulum lengkap</a>`:''}</section>`;
  const go=id=>{S.jj.open=id;render();$('#main').scrollTop=0};
  v.querySelectorAll('[data-js]').forEach(b=>{b.onclick=()=>go(b.dataset.js);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(b.dataset.js)}}});
  v.querySelectorAll('[data-asmk]').forEach(b=>b.onclick=()=>{S.asm='kom'});
 }
 function vStage(v,s){const L=JLV.find(l=>l.id===s.lv),g=G();g.jd=g.jd||{};g.jl=g.jl||{};const dg=g.jd[s.id]||[],ck=g.jl[s.id]||[],i=JST.indexOf(s),nx=JST[i+1],pv=JST[i-1];
- v.innerHTML=`<button class="btn sm" id="jBack" style="align-self:flex-start">${ico('back')} Upgrading Community</button>
+ v.innerHTML=`<button class="btn sm" id="jBack" style="align-self:flex-start">${ico('back')} Orbit</button>
  <section class="jhero" style="--c1:${L.col[0]};--c2:${L.col[1]}"><span class="eyebrow" style="color:#F2A93B">${L.emo} ${L.t} · Stage ${s.n} dari 9 · ${s.dur}</span><h1>${s.emo} ${esc(s.t)}</h1><p>${esc(s.sub)}</p><span class="small" style="color:#E3E6F5">Area: ${s.area.map(esc).join(' · ')}</span></section>
  <section class="card stack"><div class="row between"><h2>🔍 Masalah khas di stage ini</h2><span class="small muted">Centang yang “kami banget”</span></div>${s.masalah.map((m,j)=>`<label class="misi" style="margin:0"><input type="checkbox" data-dg="${j}" ${dg[j]?'checked':''}><span>${esc(m)}</span></label>`).join('')}
   <div class="small"><b>Pertanyaan diagnosis untuk rapat pengurus:</b><ul style="margin:4px 0 0">${s.tanya.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
   <span class="small muted" id="dgMsg">${dg.filter(Boolean).length>=2?'Stage ini cocok jadi fokus komunitasmu sekarang.':dg.filter(Boolean).length?'Ada masalah yang relevan. Pelajari materinya.':'Kalau tidak ada yang relevan, mungkin komunitasmu sudah melewati stage ini.'}</span></section>
  <section class="stack"><h2>📚 Materi pokok</h2><div class="grid2">${s.materi.map(([t,d],j)=>`<div class="card"><span class="eyebrow">Materi ${j+1}</span><b style="display:block;margin:4px 0">${esc(t)}</b><span class="small">${esc(d)}</span></div>`).join('')}</div>
-  ${s.modul.length?`<div class="notice row between"><span>Pelajari lebih dalam di Upgrading Community: ${s.modul.map(m=>'#'+MODUL[m].no+' '+esc(MODUL[m].t)).join(' · ')}</span><div class="row">${s.modul.map(m=>`<button class="btn sm" data-gm="${m}">Modul #${MODUL[m].no}</button>`).join('')}</div></div>`:''}</section>
+  ${s.modul.length?`<div class="notice row between"><span>Pelajari lebih dalam di Orbit: ${s.modul.map(m=>'#'+MODUL[m].no+' '+esc(MODUL[m].t)).join(' · ')}</span><div class="row">${s.modul.map(m=>`<button class="btn sm" data-gm="${m}">Modul #${MODUL[m].no}</button>`).join('')}</div></div>`:''}</section>
  <div class="grid2"><section class="card stack"><h3>🛠️ Praktik</h3><ul class="small" style="margin:0">${s.praktik.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section class="card stack"><h3>📦 Output</h3><ul class="small" style="margin:0">${s.output.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section></div>
  <section class="card stack isl-card"><span class="eyebrow">🧭 Nilai yang dipegang</span><b>${esc(s.islam.judul)}</b><p style="margin:0">${esc(s.islam.p)}</p></section>
  <section class="card stack"><div class="row between"><h2>🎯 Indikator naik stage</h2><span class="pill ${stageDone(s.id)?'p-ok':'p-pre'}">${ck.filter(Boolean).length}/${s.lulus.length}</span></div>${s.lulus.map((m,j)=>`<label class="misi" style="margin:0"><input type="checkbox" data-lu="${j}" ${ck[j]?'checked':''}><span>${esc(m)}</span></label>`).join('')}<span class="small muted">Centang hanya kalau sudah terbukti. Semua tercentang = stage tuntas, +${XPR.stage} XP.</span></section>
@@ -3854,7 +3854,7 @@ function vJelajah(v){const view=S.jv,mine=mySpaceList()[0];
 }
 function jFeed(b){const tab=S.jt,j=myJoined();let posts=allPosts().filter(postVisible);if(tab==='saya')posts=posts.filter(p=>j.includes(p.sp));
  if(S.jtp)posts=posts.filter(p=>p.space===S.jtp);
- b.innerHTML=`<details class="card runbox"><summary><b>📌 Info panitia</b></summary><div class="stack" style="margin-top:12px"><p style="margin:0">Mulai dari asesmen untuk tahu level komunitasmu, lalu pelajari materinya di Upgrading Community. Tanggal pre-launch, pertemuan, dan launching diumumkan di menu <a href="#acara">Acara</a>.</p></div></details>
+ b.innerHTML=`<details class="card runbox"><summary><b>📌 Info panitia</b></summary><div class="stack" style="margin-top:12px"><p style="margin:0">Mulai dari asesmen untuk tahu level komunitasmu, lalu pelajari materinya di Orbit. Tanggal pre-launch, pertemuan, dan launching diumumkan di menu <a href="#acara">Acara</a>.</p></div></details>
  ${composerHTML(null,'jc')}
   <div class="row between"><div class="chips" role="group" aria-label="Saring kabar">${[['semua','✨ Semua'],['saya','🏠 Komunitasku']].map(([k,l])=>`<button class="chip" data-jt="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
   <label class="small">Topik <select id="jTp"><option value="">Semua topik</option>${Object.entries(SPACES).map(([k,l])=>`<option value="${k}" ${S.jtp===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
@@ -3888,7 +3888,7 @@ openSpaceInfo=function(id){const s=spOf(id);if(!s)return;const n=memCount(s);
  const pf=$('#siProf');if(pf)pf.onclick=()=>{closeModal();S.ci={open:circleOf(s).id};location.hash='circle';render()};
  const j=$('#siJoin');if(j)j.onclick=async()=>{closeModal();await joinSp(id);setCur(id)};const g=$('#siGo');if(g)g.onclick=()=>{closeModal();setCur(id)}};
 
-/* ---------- Upgrading Community v2: 3 jenjang × 6 pertemuan ---------- */
+/* ---------- Orbit v2: 3 jenjang × 6 pertemuan ---------- */
 XPR.stage=80;
 function srcChip(k){const r=JSRC[k];if(!r)return '';return `<button class="srcc" data-src="${k}" title="${esc(r.t)}">${esc(r.t.split(' · ')[0].split(' (')[0].replace(/^The /,''))}</button>`}
 function openSources(keys){const ks=keys&&keys.length?keys:Object.keys(JSRC);
@@ -3902,7 +3902,7 @@ vJenjang=function(v){const lv=myLevel(),rec=recStage(),wk=weakStages(),a=S.prog.
  if(S.jj.open){const s=JST.find(x=>x.id===S.jj.open);if(s)return vStage(v,s)}
  const cur=S.jj.lv||lv||'mikro',L=JLV.find(l=>l.id===cur),items=JST.filter(s=>s.lv===cur);
  const lipat=(t,isi,cls='')=>`<details class="card runbox ${cls}"><summary><b>${t}</b></summary><div class="stack lip">${isi}</div></details>`;
- v.innerHTML=`<header class="phead"><span class="ph-ic o">${ico('layers')}</span><div><span class="eyebrow">Upgrading Community</span><h1>Tentang level ${L.t}</h1></div></header>
+ v.innerHTML=`<header class="phead"><span class="ph-ic o">${ico('layers')}</span><div><span class="eyebrow">Orbit</span><h1>Tentang level ${L.t}</h1></div></header>
  <div class="seg lvseg" role="tablist" aria-label="Pilih level">${JLV.map(x=>`<button role="tab" aria-selected="${cur===x.id}" data-jlv="${x.id}" aria-label="${x.t}" style="--c1:${x.col[0]}">${planet(x.id,30)}${x.t.replace('Orbit ','')}</button>`).join('')}</div>
  <section class="jlvb" style="--c1:${L.col[0]};--c2:${L.col[1]}"><h2>${L.tag}</h2><span class="small">${esc(L.fokus)}</span></section>
  <div class="row"><button class="btn primary" id="jMat">Buka materi ${L.t}</button>${a?'':'<a class="btn" href="#asesmen" data-asmk>Ikuti asesmen</a>'}</div>
@@ -4066,25 +4066,25 @@ function openModul(m){const M=MODUL[m];if(!M)return;const lv=M.lv||'mikro',L=JLV
  <form class="stack" id="lkf"><div class="row between"><h3>✍️ Lembar kerja komunitasmu</h3><span class="pill p-pre" id="lkN">${lkDone(m)}/${M.lk.length}</span></div>
  ${M.lk.map((q,i)=>`<label class="small"><b>${i+1}. ${esc(q)}</b><textarea rows="2" data-lk="${i}" maxlength="800" placeholder="Tulis jawaban komunitasmu…">${esc(val[i]||'')}</textarea></label>`).join('')}
  <span class="small muted">Tersimpan di akunmu sendiri. Jangan menulis data pribadi anggota (nomor HP, alamat).</span>
- <div class="row between">${T?`<button type="button" class="btn" id="lkVid">🎬 Video & kuis di Upgrading Community</button>`:'<span></span>'}<button class="btn primary">Simpan lembar kerja</button></div></form>
+ <div class="row between">${T?`<button type="button" class="btn" id="lkVid">🎬 Video & kuis di Orbit</button>`:'<span></span>'}<button class="btn primary">Simpan lembar kerja</button></div></form>
  ${M.output?`<section class="stack"><h3>📦 Output</h3><ul class="small" style="margin:0">${M.output.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
  ${M.ref?`<span class="small muted">Kerangka rujukan: ${esc(M.ref)}</span>`:''}</div>`);
  const f=$('#lkf');f.onsubmit=e=>{e.preventDefault();g.lkx[m]=[...f.querySelectorAll('[data-lk]')].map(t=>t.value.trim());saveProg();$('#lkN').textContent=lkDone(m)+'/'+M.lk.length;toast('Lembar kerja Modul #'+M.no+' tersimpan ✍️')};
  const vb=$('#lkVid');if(vb)vb.onclick=()=>{closeModal();S.ak={t:T.id,ep:null,quiz:false,mod:m};location.hash='akademi';render()}}
 const _akx=akademiExtra;
 akademiExtra=function(v){_akx(v);if((S.ak||{}).t||v.querySelector('.cdlanjut'))return;
- v.insertAdjacentHTML('beforeend',`<section class="card stack cdlanjut"><div class="row between"><div><span class="eyebrow">Community Development Modules lanjutan</span><h2 style="margin:2px 0">Modul #8–#19 · Orbit Tumbuh & Orbit Inti</h2><span class="small muted">Untuk komunitas yang sudah lewat tahap merintis. Tiap modul punya pokok bahasan, bedah kasus, dan lembar kerja.</span></div><a class="btn" href="#jenjang">Lihat di Upgrading Community</a></div>
+ v.insertAdjacentHTML('beforeend',`<section class="card stack cdlanjut"><div class="row between"><div><span class="eyebrow">Community Development Modules lanjutan</span><h2 style="margin:2px 0">Modul #8–#19 · Orbit Tumbuh & Orbit Inti</h2><span class="small muted">Untuk komunitas yang sudah lewat tahap merintis. Tiap modul punya pokok bahasan, bedah kasus, dan lembar kerja.</span></div><a class="btn" href="#jenjang">Lihat di Orbit</a></div>
  ${['menengah','makro'].map(lv=>{const L=JLV.find(l=>l.id===lv);return `<b class="small" style="color:${L.col[0]}">${L.emo} ${L.t}</b><div class="cdmap">${CD_LV[lv].map(m=>`<button class="cdm" data-om="${m}"><b>Modul #${MODUL[m].no}</b><span>${esc(MODUL[m].t)}</span><em>${lkDone(m)?'✍️ '+lkDone(m)+'/5':'Buka →'}</em></button>`).join('')}</div>`}).join('')}</section>`);
  v.querySelectorAll('.cdlanjut [data-om]').forEach(b=>b.onclick=()=>openModul(b.dataset.om))};
 
 /* ================= v11 · SMOOTHING: modul terpadu #1–#19, kota pager, peta belajar ================= */
-RT("akademi")[1]="Upgrading Community";
+RT("akademi")[1]="Orbit";
 // Modul Orbit Awal (#1–#7) dibuka di pembaca Modul Dasar (ada video & kuis); #8–#19 di jendela modul + lembar kerja.
 const _openModul10=openModul;
 openModul=function(m){const n=MODUL[m]&&MODUL[m].no;if(n&&n<=7&&typeof TAHAP!=='undefined'){const T=TAHAP.find(t=>t.mod.includes(m));if(T){closeModal();S.ak={t:T.id,ep:null,quiz:false,mod:m};location.hash='akademi';render();$('#main').scrollTop=0;return}}_openModul10(m)};
 function cdCard(m){const M=MODUL[m],lv=M.lv||'mikro',s=JST.find(x=>x.modul.includes(m)),vid=M.no<=7,dn=lkDone(m);
  return `<button class="cdm" data-om="${m}"><b>Modul #${M.no}</b><span>${esc(M.t)}</span><em>${vid?'🎬 Video + kuis':'📄 Baca + lembar kerja'}${s?' · P'+s.n:''}${dn?' · ✍️ '+dn+'/5':''}</em></button>`}
-function cdHub(cur,id){return `<section class="card stack cdhub" id="${id}"><div class="row between" style="align-items:flex-start"><div><span class="eyebrow">📘 Community Development Modules</span><h2 style="margin:2px 0">19 modul untuk 3 level</h2><span class="small muted">Pilih level. Satu modul menemani satu pertemuan Upgrading Community.</span></div><a class="btn sm" href="#jenjang">Upgrading Community ›</a></div>
+function cdHub(cur,id){return `<section class="card stack cdhub" id="${id}"><div class="row between" style="align-items:flex-start"><div><span class="eyebrow">📘 Community Development Modules</span><h2 style="margin:2px 0">19 modul untuk 3 level</h2><span class="small muted">Pilih level. Satu modul menemani satu pertemuan Orbit.</span></div><a class="btn sm" href="#jenjang">Orbit ›</a></div>
  <div class="seg lvseg" role="tablist" aria-label="Level modul">${JLV.map(L=>`<button role="tab" aria-selected="${cur===L.id}" data-cdlv="${L.id}" style="--c1:${L.col[0]}">${L.emo} ${L.t}<small>Modul #${MODUL[CD_LV[L.id][0]].no}–#${MODUL[CD_LV[L.id].slice(-1)[0]].no}</small></button>`).join('')}</div>
  <div class="cdmap">${CD_LV[cur].map(cdCard).join('')}</div>
  <span class="small muted">${cur==='mikro'?'Satu modul untuk satu pertemuan.':'Modul lanjutan: pokok bahasan, bedah kasus, dan lembar kerja yang tersimpan di akunmu.'}</span></section>`}
@@ -4234,7 +4234,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  TAHAP.splice(0,TAHAP.length,...mikro,...TAHAPX);TAHAPX.length=0;
  // badge per jenjang
  BADGES.splice(1,5,['b-mikro','Perintis','Tuntas 6 modul Orbit Awal','🌕'],['b-menengah','Penggerak','Tuntas 6 modul Orbit Tumbuh','🌍'],['b-makro','Arsitek Dampak','Tuntas 6 modul Orbit Inti','🪐']);
- const bq=BADGES.find(b=>b[0]==='b-quiz100');if(bq)bq[2]='Skor 5/5 di kuis modul';const bo=BADGES.find(b=>b[0]==='b-orbit');if(bo){bo[1]='Tamat Stage 1';bo[2]='Tuntas 18 modul Upgrading Community'}})();
+ const bq=BADGES.find(b=>b[0]==='b-quiz100');if(bq)bq[2]='Skor 5/5 di kuis modul';const bo=BADGES.find(b=>b[0]==='b-orbit');if(bo){bo[1]='Tamat Stage 1';bo[2]='Tuntas 18 modul Orbit'}})();
 badgesEarned=function(){const g=G(),out=new Set();if(epCount())out.add('b-first');JLV.forEach(L=>{if(TAHAP.filter(T=>T.lv===L.id).every(tahapDone))out.add('b-'+L.id)});
  if(streak()>=7||g.best7)out.add('b-streak7');if(Object.values(g.quiz).some(q=>q.best===5))out.add('b-quiz100');if(TAHAP.every(tahapDone))out.add('b-orbit');return out};
 // "Lanjut belajar" mulai dari jenjang komunitasmu
@@ -4248,7 +4248,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);if(T&&T.lv)S.akLv=T.lv;
  if(T&&S.ak.mod&&S.ak.mod.startsWith('CD')&&MODUL[S.ak.mod].pokok&&!v.querySelector('.mx-extra')){const M=MODUL[S.ak.mod],tj=v.querySelector('article.modul section.card');
   if(tj)tj.insertAdjacentHTML('afterend',`<section class="card stack mx-extra"><b>📚 Pokok bahasan</b><div class="mgrid">${M.pokok.map(([t,d],i)=>`<div class="mcard"><span class="mn">${i+1}</span><b>${esc(t)}</b><span class="small">${esc(d)}</span></div>`).join('')}</div><div class="notice"><b>🧩 Aktivitas workshop:</b> ${esc(M.aktivitas)}</div><div class="card stack" style="background:var(--gold-soft)"><b>🗂️ Bedah kasus (contoh fiktif)</b><span class="small">${esc(M.kasus)}</span></div><span class="small"><b>📦 Output:</b> ${M.output.map(esc).join(' · ')}</span><span class="small muted">Kerangka rujukan: ${esc(M.ref)}</span></section>`)}
  if((S.ak||{}).t||v.querySelector('.cdall'))return;
- const h1=v.querySelector('.phead h1'),ph=v.querySelector('.phead p');if(h1)h1.textContent='Upgrading Community';if(ph)ph.textContent='18 modul untuk 3 level. Satu modul = satu pertemuan Upgrading Community, lengkap dengan video, bacaan, lembar kerja, dan kuis.';
+ const h1=v.querySelector('.phead h1'),ph=v.querySelector('.phead p');if(h1)h1.textContent='Orbit';if(ph)ph.textContent='18 modul untuk 3 level. Satu modul = satu pertemuan Orbit, lengkap dengan video, bacaan, lembar kerja, dan kuis.';
  const phd=v.querySelector('.phead');if(phd)phd.insertAdjacentHTML('afterend',flowHTML(3));
  const top=v.querySelector('.ak-top'),how=v.querySelector('.how4'),j=v.querySelector('.journey');
  const my=myLevel();
@@ -4400,7 +4400,7 @@ vProfil=function(v){_vProfil12(v);const shop=v.querySelector('.shop');if(!shop)r
    Prinsip: rahmatan lil 'alamin, wasathiyah (moderat), adab sebelum ilmu, bertahap. Rujukan hadits dengan nomor hanya yang umum dikenal;
    yang belum pasti ditandai "perlu verifikasi". Fikih rinci dirujuk ke guru setempat. Format: [judul, sub, [[poin, narasi]×3], rujukan] */
 const AKAR_UNIT=[
- ['🌱','Mengenal Islam & Tujuan Hidup'],['☀️','Rukun Iman'],['🕌','Rukun Islam & Ibadah'],['📖','Al-Qur’an & Sunnah'],['🐪','Sirah Nabawiyah'],
+ ['🌟','Mengenal Islam & Tujuan Hidup'],['☀️','Rukun Iman'],['🕌','Rukun Islam & Ibadah'],['📖','Al-Qur’an & Sunnah'],['🐪','Sirah Nabawiyah'],
  ['💎','Akhlak Pribadi'],['🤝','Akhlak Sosial & Keluarga'],['🚀','Islam & Pengembangan Diri'],['🏛️','Peradaban & Sejarah'],['🌍','Muslim Muda Berkontribusi']];
 const AKAR_RAW=[
 // ---------- UNIT 1 · Mengenal Islam & Tujuan Hidup ----------
@@ -4532,7 +4532,7 @@ const AKAR=[];
   TCOL[id]=['#141A3F','#0A7D79'];
   AKAR.push({id,n,lv:'akar',unit:u,emo:AKAR_UNIT[u][0],t,tag:sub,mod:[],why:sub,out:'Catatan tangan 3 poin + 1 amalan',clips:[],ep:[ep],quiz,misi:[],ref})});
  TAHAP.push(...AKAR);
- BADGES.push(['b-akar','Fondasi Kokoh','Tuntas 100 materi Kelas Fondasi','🪴']);})();
+ BADGES.push(['b-akar','Fondasi Kokoh','Tuntas 100 materi Kelas Fondasi','🔭']);})();
 const akarOf=id=>AKAR.find(x=>x.id===id);
 const akarDone=()=>AKAR.filter(tahapDone).length;
 const akarCur=()=>AKAR.find(x=>!tahapDone(x))||null;
@@ -4563,12 +4563,12 @@ function capMode(on){CAP_ON=on;document.body.classList.toggle('nocap',on);let w=
 function akarRing(p,sz){return ring(p,sz,'#F2A93B')}
 function vAkar(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&isAdmin();
  const ep=cur&&cur.ep[0],vid=cur&&epDone(ep.id),qp=cur&&quizPassed(cur);
- v.innerHTML=`<header class="phead"><span class="ph-ic o">🪴</span><div><span class="eyebrow">Kelas dasar pengurus</span><h1>Kelas Fondasi</h1><p>Kelas dasar nilai dan karakter untuk pengurus. 100 materi berurutan; kurikulum lengkapnya terbuka setelah kamu menuntaskan semuanya.</p></div></header>
+ v.innerHTML=`<header class="phead"><span class="ph-ic o">🔭</span><div><span class="eyebrow">Kelas dasar pengurus</span><h1>Kelas Fondasi</h1><p>Kelas dasar nilai dan karakter untuk pengurus. 100 materi berurutan; kurikulum lengkapnya terbuka setelah kamu menuntaskan semuanya.</p></div></header>
  <section class="aknow"><div class="jnow-r">${akarRing(dn/100,96)}<span>${dn}<small>/100</small></span></div><div style="flex:1;min-width:0">
   ${cur?`<span class="eyebrow">${cur.emo} Materi ${cur.n} dari 100</span><h2>${esc(cur.t)}</h2><p>${esc(cur.tag)}</p>
   <div class="aksteps"><span class="${vid?'ok':'on'}">${vid?'✓':'1'} Tonton video</span><span class="${qp?'ok':vid?'on':''}">${qp?'✓':'2'} Kuis 5 soal (≥ 4 benar)</span><span>3 Materi ${cur.n+1<=100?cur.n+1:''} terbuka</span></div>
   <div class="row" style="gap:8px">${vid?`<button class="btn gold" id="akQuiz">📝 Kerjakan kuis</button><button class="btn" id="akPlay">▶ Tonton ulang</button>`:`<button class="btn gold" id="akPlay">▶ Mulai materi ${cur.n}</button>`}</div>`
-  :`<span class="eyebrow">Selamat</span><h2>100 materi tuntas 🌳</h2><p>Kurikulum lengkap Kelas Fondasi sekarang terbuka di bawah. Teruslah belajar kepada guru yang terpercaya.</p>`}</div></section>
+  :`<span class="eyebrow">Selamat</span><h2>100 materi tuntas 🪐</h2><p>Kurikulum lengkap Kelas Fondasi sekarang terbuka di bawah. Teruslah belajar kepada guru yang terpercaya.</p>`}</div></section>
  ${cur&&cur.n<100?`<div class="aklock">🔒 Materi ${cur.n+1} terbuka setelah Materi ${cur.n} tuntas. Materi berikutnya tidak ditampilkan agar alur berpikirnya tetap berurutan.</div>`:''}
  <section class="card stack akrule"><b>Aturan kelas</b><ul class="small" style="margin:0"><li>Materi dibuka satu per satu dan tidak bisa dilompati.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi, membuka alat tangkap layar, atau mencetak, layar berubah kosong. Catat dengan tangan atau ketik di catatan pribadi.</li><li>Materi dan rujukannya ditinjau pengajar. Bila ada yang belum jelas, tanyakan kepada pengajar.</li></ul></section>
  ${cur?`<section class="card stack"><div class="row between"><b>✍️ Catatan pribadi · Materi ${cur.n}</b><span class="small muted" id="aknS"></span></div><textarea id="akNote" rows="4" maxlength="2000" placeholder="Ketik dengan kata-katamu sendiri: 3 poin utama dan 1 amalan minggu ini…">${esc(g.akn[cur.n]||'')}</textarea><span class="small muted">Tersimpan di akunmu. Tidak bisa disalin dari layar materi, jadi tulis dengan kalimatmu sendiri.</span></section>`:''}
@@ -4583,7 +4583,7 @@ function vAkar(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
  v.querySelectorAll('[data-akr]').forEach(b=>b.onclick=()=>{S.ak={t:b.dataset.akr,ep:0,quiz:false,mod:null};location.hash='akademi';render()});
  const mo=$('#akMore');if(mo)mo.onclick=()=>{S.akAll=1;render()};
  const pv=$('#akPrev');if(pv)pv.onclick=()=>{S.akPrev=!S.akPrev;render()}}
-/* materi Akar diputar di pemutar Upgrading Community; halaman ringkasan tahap dialihkan ke Kelas Fondasi */
+/* materi Akar diputar di pemutar Orbit; halaman ringkasan tahap dialihkan ke Kelas Fondasi */
 const _akx13=akademiExtra;
 akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  if(T&&T.lv==='akar'){if(!tahapOpen(T)){S.ak={t:null};location.hash='pelita';return}
@@ -4592,7 +4592,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
   v.querySelectorAll('a[href="#jenjang"]').forEach(a=>{a.setAttribute('href','#akar');a.textContent='Kembali ke Kelas Fondasi'});return}
  _akx13(v);
  if(!(S.ak||{}).t&&!v.querySelector('.akpromo')){const c=v.querySelector('.cdall');const cur=akarCur(),dn=akarDone();
-  if(c)c.insertAdjacentHTML('beforebegin',`<a class="card akpromo" href="#pelita"><span class="akp-i">🪴</span><span style="min-width:0;flex:1"><span class="eyebrow">Kelas dasar pengurus</span><b>Kelas Fondasi · ${dn}/100 materi</b><span class="small muted">${cur?'Lanjut Materi '+cur.n+'. Materi dibuka berurutan, satu per satu.':'Semua materi tuntas 🌳'}</span></span><span class="btn sm primary">Buka kelas ›</span></a>`)}};
+  if(c)c.insertAdjacentHTML('beforebegin',`<a class="card akpromo" href="#pelita"><span class="akp-i">🔭</span><span style="min-width:0;flex:1"><span class="eyebrow">Kelas dasar pengurus</span><b>Kelas Fondasi · ${dn}/100 materi</b><span class="small muted">${cur?'Lanjut Materi '+cur.n+'. Materi dibuka berurutan, satu per satu.':'Semua materi tuntas 🪐'}</span></span><span class="btn sm primary">Buka kelas ›</span></a>`)}};
 /* mode lindung layar aktif di Kelas Fondasi dan saat memutar/kuis materi Akar */
 const _render13=render;
 render=function(){_render13();const r=route(),T=r==='akademi'?tFind((S.ak||{}).t):null;capMode(r==='pelita'||!!(T&&T.lv==='akar'))};
@@ -4732,7 +4732,7 @@ vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
  v.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const T=akarOf(b.dataset.pm);if(!T)return;if(!tahapOpen(T)&&!prev){toast('Materi '+T.n+' masih terkunci. Tuntaskan Materi '+(T.n-1)+' dulu ya 🔒');return}
   S.ak={t:T.id,ep:null,quiz:false,mod:null};location.hash='akademi';render();const m=$('#main');if(m)m.scrollTop=0});
  const pv=$('#akPrev');if(pv)pv.onclick=()=>{S.akPrev=!S.akPrev;render()}};
-/* halaman materi memakai halaman Upgrading Community (vTahap / vModul / video / kuis), ditambah detail Kelas Fondasi */
+/* halaman materi memakai halaman Orbit (vTahap / vModul / video / kuis), ditambah detail Kelas Fondasi */
 const _akx14=akademiExtra;
 akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  if(!(T&&T.lv==='akar')){_akx14(v);const p=v.querySelector('.akpromo');if(p){p.setAttribute('href','#pelita');const i=p.querySelector('.akp-i');if(i)i.textContent=PL_EMO}return}
@@ -4743,18 +4743,18 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  v.querySelectorAll('a[href="#jenjang"],a[href="#akar"]').forEach(a=>{a.setAttribute('href','#pelita');a.textContent='Kembali ke Kelas Fondasi'});
  const sv=()=>{clearTimeout(S._plT);S._plT=setTimeout(()=>{saveProg();const s=$('#plSaved');if(s)s.textContent='Tersimpan ✓'},500)};
  const notes=`<div class="card stack pl-ref"><span class="eyebrow">💭 Pertanyaan refleksi</span><b>${esc(T.rf)}</b><textarea id="plRf" rows="3" maxlength="1500" placeholder="Jawab dengan jujur, dengan kalimatmu sendiri…">${esc(g.akr[T.n]||'')}</textarea></div>
-  <div class="card stack pl-am"><span class="eyebrow">🌱 Praktik pekan ini</span><b>${esc(T.am)}</b><label class="misi"><input type="checkbox" id="plAm" ${g.aka[T.n]?'checked':''}><span>Sudah aku jalankan</span></label><span class="small muted">Centang kalau sudah benar-benar dijalankan ya. Isi dengan jujur, ini buat kamu sendiri 🤝</span></div>
+  <div class="card stack pl-am"><span class="eyebrow">🚀 Praktik pekan ini</span><b>${esc(T.am)}</b><label class="misi"><input type="checkbox" id="plAm" ${g.aka[T.n]?'checked':''}><span>Sudah aku jalankan</span></label><span class="small muted">Centang kalau sudah benar-benar dijalankan ya. Isi dengan jujur, ini buat kamu sendiri 🤝</span></div>
   <div class="card stack"><div class="row between"><span class="eyebrow">✍️ Catatan pribadi</span><span class="small muted" id="plSaved"></span></div><textarea id="plNote" rows="4" maxlength="2000" placeholder="Tulis 3 poin utama dengan kata-katamu sendiri…">${esc(g.akn[T.n]||'')}</textarea><span class="small muted">Tersimpan di akunmu. Layar materi tidak bisa disalin, jadi tulis dengan kalimatmu sendiri.</span></div>`;
- const wire=()=>{const rf=$('#plRf'),nt=$('#plNote'),am=$('#plAm');if(rf)rf.oninput=()=>{g.akr[T.n]=rf.value;sv()};if(nt)nt.oninput=()=>{g.akn[T.n]=nt.value;sv()};if(am)am.onchange=()=>{g.aka[T.n]=am.checked;saveProg();toast(am.checked?'Keren, semoga konsisten 🌱':'Oke, dicoba lagi pekan ini ya')}};
+ const wire=()=>{const rf=$('#plRf'),nt=$('#plNote'),am=$('#plAm');if(rf)rf.oninput=()=>{g.akr[T.n]=rf.value;sv()};if(nt)nt.oninput=()=>{g.akn[T.n]=nt.value;sv()};if(am)am.onchange=()=>{g.aka[T.n]=am.checked;saveProg();toast(am.checked?'Keren, semoga konsisten ✨':'Oke, dicoba lagi pekan ini ya')}};
  const tuj=`<section class="card stack pl-tj"><b>🎯 Setelah materi ini kamu bisa…</b><ul class="kp">${T.tj.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="row" style="gap:6px"><span class="small muted">Kata kunci:</span>${T.kw.map(k=>`<span class="tagm isl">${esc(k)}</span>`).join('')}</div></section>`;
  const bk=$('#back');
  if(S.ak.mod){ // bacaan materi
   if(bk)bk.textContent='‹ Materi '+T.n+': '+T.t;
   const hd=v.querySelector('.mod-h');if(hd){const ey=hd.querySelector('.eyebrow'),h=hd.querySelector('h1');if(ey)ey.textContent='Bacaan · Kelas Fondasi · Materi '+T.n+' dari 100';if(h)h.textContent=T.t;hd.insertAdjacentHTML('afterend',tuj)}
   const ar=v.querySelector('article.modul');if(ar&&!v.querySelector('#plRf'))ar.insertAdjacentHTML('beforeend',`<section class="stack pl-notes">${notes}</section>`);
-  const toc=v.querySelector('nav.toc');if(toc)toc.remove();v.querySelectorAll('.aksi .eyebrow').forEach(x=>x.textContent='🌱 Praktik pekan ini');
+  const toc=v.querySelector('nav.toc');if(toc)toc.remove();v.querySelectorAll('.aksi .eyebrow').forEach(x=>x.textContent='🚀 Praktik pekan ini');
   wire();return}
- if(S.ak.ep==null&&!S.ak.quiz){ // ringkasan materi, gaya halaman modul Upgrading Community
+ if(S.ak.ep==null&&!S.ak.quiz){ // ringkasan materi, gaya halaman modul Orbit
   if(bk){bk.textContent='‹ Kelas Fondasi';bk.onclick=()=>{S.ak={t:null};location.hash='pelita'}}
   const hero=v.querySelector('.tahap-hero');if(hero){const ey=hero.querySelector('.eyebrow');if(ey)ey.textContent='Kelas Fondasi · Unit '+(T.unit+1)+' · Materi '+T.n+' dari 100';hero.insertAdjacentHTML('afterend',tuj)}
   const mg=v.querySelector('.modgrid');if(mg){const h2=mg.parentElement.querySelector('h2');if(h2)h2.textContent='📖 Bacaan materi';const c=mg.querySelector('.modcard.isl');
@@ -4791,7 +4791,7 @@ const SRB_UNIT=[
  ['🤝','Persaudaraan: Kenapa Kita Berkumpul'],
  ['🕌','Adab Bermajelis'],
  ['⚖️','Amanah & Musyawarah'],
- ['🌱','Tumbuh Bersama'],
+ ['🤝','Tumbuh Bersama'],
  ['💡','Akhlak Penggerak'],
  ['🌍','Manfaat untuk Sekitar']];
 
@@ -5101,7 +5101,7 @@ function srbBelajarHTML(s,own,mem){const cfg=srbCfg(s),dn=srbDone(),cur=srbNext(
    :`<div class="empty"><b>Belum ada materi komunitas</b><span>${own?'Video, bacaan, slide, bahan diskusi, atau tugas. Bisa dikelompokkan per sesi.':'Pengurus belum menambahkan materi.'}</span>${own?'<button class="btn primary" id="kurAdd2">Tambah materi pertama</button>':''}</div>`}
   ${own&&tot?'<button class="btn sm primary" id="kurAdd" style="align-self:flex-start">+ Tambah materi</button>':''}
   ${legacy&&own?`<div class="notice small">Ada ${legacy} materi versi lama. <button class="btn sm" id="kurMig">Pindahkan</button></div>`:''}</section>
- <!--FORUM--><div class="notice small">Belajar lebih lanjut di <a href="#akademi" data-gosp2="orbit">Upgrading Community</a> dan <a href="#pelita">Kelas Fondasi</a>.</div>`}
+ <!--FORUM--><div class="notice small">Belajar lebih lanjut di <a href="#akademi" data-gosp2="orbit">Orbit</a> dan <a href="#pelita">Kelas Fondasi</a>.</div>`}
 
 function openKurForm(s,edit){const it=edit||{id:'',u:'',t:'',jenis:'bacaan',url:'',note:'',dur:'',poin:[]},units=[...new Set(kurList(s).map(x=>(x.u||'').trim()).filter(Boolean))];
  modal(`<form class="stack" id="kurf"><div class="row between"><h2>${edit?'Ubah materi':'Tambah materi komunitas'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
@@ -5157,7 +5157,7 @@ akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  v.querySelectorAll('a[href="#jenjang"],a[href="#akar"],a[href="#pelita"]').forEach(a=>{a.setAttribute('href','#serambi');a.textContent='Kembali ke Kelas Kelompok Belajar'});
  const bk=v.querySelector('button');if(bk&&/Kembali/.test(bk.textContent)&&!/Kelompok Belajar/.test(bk.textContent)){bk.innerHTML=ico('back')+' Kembali ke Kelas Kelompok Belajar';bk.onclick=()=>{S.ak={t:null};location.hash='serambi'}}
  const eb=v.querySelector('.phead .eyebrow');if(eb)eb.textContent=SRB_EMO+' Kelompok Belajar · Sesi '+T.n+' dari 24 · '+SRB_UNIT[T.unit][1];
- const ae=v.querySelector('section.aksi .eyebrow');if(ae)ae.textContent='🌱 Praktik bersama pekan ini';
+ const ae=v.querySelector('section.aksi .eyebrow');if(ae)ae.textContent='🚀 Praktik bersama pekan ini';
  /* bahan diskusi kelompok + amalan bersama di halaman materi */
  if(S.ak.ep!=null&&!v.querySelector('.srb-disk')){const a=v.querySelector('section.aksi')||v.querySelector('.vp')||v.querySelector('section');
   const g=G();g.srn=g.srn||{};
@@ -5230,7 +5230,7 @@ spMembers=function(id){const base=_spMembers18(id);if(!base||id==='orbit')return
 function openSwitcher(){const j=myJoined(),c=curSp(),all=j.map(spOf).filter(Boolean);
  const induk=all.filter(s=>s.official),milik=all.filter(s=>!s.official&&isOwnerSp(s)),ikut=all.filter(s=>!s.official&&!isOwnerSp(s));
  const row=s=>{const on=s.id===c,srb=!s.official&&srbCfg(s).on;
-  return `<button class="swi ${on?'on':''}" data-sw="${esc(s.id)}">${spAv(s,36)}<span style="min-width:0;flex:1"><b>${esc(s.n)}</b><span class="small muted">${s.official?'Wadah induk · Upgrading Community, Coaching, Networking':s.contoh?'Contoh (fiktif)':isOwnerSp(s)?'Kamu pemilik'+(srb?' · ruang materi aktif':''):'Anggota'+(srb?' · ada ruang materi':'')}</span></span>${on?'<span class="pill p-ok">Aktif</span>':'<span class="small muted">Pindah ›</span>'}</button>`};
+  return `<button class="swi ${on?'on':''}" data-sw="${esc(s.id)}">${spAv(s,36)}<span style="min-width:0;flex:1"><b>${esc(s.n)}</b><span class="small muted">${s.official?'Wadah induk · Orbit, Coaching, Networking':s.contoh?'Contoh (fiktif)':isOwnerSp(s)?'Kamu pemilik'+(srb?' · ruang materi aktif':''):'Anggota'+(srb?' · ada ruang materi':'')}</span></span>${on?'<span class="pill p-ok">Aktif</span>':'<span class="small muted">Pindah ›</span>'}</button>`};
  const grp=(t,l,note)=>l.length?`<div class="swgrp"><span class="eyebrow">${t}</span>${note?`<span class="small muted">${note}</span>`:''}<div class="swlist">${l.map(row).join('')}</div></div>`:'';
  modal(`<div class="stack swsheet"><div class="row between"><h2>Komunitas kamu</h2><button class="btn sm" data-close>Tutup</button></div>
  <button class="btn primary" id="swNew">${ico('plus')} Tambah komunitas</button>
