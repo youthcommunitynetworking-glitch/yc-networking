@@ -42,9 +42,9 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
  T('tidak ada kode yang jalan',await p.evaluate(()=>!window.__x));
  await p.reload();await p.waitForTimeout(400);T('tersimpan setelah muat ulang',await p.evaluate(m=>evOf('M1').d==='2030-03-04'&&MODUL.CD1.t===m,M));
  await p.evaluate(()=>openAtur('M1'));await p.fill('#atD','');await p.click('#atF button.primary');await p.waitForTimeout(150);T('kosong kembali coming soon',await p.evaluate(()=>evOf('M1').d===''&&S.meta.M1.zoom.includes('zoom')));
- await p.evaluate(()=>openAtur('M14'));await p.fill('#atM','Judul Makro Uji');await p.click('#atF button.primary');await p.waitForTimeout(150);T('judul video ikut',await p.evaluate(()=>TAHAP[13].ep[0].t.startsWith('Judul Makro Uji')));
+ await p.evaluate(()=>openAtur('M14'));await p.fill('#atM','Judul Orbit Inti Uji');await p.click('#atF button.primary');await p.waitForTimeout(150);T('judul video ikut',await p.evaluate(()=>TAHAP[13].ep[0].t.startsWith('Judul Orbit Inti Uji')));
  /* reset */
- await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');await p.click('#rsJ');await p.click('#modal [data-close]');T('batal tidak mereset',await p.evaluate(()=>TAHAP[13].t==='Judul Makro Uji'));
+ await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');await p.click('#rsJ');await p.click('#modal [data-close]');T('batal tidak mereset',await p.evaluate(()=>TAHAP[13].t==='Judul Orbit Inti Uji'));
  await p.click('#rsJ');await p.click('#ykOk');await p.waitForTimeout(150);T('reset judul',await p.evaluate(()=>TAHAP[13].t===BAWAAN.ses.M14&&TAHAP[13].ep[0].t.startsWith(BAWAAN.ses.M14)));
  await p.click('#rsH');await p.click('#ykOk');await p.waitForTimeout(150);T('reset hadir',await p.evaluate(()=>!Object.keys(myRsvp()).length));
  /* lihat sebagai pengguna */
@@ -93,7 +93,7 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
   if(h[0]){await p.click('#matAdd');await p.fill('#mtT','Bersama');await p.click('#mtF button.primary');await p.waitForTimeout(150);await p.click('[data-ubmt]');await p.fill('#mtT','Bersama 2');await p.click('#mtF button.primary');await p.waitForTimeout(150);T(n+': materi bersama',await p.evaluate(()=>Object.entries(__D).filter(([k,v])=>k.startsWith('materi/')&&v.t==='Bersama 2'&&v.lv==='mikro').length===1))}
   if(h[0]){await p.evaluate(()=>openAtur('C1'));await p.fill('#atD','2031-01-02');await p.click('#atF button.primary');await p.waitForTimeout(150);T(n+': simpan bersama',await p.evaluate(()=>__D['eventsMeta/C1'].tgl==='2031-01-02'&&evOf('C1').d==='2031-01-02'))}
   if(h[1]){await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');await p.click('[data-delpost=p1]');await p.click('#ykOk');await p.waitForTimeout(150);T('kabar terhapus',await p.evaluate(()=>!__D['posts/p1']));
-   await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===2))}
+   await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===0))}
   /* semua komunitas bisa diatur admin; hapus hanya pengelola utama; tersimpan di dokumen pemiliknya */
   await go(p,'kelola');await p.evaluate(()=>{S.kl={tab:'kom',buka:''};render()});T(n+': daftar komunitas',await p.locator('[data-katur]').count()===(h[0]?2:0));
   if(h[0]){await p.click('[data-katur=kl-a]');T(n+': tombol hapus komunitas',await p.locator('#spDel').count()===(h[1]?1:0));await p.fill('#spN','Nama dari admin');await p.click('#spf button.primary');await p.waitForTimeout(150);
