@@ -127,6 +127,11 @@
     "path": "klaim/{self}",
     "read": "interact",
     "write": "interact"
+   },
+   {
+    "path": "undangan",
+    "read": "admin",
+    "write": "admin"
    }
   ]
  }

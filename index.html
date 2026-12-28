@@ -127,7 +127,7 @@ h1{font-size:2rem;line-height:1.15} h2{font-size:1.35rem;line-height:1.2} h3{fon
 .p-boot{background:var(--red-soft);color:var(--red-text)}
 .p-warn{background:var(--red-soft);color:var(--red-text)}
 .p-ok{background:var(--accent);color:var(--accent-ink)}
-input[type=text],input[type=url],input[type=search],input[type=number],input[type=date],input[type=time],.stack input:not([type]),select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:10px 12px;min-height:44px}
+input[type=text],input[type=url],input[type=email],input[type=search],input[type=number],input[type=date],input[type=time],.stack input:not([type]),select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:10px 12px;min-height:44px}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 textarea{resize:vertical;min-height:76px}
 label{font-size:.88rem;font-weight:700;display:flex;flex-direction:column;gap:6px}
@@ -1357,14 +1357,14 @@ const ROUTES=[['beranda','Beranda','home'],['akademi','Orbit','cap'],['kelas','R
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
 const S={db:null,user:null,assets:null,mode:'connecting',myId:null,role:0,lihat:null,names:{},
  posts:[],communities:[],recordings:[],msgs:{},chan:'umum',rsvpAll:[],meta:{},spkAll:null,spkPub:[],
- prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[],klaimKu:null,ak:{t:null,ep:null,quiz:false},
+ prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[],undangan:[],klaimKu:null,ak:{t:null,ep:null,quiz:false},
  k:{course:null,lesson:null},acara:{tab:'upcoming',st:'all'},draft:ls.get('draft',Array(10).fill(0))};
 /* 3 jenis akun: 2 = pengelola utama (pemilik aplikasi), 1 = admin (Editor), 0 = pengguna */
 const PERAN=['Pengguna','Admin','Pengelola utama'];
 const peran=()=>S.lihat==null?S.role:Math.min(S.role,S.lihat);
 const isAdmin=()=>peran()>=1,isUtama=()=>peran()>=2;
 const milikku=by=>S.mode==='live'?by===S.myId:by==='me';
-const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[]},ls.get('local',{}));
+const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[],undangan:[]},ls.get('local',{}));
 function persistLocal(){if(S.mode==='live')return;ls.set('local',local);if(DEMO)ls.set('spk',S.spkAll)}
 const A11Y=Object.assign({fs:16,hc:0,sp:0,rm:0,th:'auto'},ls.get('a11y',{}));
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
@@ -3107,7 +3107,7 @@ function subChat(){if(chatUnsub)chatUnsub();const ch=S.chan;chatUnsub=S.db.colle
 async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,...capPeran(),by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
 function goLocal(){if(S.mode==='live')return;S.mode='local';S.myId=null;
  if(!DEMO&&!S.cfgDb&&S.role){S.meta=ls.get('meta',{});S.materi=local.materi;terapkanAtur()}
- ['posts','communities','recordings','cevents','kreator','awal','klaim'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
+ ['posts','communities','recordings','cevents','kreator','awal','klaim','undangan'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
  if(!S._lpInt){S._lpInt=setInterval(persistLocal,4000);addEventListener('pagehide',persistLocal);document.addEventListener('visibilitychange',persistLocal)}
  render()}
 async function boot(){
@@ -3142,7 +3142,8 @@ async function boot(){
   db.collection('cevents').orderBy('at','desc').limit(200).onSnapshot(s=>{S.cevents=docs(s);render()},()=>{});
   syncBoard();
   db.doc('klaim/'+S.myId).onSnapshot(s=>{S.klaimKu=s.exists?s.data():null;render()},()=>{});
-  if(S.role>=1)db.collection('klaim').limit(1000).onSnapshot(s=>{S.klaim=docs(s);resolveNames(S.klaim.map(d=>d.id));if(route()==='kelola')render()},()=>{});
+  if(S.role>=1)db.collection('klaim').limit(1000).onSnapshot(s=>{S.klaim=docs(s);resolveNames(S.klaim.map(d=>d.id));rapikanKode();if(route()==='kelola')render()},()=>{});
+  if(S.role>=1)db.collection('undangan').limit(1000).onSnapshot(s=>{S.undangan=docs(s);rapikanKode();if(route()==='kelola')render()},()=>{});
   if(S.role>=1)db.collection('speakers').onSnapshot(s=>{S.spkAll=docs(s);if(route()==='pembicara')render()},()=>{});
   subChat();resolveNames([S.myId]);render();
  }catch(e){clearTimeout(fb);goLocal()}
@@ -5426,7 +5427,8 @@ spMembers=function(id){const base=_spMembers18(id);if(!base||id==='orbit')return
    - peran aktif: S.prog.sbg = '' (anggota) | 'kre' | 'kom:{id ruang}', hanya berlaku untuk profil milik sendiri
    - kreator/{uid}: profil kreator, satu per akun, diisi pemiliknya
    - awal/{id}: profil yang disiapkan admin; `uid` terisi setelah pemiliknya mengambil alih
-   - klaim/{uid} = {list:[{id,n,type,pesan,at,st:''|'ok'|'no'}]}: permintaan ambil alih, hanya terbaca admin dan pengirimnya
+   - klaim/{uid} = {list:[{id,n,type,pesan,at,st:''|'kode'|'ok'|'no',kode?}]}: permintaan ambil alih, hanya terbaca admin dan pengirimnya
+   - undangan/{id data awal} = {email,kode}: hanya terbaca admin; awal/{id}.kh = sidik SHA-256 kodenya. Dihapus setelah profil diambil.
    ============================================================ */
 const uidKu=()=>S.myId||'me';
 async function tulisDoc(coll,id,d){if(S.mode==='live'){await S.db.doc(coll+'/'+id).set(d);return}
@@ -5438,7 +5440,8 @@ const punyaku=c=>!!c&&!c.contoh&&!c.awal&&!!c.uid&&c.uid===uidKu();
 /* data awal bawaan = komunitas anchor di CIRCLES; dokumen awal/{id} menimpanya */
 function awalList(semua){const m=new Map(CIRCLES.filter(c=>!c.contoh).map(c=>[c.id,c]));
  S.awal.forEach(d=>m.set(d.id,{...(m.get(d.id)||{}),...d}));
- return [...m.values()].filter(a=>!a.hapus&&typeof a.n==='string'&&(semua||!a.uid)).map(a=>({...a,type:a.type==='kreator'?'kreator':'komunitas',bid:(a.bid||[]).filter(b=>BIDANG[b]),fresh:false,awal:1}))}
+ const diambil=semua?null:new Set([...userSpaces(),...S.kreator].map(x=>x.dari).filter(Boolean));
+ return [...m.values()].filter(a=>!a.hapus&&typeof a.n==='string'&&(semua||(!a.uid&&!diambil.has(a.id)))).map(a=>({...a,type:a.type==='kreator'?'kreator':'komunitas',bid:(a.bid||[]).filter(b=>BIDANG[b]),fresh:false,awal:1}))}
 const pernahAnchor=(id,uid)=>!!id&&awalList(1).some(a=>a.id===id&&a.anchor&&a.uid===uid);
 function awalCocok(n,type,persis){const q=nmKey(n);if(q.length<3)return [];return awalList().filter(a=>a.type===type&&(persis?nmKey(a.n)===q:nmKey(a.n).includes(q)||q.includes(nmKey(a.n))))}
 function cekAwal(id,type){const el=$('#'+id);if(!el)return;const d=document.createElement('div');d.className='stack';d.hidden=true;el.closest('label').insertAdjacentElement('afterend',d);
@@ -5459,20 +5462,21 @@ function gantiPeran(k,diam){S.prog.sbg=k;saveProg();closeModal();const a=sbg();
  if(a.k==='kom')setCur(a.s.id);else if(a.k==='kre'){ls.set('cur','orbit');S.ci={...(S.ci||{}),open:kreatorCircle(kreKu()).id};location.hash='circle';render()}else setCur('orbit');
  if(!diam)toast('Sekarang kamu masuk sebagai '+(a.k?a.n:'anggota'))}
 /* satu lembar untuk ganti peran dan pindah ruang, dibuka dari logo atau foto kanan atas */
-function openSwitcher(){const c=curSp(),a=sbg(),all=myJoined().map(spOf).filter(Boolean),milik=userSpaces().filter(isOwnerSp),ikut=all.filter(s=>!isOwnerSp(s)),k=kreKu(),tg=klaimKu().filter(x=>x.st!=='ok');
+function openSwitcher(){const c=curSp(),a=sbg(),all=myJoined().map(spOf).filter(Boolean),milik=userSpaces().filter(isOwnerSp),ikut=all.filter(s=>!isOwnerSp(s)),k=kreKu(),tg=klaimKu().filter(x=>!x.st||x.st==='no');
  const row=(attr,on,av,n,ket,pil)=>`<button class="swi ${on?'on':''}" ${attr}>${av}<span style="min-width:0;flex:1"><b>${esc(n)}</b><span class="small muted">${esc(ket)}</span></span>${on?`<span class="pill p-ok">${pil}</span>`:'<span aria-hidden="true">›</span>'}</button>`,
   diri={k:'',n:nameOf(S.myId)||'Kamu'};
  modal(`<div class="stack swsheet"><div class="row between"><h2>Masuk sebagai</h2><button class="btn sm" data-close>Tutup</button></div>
  <div class="swlist">${row('data-pr=""',!a.k,avPeran(diri,40),diri.n,'Anggota','Aktif')}${k?row('data-pr="kre"',a.k==='kre',avPeran({k:'kre',n:k.name},40),k.name,'Kreator','Aktif'):''}${milik.map(s=>row(`data-pr="kom:${esc(s.id)}"`,a.k==='kom'&&a.s.id===s.id,spAv(s,40),s.n,'Komunitas yang kamu kelola','Aktif')).join('')}</div>
  ${tg.map(x=>`<div class="klm"><p><b>${esc(x.n)}</b><br><span class="small">${x.st==='no'?'Belum disetujui pengelola. Kamu bisa mengirim ulang dengan keterangan yang lebih jelas.':'Menunggu persetujuan pengelola YC Networking.'}</span></p>${x.st==='no'?`<button class="btn sm" data-klaim="${esc(x.id)}">Kirim ulang</button>`:DEMO?`<button class="btn sm" data-anggap="${esc(x.id)}">Pratinjau: anggap disetujui</button>`:''}</div>`).join('')}
  <div class="row"><button class="btn primary" id="swNew">${ico('plus')} Tambah komunitas</button>${k?'':`<button class="btn" id="swKre">${ico('plus')} Jadi kreator</button>`}</div>
+ <button class="tautan" id="swKode" style="align-self:flex-start">Punya kode undangan?</button>
  <div class="swgrp"><span class="eyebrow">Pindah ruang</span><div class="swlist">${ikut.map(s=>row(`data-sw="${esc(s.id)}"`,s.id===c,spAv(s,36),s.n,s.official?'Ruang utama':s.contoh?'Contoh (fiktif)':'Kamu anggota','Di sini')).join('')}</div></div>
  <a class="btn" href="#jelajah" data-close style="align-self:flex-start">${ico('search')} Cari komunitas lain</a></div>`);
  const m=q=>document.querySelectorAll('#modal '+q);
  m('[data-pr]').forEach(b=>b.onclick=()=>gantiPeran(b.dataset.pr));m('[data-sw]').forEach(b=>b.onclick=()=>{closeModal();setCur(b.dataset.sw)});
  m('[data-klaim]').forEach(b=>b.onclick=()=>openKlaim(b.dataset.klaim));
  m('[data-anggap]').forEach(b=>b.onclick=async()=>{const x=klaimKu().find(y=>y.id===b.dataset.anggap);await setujuKlaim({...x,uid:'me'});closeModal();render();toast(x.n+' sekarang milikmu');openSwitcher()});
- $('#swNew').onclick=()=>openSpaceForm();const kr=$('#swKre');if(kr)kr.onclick=()=>openKreatorForm()}
+ $('#swKode').onclick=openKode;$('#swNew').onclick=()=>openSpaceForm();const kr=$('#swKre');if(kr)kr.onclick=()=>openKreatorForm()}
 /* ---------- ambil alih profil yang disiapkan admin ---------- */
 const klaimBersih=l=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string').slice(0,20);
 function klaimKu(){return klaimBersih(((S.mode==='live'?S.klaimKu:S.klaim.find(x=>x.id==='me'))||{}).list)}
@@ -5491,21 +5495,54 @@ function openKlaim(id){const a=awalList().find(x=>x.id===id);if(!a){toast('Profi
   try{await tulisDoc('klaim',uidKu(),{list,at:Date.now()});if(S.mode==='live')S.klaimKu={list}}catch(x){if(b)b.disabled=false;toast(pesanGagal(x));return}
   closeModal();render();toast('Permintaan terkirim. Statusnya ada di “Masuk sebagai”.')}}
 async function tandaiKlaim(k,st){const d=S.klaim.find(x=>x.id===k.uid);await tulisDoc('klaim',k.uid,{list:klaimBersih(d&&d.list).map(x=>x.id===k.id?{...x,st}:x),at:Date.now()})}
+/* isi awal profil milik pemiliknya */
+function profilDari(a){const [w1,w2]=String(a.w||'').split(',').map(x=>x.trim()),pr=PROV.includes(w1),kota=a.kota||(pr?'':w1||''),prov=a.prov||(pr?w1:w2||'');
+ return a.type==='kreator'?{name:a.n,tag:a.tag||'',city:a.w||[kota,prov].filter(Boolean).join(', '),bid:a.bid,desc:a.desc||'',plat:a.plat||'',reach:a.reach||'',open:a.open||[],url:a.url||'',dari:a.id,at:Date.now()}
+  :{id:'aw-'+a.id,dari:a.id,n:a.n,emo:BID_EMO[a.bid[0]]||'🪐',col:a.bid[0]?BIDANG[a.bid[0]][1]:SPCOL[1],cat:a.tag||'',bid:a.bid,basis:a.basis||'',since:a.since||'',size:a.size||'',kuat:a.kuat||[],butuh:a.butuh||[],logo:'',poster:'',kota,prov,d:a.desc||'',ch:['umum','diskusi','pengumuman'],pub:true,at:Date.now()}}
+async function tandaiDiambil(a,k){const {awal,fresh,id,hapus,kh,...isi}=a;await tulisDoc('awal',a.id,{...isi,uid:k.uid,at:Date.now()});if(S.undangan.some(x=>x.id===a.id))await hapusDoc('undangan',a.id);await tandaiKlaim(k,'ok')}
 /* urutannya aman diulang: profil pindah dulu, baru data awal ditandai sudah diambil */
-async function setujuKlaim(k){const a=awalList(1).find(x=>x.id===k.id);if(!a||(a.uid&&a.uid!==k.uid)){const e=new Error('taken');e.code='sudah_diambil';throw e}
- const [w1,w2]=String(a.w||'').split(',').map(x=>x.trim()),pr=PROV.includes(w1),kota=a.kota||(pr?'':w1||''),prov=a.prov||(pr?w1:w2||'');
- if(a.type==='kreator'){if(!S.kreator.some(x=>x.id===k.uid))await tulisDoc('kreator',k.uid,{name:a.n,tag:a.tag||'',city:a.w||[kota,prov].filter(Boolean).join(', '),bid:a.bid,desc:a.desc||'',plat:a.plat||'',reach:a.reach||'',open:a.open||[],url:a.url||'',dari:a.id,at:Date.now()})}
- else{const list=daftarSp(k.uid);if(!list.some(x=>x.dari===a.id)){const it={id:'aw-'+a.id,dari:a.id,n:a.n,emo:BID_EMO[a.bid[0]]||'🪐',col:a.bid[0]?BIDANG[a.bid[0]][1]:SPCOL[1],cat:a.tag||'',bid:a.bid,basis:a.basis||'',since:a.since||'',size:a.size||'',kuat:a.kuat||[],butuh:a.butuh||[],logo:'',poster:'',kota,prov,d:a.desc||'',ch:['umum','diskusi','pengumuman'],pub:true,at:Date.now()};
+async function setujuKlaim(k){const a=awalList(1).find(x=>x.id===k.id),oleh=[...userSpaces().map(x=>[x.dari,x.by]),...S.kreator.map(x=>[x.dari,x.id])].find(x=>x[0]===k.id);
+ if(!a||(a.uid&&a.uid!==k.uid)||(oleh&&oleh[1]!==k.uid)){const e=new Error('taken');e.code='sudah_diambil';throw e}
+ if(a.type==='kreator'){if(!S.kreator.some(x=>x.id===k.uid))await tulisDoc('kreator',k.uid,profilDari(a))}
+ else{const list=daftarSp(k.uid);if(!list.some(x=>x.dari===a.id)){const it=profilDari(a);
   if(S.mode==='live')await S.db.doc('spaces/'+k.uid).set({list:[...list,it],at:Date.now()});else{local7.spaces=[...local7.spaces,{...it,by:k.uid}];ls.set('v7spaces',local7.spaces)}}}
- const {awal,fresh,id,hapus,...isi}=a;await tulisDoc('awal',a.id,{...isi,uid:k.uid,at:Date.now()});await tandaiKlaim(k,'ok')}
+ await tandaiDiambil(a,k)}
+/* ---------- kode undangan: pemilik langsung dapat profilnya tanpa menunggu persetujuan ---------- */
+const LINK_APP='https://claude.ai/artifact/J2ArWDB3AdrYQFXL9VrkCT',rapiKode=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+async function sidik(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ycn:'+rapiKode(t)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function kodeBaru(){const h='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=crypto.getRandomValues(new Uint8Array(12));return [...a].map((x,i)=>(i&&i%4===0?'-':'')+h[x%32]).join('')}
+function openKode(){modal(`<form class="stack" id="kdF"><div class="row between"><h2>Kode undangan</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <p style="margin:0">Profilmu mungkin sudah disiapkan tim YC Networking. Masukkan kodenya, lalu lengkapi sendiri.</p>
+ <label>Kode<input type="text" id="kdT" required maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX"></label>${DEMO?'<span class="small muted">Untuk mencoba pratinjau ini, pakai COBA-COBA-COBA.</span>':''}
+ <span id="kdE" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Ambil profilku</button></form>`);
+ $('#kdF').onsubmit=async e=>{e.preventDefault();const b=e.submitter,salah=q=>{if(b)b.disabled=false;$('#kdE').hidden=false;$('#kdE').textContent=q};if(b)b.disabled=true;
+  try{const kode=$('#kdT').value,h=await sidik(kode),a=awalList().find(x=>x.kh===h);if(!a)return salah('Kode tidak cocok atau sudah dipakai.');
+   if(a.type==='kreator'&&kreKu())return salah('Akun ini sudah punya profil kreator.');
+   const isi=profilDari(a);await tulisDoc('klaim',uidKu(),{list:[...klaimKu().filter(x=>x.id!==a.id),{id:a.id,n:a.n,type:a.type,pesan:'',kode:rapiKode(kode),at:Date.now(),st:'kode'}],at:Date.now()});
+   if(a.type==='kreator')await tulisDoc('kreator',uidKu(),isi);else await saveMySpaces([...mySpaceList(),isi]);
+   gantiPeran(a.type==='kreator'?'kre':'kom:'+isi.id,1);/* tunggu pindah halaman selesai, karena itu menutup lembar yang terbuka */
+   setTimeout(()=>{if(a.type==='kreator')openKreatorForm(kreKu()||isi);else openSpaceForm(mySpaceList().find(x=>x.id===isi.id)||isi)},120);toast(a.n+' sekarang milikmu. Lengkapi yuk')}
+  catch(x){salah(pesanGagal(x))}}}
+/* di perangkat admin: data awal yang kodenya sudah dipakai ditandai selesai, email undangannya dihapus */
+let _rapi=false;async function rapikanKode(){if(_rapi||!isAdmin())return;_rapi=true;
+ try{for(const d of [...S.klaim])for(const x of klaimBersih(d.list).filter(y=>y.st==='kode')){const a=awalList(1).find(y=>y.id===x.id),u=S.undangan.find(y=>y.id===x.id);if(a&&!a.uid&&u&&rapiKode(u.kode)===x.kode)await tandaiDiambil(a,{...x,uid:d.id})}}catch(e){}_rapi=false}
+const emailOk=t=>/^[^\s@|]+@[^\s@|]+\.[^\s@|]+$/.test(t);
+async function openUndang(id){const a=awalList().find(x=>x.id===id);if(!a||!isAdmin())return;let u=S.undangan.find(x=>x.id===id)||{};
+ try{if(!u.kode){u={email:u.email||'',kode:kodeBaru(),at:Date.now()};await tulisDoc('undangan',id,u)}const h=await sidik(u.kode);if(a.kh!==h){const {awal,fresh,id:_,...isi}=a;await tulisDoc('awal',id,{...isi,kh:h})}}catch(x){toast(pesanGagal(x));return}
+ const teks=`Halo! Profil ${a.n} sudah disiapkan di YC Networking, tinggal kamu lengkapi sendiri.\n\n1. Buka ${LINK_APP}\n2. Masuk dengan akun Claude.\n3. Tekan foto di kanan atas, lalu “Punya kode undangan?”\n4. Masukkan kode: ${u.kode}\n\nKode ini khusus untukmu, jangan dibagikan ya.`;
+ modal(`<div class="stack"><div class="row between"><h2>Undang ${esc(a.n)}</h2><button class="btn sm" data-close>Tutup</button></div>
+ <label>Teks undangan<textarea id="udT" rows="10" readonly>${esc(teks)}</textarea></label>
+ <div class="row"><button class="btn primary" id="udS">Salin undangan</button>${emailOk(u.email||'')?`<a class="btn" id="udM" target="_blank" rel="noopener" href="mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent('Profil '+a.n+' di YC Networking')}&body=${encodeURIComponent(teks)}">Buka di email</a>`:''}</div>
+ <span class="small muted">${u.email?'Untuk '+esc(u.email)+'. ':''}Aplikasi ini tidak mengirim email sendiri. Kamu yang mengirimnya, lewat email atau chat.</span></div>`);
+ $('#udS').onclick=()=>navigator.clipboard.writeText(teks).then(()=>toast('Undangan disalin')).catch(()=>{$('#udT').select();toast('Tahan teksnya lalu pilih Salin')})}
 /* ---------- Kelola: permintaan dan data awal ---------- */
 function klAwal(b){const kl=klaimMasuk(),aw=awalList(1).sort((x,y)=>(x.uid?1:0)-(y.uid?1:0)||x.n.localeCompare(y.n,'id'));
  b.innerHTML=(kl.length?`<section class="card stack"><h2>Minta ambil alih</h2>${kl.map((k,i)=>`<div class="klm"><p><b>${esc(k.n)}</b> · ${esc(nameOf(k.uid)||'Anggota')}<br><span class="small">${esc(k.pesan||'')}</span></p><div class="row"><button class="btn sm primary" data-kok="${i}">Setujui</button><button class="btn sm" data-kno="${i}">Tolak</button></div></div>`).join('')}</section>`:'')+
  `<details class="card runbox" data-klg="awal" ${S.kl.buka==='awal'?'open':''}><summary><b>Data awal</b><span class="small muted">${aw.filter(x=>!x.uid).length} menunggu pemilik</span></summary><div class="lip"><div class="row"><button class="btn sm primary" id="awBaru">Tambah satu</button><button class="btn sm" id="awBanyak">Isi banyak sekaligus</button></div>
- ${aw.map(a=>`<button class="kl-row" data-aw="${esc(a.id)}" ${a.uid?'disabled':''}><span><b>${esc(a.n)}</b><span class="small muted">${a.type==='kreator'?'Kreator':'Komunitas'} · ${a.uid?'Sudah diisi '+esc(nameOf(a.uid)||'pemiliknya'):'Menunggu pemilik'}</span></span>${a.uid?'':'<span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span>'}</button>`).join('')||'<p class="small muted">Belum ada data awal.</p>'}</div></details>`;
+ ${aw.map(a=>`<div class="kl-row"><span><b>${esc(a.n)}</b><span class="small muted">${a.type==='kreator'?'Kreator':'Komunitas'} · ${a.uid?'Sudah diisi '+esc(nameOf(a.uid)||'pemiliknya'):'Menunggu pemilik'}</span></span>${a.uid?'':`<span class="row" style="gap:6px;flex:none;flex-wrap:nowrap"><button class="btn sm" data-aw="${esc(a.id)}" aria-label="Ubah ${esc(a.n)}">Ubah</button><button class="btn sm" data-ud="${esc(a.id)}" aria-label="Undang ${esc(a.n)}">Undang</button></span>`}</div>`).join('')||'<p class="small muted">Belum ada data awal.</p>'}</div></details>`;
  b.querySelectorAll('[data-kok]').forEach(x=>x.onclick=async()=>{const k=kl[+x.dataset.kok];x.disabled=true;try{await setujuKlaim(k)}catch(e){toast(e.code==='sudah_diambil'?'Profil ini sudah diambil orang lain. Tolak permintaan ini.':pesanGagal(e));x.disabled=false;return}render();toast(k.n+' sudah pindah ke pemiliknya')});
  b.querySelectorAll('[data-kno]').forEach(x=>x.onclick=async()=>{const k=kl[+x.dataset.kno];x.disabled=true;try{await tandaiKlaim(k,'no')}catch(e){toast(pesanGagal(e));x.disabled=false;return}render();toast('Permintaan ditolak')});
- $('#awBaru').onclick=()=>openAwal();$('#awBanyak').onclick=openAwalBanyak;b.querySelectorAll('[data-aw]').forEach(x=>x.onclick=()=>openAwal(x.dataset.aw))}
+ $('#awBaru').onclick=()=>openAwal();$('#awBanyak').onclick=openAwalBanyak;b.querySelectorAll('[data-aw]').forEach(x=>x.onclick=()=>openAwal(x.dataset.aw));b.querySelectorAll('[data-ud]').forEach(x=>x.onclick=()=>openUndang(x.dataset.ud))}
 const idAwal=n=>(nmKey(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'profil')+'-'+Math.random().toString(36).slice(2,6);
 const sudahAda=(n,type,id)=>[...awalList(1),...allCircles()].some(c=>c.id!==id&&c.type===type&&nmKey(c.n)===nmKey(n));
 function openAwal(id){if(!isAdmin())return;const a=id?awalList(1).find(x=>x.id===id):null;if(id&&!a)return;const t=a?a.type:'komunitas',inp=(i,l,v,m,x='')=>`<label>${l}<input type="text" id="${i}" maxlength="${m}" value="${esc(v||'')}" ${x}></label>`;
@@ -5514,25 +5551,26 @@ function openAwal(id){if(!isAdmin())return;const a=id?awalList(1).find(x=>x.id==
  <label>Jenis<select id="awT">${[['komunitas','Komunitas'],['kreator','Kreator']].map(([k,l])=>`<option value="${k}" ${k===t?'selected':''}>${l}</option>`).join('')}</select></label>
  ${inp('awN','Nama',a&&a.n,60,'required')}${inp('awK','Kalimat singkat',a&&a.tag,90)}${inp('awW','Kota atau provinsi',a&&a.w,60)}${bidField(a?a.bid:[])}
  <label>Tentang<textarea id="awD" rows="3" maxlength="300">${esc(a&&a.desc||'')}</textarea></label><label>Tautan akun resmi (boleh kosong)<input type="url" id="awU" maxlength="300" value="${esc(a&&a.url||'')}" placeholder="https://…"></label>
- <span class="small muted">Isi dengan data yang memang sudah publik. Tanpa nomor HP dan alamat pribadi.</span><span id="awE" class="pill p-warn" role="alert" hidden></span>
+ <label>Email pemilik (boleh kosong)<input type="email" id="awM" maxlength="120" autocomplete="off" value="${esc((S.undangan.find(x=>x.id===id)||{}).email||'')}"></label><span class="small muted">Email hanya terbaca pengelola, dipakai untuk mengundang, dan dihapus setelah profilnya diambil.</span>
+ <span class="small muted">Isian lain tampil ke semua orang, jadi pakai data yang memang sudah publik. Tanpa nomor HP dan alamat pribadi.</span><span id="awE" class="pill p-warn" role="alert" hidden></span>
  <div class="row between">${a&&isUtama()?'<button type="button" class="btn bahaya" id="awDel">Hapus</button>':'<span></span>'}<button class="btn primary">Simpan</button></div></form>`);wireBid();
  const isi=()=>{const {awal,fresh,id:_,...x}=a||{};return x};
- const dl=$('#awDel');if(dl)dl.onclick=()=>yakin('Hapus data awal ini?','“'+a.n+'” tidak tampil lagi di daftar.','Hapus',()=>CIRCLES.some(c=>c.id===id)?tulisDoc('awal',id,{...isi(),hapus:1,at:Date.now()}):hapusDoc('awal',id),'Data awal dihapus');
- $('#awF').onsubmit=async e=>{e.preventDefault();const salah=q=>{$('#awE').hidden=false;$('#awE').textContent=q},n=$('#awN').value.trim(),u=$('#awU').value.trim(),type=$('#awT').value,b=e.submitter;
-  if(!n)return salah('Nama tidak boleh kosong.');if(u&&!tautanOk(u))return salah('Tautan harus diawali https://');if(sudahAda(n,type,id))return salah('“'+n+'” sudah ada di daftar.');
-  if(b)b.disabled=true;try{await tulisDoc('awal',id||idAwal(n),{...isi(),type,n,tag:$('#awK').value.trim(),w:$('#awW').value.trim(),kota:'',prov:'',bid:readBid(),desc:$('#awD').value.trim(),url:u,at:a&&a.at||Date.now()})}catch(x){if(b)b.disabled=false;return salah(pesanGagal(x))}
+ const dl=$('#awDel');if(dl)dl.onclick=()=>yakin('Hapus data awal ini?','“'+a.n+'” tidak tampil lagi di daftar.','Hapus',async()=>{if(S.undangan.some(x=>x.id===id))await hapusDoc('undangan',id);if(CIRCLES.some(c=>c.id===id))await tulisDoc('awal',id,{...isi(),hapus:1,at:Date.now()});else await hapusDoc('awal',id)},'Data awal dihapus');
+ $('#awF').onsubmit=async e=>{e.preventDefault();const salah=q=>{$('#awE').hidden=false;$('#awE').textContent=q},n=$('#awN').value.trim(),u=$('#awU').value.trim(),type=$('#awT').value,b=e.submitter,ml=$('#awM').value.trim(),ud=S.undangan.find(x=>x.id===id)||{},idb=id||idAwal(n);
+  if(!n)return salah('Nama tidak boleh kosong.');if(u&&!tautanOk(u))return salah('Tautan harus diawali https://');if(ml&&!emailOk(ml))return salah('Alamat emailnya belum benar.');if(sudahAda(n,type,id))return salah('“'+n+'” sudah ada di daftar.');
+  if(b)b.disabled=true;try{if(ml!==(ud.email||''))await tulisDoc('undangan',idb,{email:ml,kode:ud.kode||'',at:Date.now()});await tulisDoc('awal',idb,{...isi(),type,n,tag:$('#awK').value.trim(),w:$('#awW').value.trim(),kota:'',prov:'',bid:readBid(),desc:$('#awD').value.trim(),url:u,at:a&&a.at||Date.now()})}catch(x){if(b)b.disabled=false;return salah(pesanGagal(x))}
   S.kl.buka='awal';closeModal();render();toast('Data awal tersimpan')}}
 function openAwalBanyak(){if(!isAdmin())return;const kunci=t=>Object.keys(BIDANG).find(k=>nmKey(BIDANG[k][0])===nmKey(t))||'';
  modal(`<form class="stack" id="abF"><div class="row between"><h2>Isi banyak sekaligus</h2><button type="button" class="btn sm" data-close>Batal</button></div>
- <p class="small muted" style="margin:0">Satu baris satu profil, dipisah tanda <b>|</b>. Hanya jenis dan nama yang wajib.<br><span class="mono">Komunitas | Nama | Kota | Bidang | Kalimat singkat</span></p>
+ <p class="small muted" style="margin:0">Satu baris satu profil, dipisah tanda <b>|</b>. Hanya jenis dan nama yang wajib.<br><span class="mono">Komunitas | Nama | Kota | Bidang | Kalimat singkat | Email</span><br>Email hanya terbaca pengelola.</p>
  <label class="sr" for="abT">Daftar</label><textarea id="abT" rows="8" placeholder="Kreator | Nama panggung | Bandung | Seni &amp; desain | Belajar gambar dari nol"></textarea>
  <span class="small muted">Bidang: ${Object.values(BIDANG).map(x=>esc(x[0])).join(', ')}.</span><span id="abE" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Simpan semua</button></form>`);
  $('#abF').onsubmit=async e=>{e.preventDefault();const rows=[],lihat=new Set(),salah=q=>{$('#abE').hidden=false;$('#abE').textContent=q};let lewat=0;
-  for(const [i,l] of $('#abT').value.split('\n').entries()){if(!l.trim())continue;const [j,n,w,b,t]=l.split('|').map(x=>x.trim()),type=nmKey(j);
-   if(!['komunitas','kreator'].includes(type)||!n)return salah('Baris '+(i+1)+': tulis “Komunitas” atau “Kreator”, lalu namanya.');if(b&&!kunci(b))return salah('Baris '+(i+1)+': bidang “'+b+'” belum dikenal.');
-   const k=type+nmKey(n);if(lihat.has(k)||sudahAda(n,type)){lewat++;continue}lihat.add(k);rows.push({type,n:n.slice(0,60),w:(w||'').slice(0,60),bid:b?[kunci(b)]:[],tag:(t||'').slice(0,90),desc:'',url:'',at:Date.now()})}
+  for(const [i,l] of $('#abT').value.split('\n').entries()){if(!l.trim())continue;const [j,n,w,b,t,ml]=l.split('|').map(x=>x.trim()),type=nmKey(j);
+   if(!['komunitas','kreator'].includes(type)||!n)return salah('Baris '+(i+1)+': tulis “Komunitas” atau “Kreator”, lalu namanya.');if(b&&!kunci(b))return salah('Baris '+(i+1)+': bidang “'+b+'” belum dikenal.');if(ml&&!emailOk(ml))return salah('Baris '+(i+1)+': alamat emailnya belum benar.');
+   const k=type+nmKey(n);if(lihat.has(k)||sudahAda(n,type)){lewat++;continue}lihat.add(k);rows.push([{type,n:n.slice(0,60),w:(w||'').slice(0,60),bid:b?[kunci(b)]:[],tag:(t||'').slice(0,90),desc:'',url:'',at:Date.now()},(ml||'').slice(0,120)])}
   if(!rows.length)return salah(lewat?'Semua nama itu sudah ada di daftar.':'Belum ada baris yang diisi.');if(rows.length>200)return salah('Maksimal 200 baris sekali simpan.');
-  const b=e.submitter;if(b)b.disabled=true;let ok=0;try{for(const d of rows){await tulisDoc('awal',idAwal(d.n),d);ok++}}catch(x){if(b)b.disabled=false;return salah(ok+' tersimpan, sisanya gagal. '+pesanGagal(x))}
+  const b=e.submitter;if(b)b.disabled=true;let ok=0;try{for(const [d,ml] of rows){const id=idAwal(d.n);if(ml)await tulisDoc('undangan',id,{email:ml,kode:'',at:Date.now()});await tulisDoc('awal',id,d);ok++}}catch(x){if(b)b.disabled=false;return salah(ok+' tersimpan, sisanya gagal. '+pesanGagal(x))}
   S.kl.buka='awal';closeModal();render();toast(ok+' data awal tersimpan'+(lewat?', '+lewat+' nama dobel dilewati':''))}}
 /* ---------- cari komunitas: kejutan acak ---------- */
 function openKejutan(){const l=komDir().filter(s=>!s.official&&!isMember(s.id)&&(!S.jbid||s.bid.includes(S.jbid))),p=l.filter(s=>s.id!==S.jKej),c=p.length?p:l;if(!c.length){toast('Kamu sudah kenal semuanya');return}

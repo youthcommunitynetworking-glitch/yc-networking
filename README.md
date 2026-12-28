@@ -23,8 +23,9 @@ Kelola > Komunitas berisi semua komunitas. Admin dan pengelola utama bisa mengub
 Satu akun bisa berganti peran lewat "Masuk sebagai" (logo atau foto kanan atas): anggota, kreator, atau komunitas yang dikelolanya. Peran aktif ada di `S.prog.sbg`; nama peran di kabar dan obrolan hanya dipakai kalau profilnya memang milik penulisnya (`namaPeran()`).
 - Daftar sendiri: komunitas di `spaces/{uid}`, profil kreator di `kreator/{uid}` (satu per akun).
 - Data awal: admin mengisi `awal/{id}` di Kelola > Komunitas (satu per satu atau banyak sekaligus). Komunitas anchor di `CIRCLES` ikut jadi data awal. Pemiliknya menekan "Ini komunitasku", permintaannya masuk `klaim/{uid}`, lalu admin menyetujui dan profilnya pindah ke akun pemilik.
+- Undangan: tombol Undang di data awal membuat kode sekali pakai dan teks siap kirim. Email dan kode asli ada di `undangan/{id}` (hanya admin), `awal/{id}.kh` hanya menyimpan sidiknya. Aplikasi tidak bisa mengirim email sendiri.
 - Formulir pendaftaran mengecek data awal supaya tidak ada profil dobel. Profil berlabel Contoh hanya tampil di pratinjau dan berkas lokal, tidak di aplikasi bersama.
-- Aturan database baru: `awal`, `klaim`, `kreator` (lihat `aturan-db.json`).
+- Aturan database baru: `awal`, `klaim`, `kreator`, `undangan` (lihat `aturan-db.json`).
 
 ## Kelas Fondasi di Asesmen
 Nilai pribadi (0-100) = kebiasaan 10 karakter (maks. 70) + Kelas Fondasi (maks. 30), bobotnya di `BOBOT_PRI` dan masih usulan. Skor Kelas Fondasi = jumlah nilai kuis terbaik materi yang tuntas (sampai 1 poin per materi, dari 100). Level komunitas tetap hanya dari 10 indikator komunitas.

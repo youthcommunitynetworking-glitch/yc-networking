@@ -35,5 +35,11 @@ let ok=0,no=0;const T=(n,c,x)=>{c?ok++:no++;if(!c)console.log('GAGAL',n,x===unde
  T('level komunitas tetap',await p.evaluate(()=>!S.prog.assess&&myLevel()===null));
  await go('pelita');await p.click('#keNilai');await p.waitForTimeout(150);T('dari kelas ke nilainya',await p.evaluate(()=>S.asm==='fon'&&location.hash==='#asesmen'));
  for(const w of [360,768,1280]){await p.setViewportSize({width:w,height:800});await go('jelajah');await p.evaluate(()=>openSwitcher());T('tidak melebar '+w,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&(m=>m.scrollWidth<=m.clientWidth+1)(document.querySelector('.swsheet'))));await p.evaluate(()=>closeModal())}
+ /* kode undangan langsung memberi profilnya */
+ await p.evaluate(async()=>{closeModal();await tulisDoc('awal','uji-kode',{type:'komunitas',n:'Uji Kode',tag:'a',w:'Bandung',bid:['seni'],kh:await sidik('ABCD-EFGH-JKLM'),at:1})});
+ await p.evaluate(()=>openSwitcher());await p.click('#swKode');await p.fill('#kdT','SALAH');await p.click('#kdF button.primary');await p.waitForTimeout(150);T('kode salah ditolak',await p.isVisible('#kdE'));
+ await p.fill('#kdT','abcd efgh jklm');await p.click('#kdF button.primary');await p.waitForTimeout(300);T('kode benar langsung jadi pemilik dan diminta melengkapi',await p.evaluate(()=>sbg().n==='Uji Kode'&&document.querySelector('#spN').value==='Uji Kode'&&!awalList().some(a=>a.id==='uji-kode')));
+ await p.fill('#spN','Uji Kode Baru');await p.click('#spf button.primary');await p.waitForTimeout(200);T('ganti nama tidak memunculkan data awal lagi',await p.evaluate(()=>!allCircles().some(c=>c.id==='uji-kode')&&mySpaceList().some(x=>x.n==='Uji Kode Baru'&&x.dari==='uji-kode')));
+ T('kode tidak bisa dipakai dua kali',await p.evaluate(async()=>{const h=await sidik('ABCDEFGHJKLM');return !awalList().some(a=>a.kh===h)}));
  T('tanpa error',!errs.length,errs);
  console.log('LULUS',ok,'GAGAL',no);await b.close();process.exit(no?1:0)})();
