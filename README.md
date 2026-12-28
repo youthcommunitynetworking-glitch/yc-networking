@@ -19,6 +19,13 @@ Semua acara tanpa tanggal tampil "Coming soon". Pembuat acara (atau admin) mengi
 ## Kelola komunitas (v26.4)
 Kelola > Komunitas berisi semua komunitas. Admin dan pengelola utama bisa mengubah profil, materi, dan survei komunitas mana pun; perubahan disimpan di dokumen `spaces/{pemilik}`. Tombol hapus hanya untuk pemilik komunitas dan pengelola utama. Catatan: aturan db memberi admin izin tulis ke dokumen `spaces` (`aturan-db.json`), jadi larangan hapus komunitas untuk admin dijaga oleh tampilan, bukan oleh server.
 
+## Satu login, banyak peran
+Satu akun bisa berganti peran lewat "Masuk sebagai" (logo atau foto kanan atas): anggota, kreator, atau komunitas yang dikelolanya. Peran aktif ada di `S.prog.sbg`; nama peran di kabar dan obrolan hanya dipakai kalau profilnya memang milik penulisnya (`namaPeran()`).
+- Daftar sendiri: komunitas di `spaces/{uid}`, profil kreator di `kreator/{uid}` (satu per akun).
+- Data awal: admin mengisi `awal/{id}` di Kelola > Komunitas (satu per satu atau banyak sekaligus). Komunitas anchor di `CIRCLES` ikut jadi data awal. Pemiliknya menekan "Ini komunitasku", permintaannya masuk `klaim/{uid}`, lalu admin menyetujui dan profilnya pindah ke akun pemilik.
+- Formulir pendaftaran mengecek data awal supaya tidak ada profil dobel. Profil berlabel Contoh hanya tampil di pratinjau dan berkas lokal, tidak di aplikasi bersama.
+- Aturan database baru: `awal`, `klaim`, `kreator` (lihat `aturan-db.json`).
+
 ## Isi Kelas Fondasi bisa diubah penyelenggara
 Isi awalnya (keislaman) tetap ada di kode: `AKAR_RAW` dan `AKAR_X`. Admin dan pengelola utama mengubah judul, tiga poin, refleksi, praktik, rujukan, dan kuis lewat Kelola > Acara > Kelas Fondasi, atau tombol "Ubah materi ini" di halaman materi. Perubahan tersimpan di `eventsMeta/F{nomor}` (`fondasi`); kuis otomatis mengikuti tiga poin kecuali ditulis sendiri. Kembali ke isi awal hanya untuk pengelola utama.
 

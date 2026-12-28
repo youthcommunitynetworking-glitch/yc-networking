@@ -102,6 +102,31 @@
     "path": "feedback/{self}",
     "read": "interact",
     "write": "interact"
+   },
+   {
+    "path": "awal",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "kreator",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "kreator/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "klaim",
+    "read": "admin",
+    "write": "admin"
+   },
+   {
+    "path": "klaim/{self}",
+    "read": "interact",
+    "write": "interact"
    }
   ]
  }

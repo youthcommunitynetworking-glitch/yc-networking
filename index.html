@@ -953,7 +953,7 @@ body.nocap #view textarea,body.nocap #view input{-webkit-user-select:text;user-s
 .swgrp .eyebrow{margin:0}
 .swgrp+.swgrp{padding-top:8px;border-top:1px solid var(--line)}
 .swi{align-items:center;gap:10px}
-#modal .swi>.pill,.swi>span.small{flex:0 0 auto;width:auto;align-self:center;white-space:nowrap}
+.swi>span[aria-hidden]:not(.spav){flex:none!important}#modal .swi>.pill,.swi>span.small{flex:0 0 auto;width:auto;align-self:center;white-space:nowrap}
 .newsp{border:1px solid #0A7D7955;background:linear-gradient(180deg,rgba(11,138,134,.08),transparent)}
 .newsp ol{display:flex;flex-direction:column;gap:6px}
 
@@ -1144,8 +1144,22 @@ a.mat{text-decoration:none}.mat-t{flex:1;min-width:0;display:flex;flex-direction
 #view label.ksearch{flex:none}.soonbox h2{align-self:flex-start;margin:0;padding:4px 12px;border-radius:999px;background:var(--gold-soft);font:700 .82rem/1.4 var(--f-body)}.aknow .btn{margin-top:10px}.aknow .jnow-r span{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .mtile .kti-e{font-size:1.5rem;line-height:1}
 /* direktori komunitas dan kreator */
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
-.kcard{flex-direction:row;align-items:center;gap:12px;padding:12px;border-radius:18px;overflow:visible}.kcard .kbody{flex:1;min-width:0;padding:0;display:flex;flex-direction:column;gap:2px}.kcard .kname{min-height:0;text-align:left;overflow-wrap:anywhere}.kcard small{color:var(--muted)}.kcard>.btn{flex:none}
+.kgrid{display:grid}
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.kcard{position:relative;gap:10px;padding:0 12px 14px;border-radius:22px;overflow:hidden;align-items:stretch;text-align:center}
+.kc-t{margin:0 -12px;height:84px;margin-bottom:34px;display:grid;place-items:end center;background:radial-gradient(circle at 50% 118%,transparent 46px,rgba(255,255,255,.28) 47px 48.5px,transparent 49.5px 74px,rgba(255,255,255,.2) 75px 76.5px,transparent 77.5px),radial-gradient(circle at 16% 26%,#F2A93B 0 5px,transparent 6px),radial-gradient(circle at 84% 58%,rgba(255,255,255,.75) 0 3px,transparent 4px),var(--c)}
+.kc-t .spav{width:64px;height:64px;font-size:32px;margin-bottom:-30px;border-radius:20px;rotate:-6deg;background:#fff;box-shadow:0 0 0 4px var(--surface),0 10px 20px -10px rgba(20,26,63,.6);transition:rotate .2s ease,scale .2s ease}
+.kcard:nth-child(even) .spav{rotate:6deg}.kcard:hover .spav,.kcard:active .spav{rotate:0deg;scale:1.08}
+.kc-c{position:absolute;top:8px;right:8px;padding:2px 9px;border-radius:999px;background:#fff;color:#141A3F;font-size:.74rem;font-weight:700}
+.kcard .kbody{flex:1;min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px}.kcard .kname{min-height:0;text-align:center;overflow-wrap:anywhere;font-size:1rem;line-height:1.25}.kcard .kname::after{content:'';position:absolute;inset:0}
+.kcard p{margin:0;font-size:.88rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kcard small{color:var(--muted)}.kcard>.btn{flex:none;position:relative;z-index:1;justify-content:center}
+.geng{display:flex;flex-direction:column;gap:12px;padding:20px 16px;border-radius:24px;color:#fff;overflow:hidden;background:radial-gradient(circle at 104% -14%,transparent 88px,rgba(124,137,214,.55) 89px 90.5px,transparent 92px 138px,rgba(124,137,214,.4) 139px 140.5px,transparent 142px),radial-gradient(circle at 92% 6%,#F2A93B 0 24px,transparent 25px),#141A3F}
+.geng h2{margin:0;color:#fff;font-size:1.55rem}.geng p{margin:0;color:#DDE1F5;max-width:30ch}.geng .btn{align-self:flex-start}.geng .ksearch{border-color:rgba(255,255,255,.35)}
+.gchip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 .92rem/1 var(--f-body);cursor:pointer;white-space:nowrap}.gchip[aria-pressed=true]{background:#F2A93B;border-color:#F2A93B;color:#141A3F}
+.kejut{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}.kejut .kc-t{width:calc(100% + 24px);border-radius:20px;height:110px}.kejut h2,.kejut p{margin:0}
+.spav.bulat{border-radius:50%;font-weight:700;background:var(--c)}.spav.bulat>span{font-size:.42em}.tautan{border:0;background:none;padding:6px 2px;color:var(--accent-text);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.klm{padding:14px;border-radius:18px;background:var(--gold-soft);display:flex;flex-direction:column;gap:8px}.klm p{margin:0}.klm .btn{align-self:flex-start}
+@media(prefers-reduced-motion:reduce){.kc-t .spav{transition:none}}
 .krg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:center}.kr-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.kr-b b{margin-top:4px}.kr-b small{color:var(--muted);line-height:1.3}
 .pk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.pk h1{margin:0;overflow-wrap:anywhere;max-width:100%}.pk p{margin:0;color:var(--muted)}.pk .clogo.big{margin:0;color:#fff}.pk-a{justify-content:center}.pk-d{margin:0}
 .composer:not(:focus-within):has(textarea:placeholder-shown)>.row{display:none}.composer:not(:focus-within) textarea:placeholder-shown{height:48px;min-height:0;overflow:hidden}
@@ -1342,14 +1356,14 @@ const ROUTES=[['beranda','Beranda','home'],['akademi','Orbit','cap'],['kelas','R
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
 const S={db:null,user:null,assets:null,mode:'connecting',myId:null,role:0,lihat:null,names:{},
  posts:[],communities:[],recordings:[],msgs:{},chan:'umum',rsvpAll:[],meta:{},spkAll:null,spkPub:[],
- prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],materi:[],ak:{t:null,ep:null,quiz:false},
+ prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[],klaimKu:null,ak:{t:null,ep:null,quiz:false},
  k:{course:null,lesson:null},acara:{tab:'upcoming',st:'all'},draft:ls.get('draft',Array(10).fill(0))};
 /* 3 jenis akun: 2 = pengelola utama (pemilik aplikasi), 1 = admin (Editor), 0 = pengguna */
 const PERAN=['Pengguna','Admin','Pengelola utama'];
 const peran=()=>S.lihat==null?S.role:Math.min(S.role,S.lihat);
 const isAdmin=()=>peran()>=1,isUtama=()=>peran()>=2;
 const milikku=by=>S.mode==='live'?by===S.myId:by==='me';
-const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[]},ls.get('local',{}));
+const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[],kreator:[],awal:[],klaim:[]},ls.get('local',{}));
 function persistLocal(){if(S.mode==='live')return;ls.set('local',local);if(DEMO)ls.set('spk',S.spkAll)}
 const A11Y=Object.assign({fs:16,hc:0,sp:0,rm:0,th:'auto'},ls.get('a11y',{}));
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
@@ -1667,13 +1681,13 @@ function chatHTML(msgs,ch){let out='',hariT='',byT='',tT=0;
  msgs.forEach((m,i)=>{
   const h=hariLabel(m.at);
   if(h!==hariT){out+=`<div class="daysep"><span>${esc(h)}</span></div>`;hariT=h;byT='';}
-  const mine=m.by===(S.myId||'me'),nm=nameOf(m.by);
+  const mine=m.by===(S.myId||'me'),pub=namaPeran(m),nm=pub||nameOf(m.by);
   const sambung=m.by===byT&&(m.at-tT)<3e5;   /* orang sama, jeda < 5 menit */
   byT=m.by;tT=m.at;
   out+=`<div class="msg ${mine?'mine':''}${sambung?' lanjut':''}">`+
    (sambung?'<div class="av-spacer" aria-hidden="true"></div>':`<div class="av ${avCls(m.by)}" aria-hidden="true">${esc(initials(m.kom||nm))}</div>`)+
    `<div class="bub">`+
-   (sambung?'':`<span class="who">${esc(mine?'Kamu':(nm||'Anggota'))}${m.kom?' · '+esc(m.kom):''}</span>`)+
+   (sambung?'':`<span class="who">${esc(mine?(pub?'Kamu sebagai '+pub:'Kamu'):(nm||'Anggota'))}${pub?labelPeran(m):m.kom?' · '+esc(m.kom):''}</span>`)+
    `<p>${esc(m.text)}<time datetime="${new Date(m.at).toISOString()}">${jamHHMM(m.at)}</time></p>${ch&&m.id&&(mine||isUtama())?`<button class="delx" data-delmsg="${esc(ch)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`;
  });
  return out}
@@ -2717,9 +2731,13 @@ const CIRCLES=[
 /* Satu daftar komunitas: ruang yang didaftarkan anggota ikut jadi profil, profil lama dengan nama sama tidak diulang */
 const nmKey=x=>String(x||'').trim().toLowerCase();
 const CI_SP={averrous:'aveuros'};
-function spaceCircle(x){return {id:'sp:'+x.id,sp:x.id,type:'komunitas',n:x.n,w:[x.kota,x.prov].filter(Boolean).join(', '),basis:x.basis||'',bid:(x.bid||[]).filter(b=>BIDANG[b]),tag:x.cat||'',desc:x.d||'',kuat:x.kuat||[],butuh:x.butuh||[],size:x.size||'',since:x.since||'',cl:(JLV.find(l=>l.id===x.lv)||{}).t||'',fresh:true,by:''}}
-function allCircles(){const us=userSpaces().map(spaceCircle),dup=new Set([...us,...CIRCLES].map(c=>nmKey(c.n)));
- return [...CIRCLES,...us,...S.communities.filter(c=>c.type==='kreator'||!dup.has(nmKey(c.name))).map(c=>({id:'k-'+c.id,doc:c.id,type:c.type||'komunitas',n:c.name,w:c.city,basis:c.basis,bid:(c.bid||[]).filter(b=>BIDANG[b]),tag:c.tag||c.focus||'',desc:c.desc||'',kuat:c.kuat||[],butuh:c.butuh||[],size:c.size||'',since:c.since||'',plat:c.plat||'',reach:c.reach||'',open:c.open||[],fresh:true,by:''}))]}
+function spaceCircle(x){return {id:'sp:'+x.id,sp:x.id,type:'komunitas',n:x.n,w:[x.kota,x.prov].filter(Boolean).join(', '),basis:x.basis||'',bid:(x.bid||[]).filter(b=>BIDANG[b]),tag:x.cat||'',desc:x.d||'',kuat:x.kuat||[],butuh:x.butuh||[],size:x.size||'',since:x.since||'',cl:(JLV.find(l=>l.id===x.lv)||{}).t||'',uid:x.by,anchor:pernahAnchor(x.dari,x.by),fresh:true,by:''}}
+/* profil contoh hanya untuk pratinjau dan berkas lokal; di aplikasi bersama semua data diisi orang */
+const contohOk=()=>!!DEMO||!(window.claude&&window.claude.use);
+function kreatorCircle(c){return {id:c.lama?'k-'+c.lama:'kr-'+c.id,uid:c.lama?c.by:c.id,type:'kreator',n:c.name,w:c.city,bid:(c.bid||[]).filter(b=>BIDANG[b]),tag:c.tag||'',desc:c.desc||'',plat:c.plat||'',reach:c.reach||'',open:c.open||[],url:c.url||'',anchor:pernahAnchor(c.dari,c.id),fresh:true,by:''}}
+function allCircles(){const us=userSpaces().map(spaceCircle),k0=contohOk()?CIRCLES.filter(c=>c.contoh):[],kre=semuaKreator().map(kreatorCircle),ada=new Set([...us,...kre].map(c=>c.type+nmKey(c.n))),
+  aw=awalList().filter(a=>!ada.has(a.type+nmKey(a.n))),dup=new Set([...us,...k0,...aw].map(c=>nmKey(c.n)));
+ return [...aw,...k0,...us,...kre,...S.communities.filter(c=>c.type!=='kreator'&&!dup.has(nmKey(c.name))).map(c=>({id:'k-'+c.id,doc:c.id,type:'komunitas',n:c.name,w:c.city,basis:c.basis,bid:(c.bid||[]).filter(b=>BIDANG[b]),tag:c.tag||c.focus||'',desc:c.desc||'',kuat:c.kuat||[],butuh:c.butuh||[],size:c.size||'',since:c.since||'',fresh:true,by:''}))]}
 function roomOf(c){return c.type==='kreator'?null:spOf(c.sp||CI_SP[c.id]||c.id)||null}
 function circleOf(x){return allCircles().find(c=>{const q=roomOf(c);return q&&q.id===x.id})||null}
 /* acara dari komunitas yang diikuti atau yang kamu jadi anggotanya */
@@ -2750,32 +2768,37 @@ function vCircleProfile(v,c){const rm=roomOf(c),evs=circleEvents(c),mt=matches(c
  v.innerHTML=`<button class="btn sm" id="back" style="align-self:flex-start">‹ ${kre?'Semua kreator':'Semua komunitas'}</button>
  <section class="pk"><div class="clogo big ${kre?'round':''}" style="background:${bannerBg(c)}">${esc(initials(c.n))}</div><h1>${esc(c.n)}</h1><p>${esc(c.tag||'')}</p>
   <div class="row" style="gap:6px;justify-content:center">${c.anchor?'<span class="pill p-ok" data-term="anchor">✓ Anchor</span>':''}${c.contoh?'<span class="pill p-warn">Contoh (fiktif)</span>':''}${(c.bid||[]).map(b=>`<span class="tagb" style="--c:${BIDANG[b][1]}">${esc(BIDANG[b][0])}</span>`).join('')}</div>
-  <div class="row pk-a">${joinBtn(c)}<button class="btn sm" id="kolab">Ajak kolaborasi</button><button class="btn sm" id="share">Bagikan</button></div>
+  <div class="row pk-a">${punyaku(c)?'<button class="btn sm primary" id="pkUbah">Ubah profil</button>':joinBtn(c)}<button class="btn sm" id="kolab" ${punyaku(c)?'hidden':''}>Ajak kolaborasi</button><button class="btn sm" id="share">Bagikan</button></div>
   <span class="small muted">${rm?memCount(rm).toLocaleString('id-ID')+' anggota':followers(c.id)+' pengikut'} · ${evs.length} acara</span></section>
- <p class="pk-d">${esc(c.desc||'Profil lengkap menyusul.')}</p>
+ ${c.awal?klaimKotak(c):''}
+ <p class="pk-d">${esc(c.desc||'Profil lengkap menyusul.')}</p>${tautanOk(c.url)?`<a class="btn sm" style="align-self:flex-start" href="${esc(c.url)}" target="_blank" rel="noopener">${ico('ext')} Buka akun resminya</a>`:''}
  ${kre&&(c.open||[]).length?`<section class="stack" style="gap:8px"><h2 class="evh">Bisa diajak</h2><div class="row" style="gap:6px">${c.open.map(o=>`<span class="pill p-s1">${esc(o)}</span>`).join('')}</div></section>`:''}
  ${evs.length?`<section class="stack"><h2 class="evh">Acara</h2><div class="evms">${evs.map(evMini).join('')}</div></section>`:''}
  <section class="stack" style="gap:10px">${lip('Kekuatan dan kebutuhan',kk)}${lip('Data lengkap',data?`<dl class="kv">${data}</dl>`:'')}
  ${lip('Cocok diajak kolaborasi',mt.map(x=>`<button class="mini" data-circ="${x.id}"><span class="clogo sm ${x.type==='kreator'?'round':''}">${esc(initials(x.n))}</span><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${esc((x.kuat||x.open||[]).slice(0,2).join(' · '))}</span></span></button>`).join(''))}</section>`;
  $('#back').onclick=()=>{S.ci.open=null;S.jv=c.type==='kreator'?'kre':'kom';location.hash='jelajah'};
- wireCircles(v);v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));
+ wireCircles(v);v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));v.querySelectorAll('[data-klaim]').forEach(b=>b.onclick=()=>openKlaim(b.dataset.klaim));
+ const pu=$('#pkUbah');if(pu)pu.onclick=()=>kre?openKreatorForm(kreKu()):openSpaceForm(ruangSp(c.sp).find(x=>x.id===c.sp));
  $('#kolab').onclick=()=>{modal(`<form class="stack" id="kf2"><div class="row between"><h2>Ajak ${esc(c.n)} kolaborasi</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Ide kolaborasinya<textarea id="kT" rows="4" required maxlength="600" placeholder="Contoh: bikin kelas + aksi bersih sungai bareng, Desember ini…"></textarea></label><span class="small muted">Ajakan terbit di Kabar dengan topik “Ide kolaborasi” dan menyebut ${esc(c.n)}. Jangan cantumkan nomor pribadi; lanjutkan di Obrolan.</span><button class="btn primary">Kirim ajakan</button></form>`);
-  $('#kf2').onsubmit=async e=>{e.preventDefault();try{await save('posts',{text:'🤝 Ajakan kolaborasi untuk '+c.n+': '+$('#kT').value.trim(),sp:'orbit',pub:true,space:'kolab',kom:S.prog.kom,by:S.myId||'me',at:Date.now(),likes:[],replies:[]});closeModal();toast('Ajakan terbit di Kabar, topik Ide kolaborasi');if(S.mode!=='live')render()}catch(x){}}};
+  $('#kf2').onsubmit=async e=>{e.preventDefault();try{await save('posts',{text:'🤝 Ajakan kolaborasi untuk '+c.n+': '+$('#kT').value.trim(),sp:'orbit',pub:true,space:'kolab',...capPeran(),by:S.myId||'me',at:Date.now(),likes:[],replies:[]});closeModal();toast('Ajakan terbit di Kabar, topik Ide kolaborasi');if(S.mode!=='live')render()}catch(x){}}};
  $('#share').onclick=()=>{const t=c.n+' di YC Networking: '+(c.tag||'');navigator.clipboard.writeText(t).then(()=>toast('Teks profil disalin, tinggal tempel 📋')).catch(()=>toast(t))};
 }
-function openKreatorForm(){
- modal(`<form class="stack" id="cfm2"><div class="row between"><h2>Daftar sebagai kreator</h2><button type="button" class="btn sm" data-close>Batal</button></div>
- <label>Nama panggung<input type="text" id="cN" required maxlength="80"></label>
- <label>Kontenmu tentang apa? (1 kalimat)<input type="text" id="cT" required maxlength="90" placeholder="Tips belajar 60 detik…"></label>
- <div class="grid2"><label>Kota / provinsi<input type="text" id="cW" required maxlength="60"></label><label>Platform utama<input type="text" id="cP" maxlength="60" placeholder="TikTok · Instagram"></label></div>
- ${bidField([])}
- <label>Jangkauan<select id="cR"><option>< 5 rb pengikut</option><option>5–10 rb pengikut</option><option>10–50 rb pengikut</option><option>50–100 rb pengikut</option><option>> 100 rb pengikut</option></select></label><label>Terbuka untuk (pisah koma)<input type="text" id="cO" maxlength="120" placeholder="Kolaborasi konten, MC acara, kelas"></label>
- <label>Deskripsi singkat<textarea id="cD" rows="3" maxlength="400"></textarea></label>
- <p class="muted small" style="margin:0">Yang tampil cuma profil publik ini. Jangan cantumkan nomor pribadi (UU PDP No. 27/2022).</p><button class="btn primary">Terbitkan profil</button></form>`);
- wireBid();
- $('#cfm2').onsubmit=async e=>{e.preventDefault();
-  const doc={type:'kreator',name:$('#cN').value.trim(),tag:$('#cT').value.trim(),city:$('#cW').value.trim(),bid:readBid(),desc:$('#cD').value.trim(),plat:$('#cP').value.trim(),reach:$('#cR').value,open:komaList('#cO'),at:Date.now(),by:S.myId||'me'};
-  try{await save('communities',doc);closeModal();S.jv='kre';render();toast('Profil kreator terbit 🎉')}catch(x){}};
+function openKreatorForm(edit){const d=edit||{},R=['< 5 rb pengikut','5–10 rb pengikut','10–50 rb pengikut','50–100 rb pengikut','> 100 rb pengikut'];
+ modal(`<form class="stack" id="cfm2"><div class="row between"><h2>${edit?'Ubah profil kreator':'Daftar sebagai kreator'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label>Nama panggung<input type="text" id="cN" required maxlength="80" value="${esc(d.name||'')}"></label>
+ <label>Kontenmu tentang apa? (1 kalimat)<input type="text" id="cT" required maxlength="90" value="${esc(d.tag||'')}" placeholder="Tips belajar 60 detik…"></label>
+ <div class="grid2"><label>Kota / provinsi<input type="text" id="cW" required maxlength="60" value="${esc(d.city||'')}"></label><label>Platform utama<input type="text" id="cP" maxlength="60" value="${esc(d.plat||'')}" placeholder="TikTok · Instagram"></label></div>
+ ${bidField(d.bid||[])}
+ <label>Tautan akun resmi (boleh kosong)<input type="url" id="cU" maxlength="300" value="${esc(d.url||'')}" placeholder="https://…"></label>
+ <label>Jangkauan<select id="cR">${R.map(x=>`<option ${x===d.reach?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label>Terbuka untuk (pisah koma)<input type="text" id="cO" maxlength="120" value="${esc((d.open||[]).join(', '))}" placeholder="Kolaborasi konten, MC acara, kelas"></label>
+ <label>Deskripsi singkat<textarea id="cD" rows="3" maxlength="400">${esc(d.desc||'')}</textarea></label>
+ <p class="muted small" style="margin:0">Yang tampil cuma profil publik ini. Jangan cantumkan nomor pribadi (UU PDP No. 27/2022).</p><button class="btn primary">${edit?'Simpan':'Terbitkan profil'}</button></form>`);
+ wireBid();if(!edit)cekAwal('cN','kreator');
+ $('#cfm2').onsubmit=async e=>{e.preventDefault();const n=$('#cN').value.trim(),u=$('#cU').value.trim(),aw=!edit&&awalCocok(n,'kreator',1)[0];if(aw){openKlaim(aw.id);return}
+  if(u&&!tautanOk(u)){toast('Tautan harus diawali https://');$('#cU').focus();return}
+  const doc={name:n,tag:$('#cT').value.trim(),city:$('#cW').value.trim(),bid:readBid(),desc:$('#cD').value.trim(),plat:$('#cP').value.trim(),reach:$('#cR').value,open:komaList('#cO'),url:u,dari:d.dari||'',at:d.at||Date.now()};
+  try{await tulisDoc('kreator',uidKu(),doc);if(d.lama)await hapusDoc('communities',d.lama)}catch(x){toast(pesanGagal(x));return}
+  closeModal();toast(edit?'Profil kreator diperbarui':'Profil kreator terbit 🎉');if(edit)render();else gantiPeran('kre',1)};
 }
 /* isian bidang dipakai bersama oleh form komunitas dan kreator */
 function bidField(on){return `<fieldset class="stack" style="border:0;padding:0;margin:0;gap:6px"><legend class="small"><b>Bidang (pilih maks. 2)</b></legend><div class="row" style="gap:6px">${Object.entries(BIDANG).map(([k,[l]])=>`<label class="chk"><input type="checkbox" name="bid" value="${k}" ${on.includes(k)?'checked':''}> ${esc(l)}</label>`).join('')}</div></fieldset>`}
@@ -2812,7 +2835,7 @@ function wirePoster(id,init){S._pst=S._pst||{};S._pst[id]=okPoster(init)?init:''
 const posterOf=id=>okPoster((S._pst||{})[id])?S._pst[id]:'';
 function allEvents(){
  const orbit=EVENTS.map(e=>({...e,id:e.c,src:'orbit',orgName:'Panitia YC Networking',mode:/^zoom$/i.test((e.place||'').trim())?'Online':isZoom(e)?'Hybrid':'Offline',aud:e.rsvp===false?'Undangan':'Umum',tpl:e.st==='boot'?'sunset':e.st==='s2'?'teal':'orbit'}));
- const sam=SAMPLE_EV.map(e=>({...e,src:'kom',contoh:1}));
+ const sam=(contohOk()?SAMPLE_EV:[]).map(e=>({...e,src:'kom',contoh:1}));
  const usr=S.cevents.map(e=>({...e,id:'u-'+e.id,doc:e.id,src:'kom'}));
  return [...orbit,...sam,...usr].sort(urutTgl);
 }
@@ -2849,10 +2872,10 @@ function openTglForm(e){
   if(S.mode==='live'){try{await S.db.doc('cevents/'+e.doc).update(p)}catch(x){toast(pesanGagal(x));return}}
   else{Object.assign(S.cevents.find(x=>x.id===e.doc)||{},p);persistLocal()}
   closeModal();render();toast(p.d?'Tanggalnya sudah tampil':'Tersimpan')}}
-function openEventForm(){const mine=allCircles().filter(c=>!c.contoh&&!c.anchor);
+function openEventForm(){const mine=allCircles().filter(c=>!c.contoh&&!c.awal);
  modal(`<form class="stack" id="ef"><div class="row between"><h2>Bikin acara komunitas</h2><button type="button" class="btn sm" data-close>Batal</button></div>
  <label>Judul acara<input type="text" id="eT" required maxlength="70"></label>
- <label>Penyelenggara<input type="text" id="eO" required maxlength="60" list="orgs" value="${esc(S.prog.kom||'')}"><datalist id="orgs">${mine.map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist></label>
+ <label>Penyelenggara<input type="text" id="eO" required maxlength="60" list="orgs" value="${esc(sbg().k?sbg().n:S.prog.kom||'')}"><datalist id="orgs">${mine.map(c=>`<option value="${esc(c.n)}">`).join('')}</datalist></label>
  <div class="grid2"><label>Tanggal (boleh menyusul)<input type="date" id="eD" min="${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}"></label><label>Jam mulai<input type="time" id="eS"></label></div>
  <div class="grid2"><label>Format<select id="eM"><option>Online</option><option>Offline</option><option>Hybrid</option></select></label><label>Tempat / platform<input type="text" id="eP" maxlength="60" placeholder="Zoom / nama tempat"></label></div>
  <div class="grid2"><label>Audiens<select id="eA"><option>Umum</option><option>Khusus putri</option><option>Khusus putra</option></select></label><label>Biaya<input type="text" id="eF" maxlength="30" value="Gratis"></label></div>
@@ -3080,10 +3103,10 @@ async function save(coll,doc){
 let chatUnsub=null;
 function switchChan(id){S.chan=id;if(S.mode==='live')subChat();render()}
 function subChat(){if(chatUnsub)chatUnsub();const ch=S.chan;chatUnsub=S.db.collection('chat/'+ch+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[ch]=docs(s);resolveNames(S.msgs[ch].map(m=>m.by));if(route()==='ruang')render()},()=>{})}
-async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,kom:S.prog.kom,by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
+async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,...capPeran(),by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
 function goLocal(){if(S.mode==='live')return;S.mode='local';S.myId=null;
  if(!DEMO&&!S.cfgDb&&S.role){S.meta=ls.get('meta',{});S.materi=local.materi;terapkanAtur()}
- ['posts','communities','recordings','cevents'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
+ ['posts','communities','recordings','cevents','kreator','awal','klaim'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
  if(!S._lpInt){S._lpInt=setInterval(persistLocal,4000);addEventListener('pagehide',persistLocal);document.addEventListener('visibilitychange',persistLocal)}
  render()}
 async function boot(){
@@ -3100,6 +3123,7 @@ async function boot(){
    db.collection('materi').limit(500).onSnapshot(s=>{S.materi=docs(s);if(['akademi','kelola'].includes(route()))render()},()=>{});
    db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{})}
   S.cfgDb=!!db;
+  if(db){db.collection('awal').limit(1000).onSnapshot(s=>{S.awal=docs(s);render()},()=>{});db.collection('kreator').limit(1000).onSnapshot(s=>{S.kreator=docs(s);render()},()=>{})}
   if(!db||!S.myId){goLocal();return}
   S.db=db;S.mode='live';
   try{S.assets=await window.claude.use('assets')}catch(e){}
@@ -3116,6 +3140,8 @@ async function boot(){
   db.collection('follows').limit(1000).onSnapshot(s=>{S.follows=docs(s);render()},()=>{});
   db.collection('cevents').orderBy('at','desc').limit(200).onSnapshot(s=>{S.cevents=docs(s);render()},()=>{});
   syncBoard();
+  db.doc('klaim/'+S.myId).onSnapshot(s=>{S.klaimKu=s.exists?s.data():null;render()},()=>{});
+  if(S.role>=1)db.collection('klaim').limit(1000).onSnapshot(s=>{S.klaim=docs(s);resolveNames(S.klaim.map(d=>d.id));if(route()==='kelola')render()},()=>{});
   if(S.role>=1)db.collection('speakers').onSnapshot(s=>{S.spkAll=docs(s);if(route()==='pembicara')render()},()=>{});
   subChat();resolveNames([S.myId]);render();
  }catch(e){clearTimeout(fb);goLocal()}
@@ -3439,7 +3465,7 @@ const SAMPLE_POSTS=[
 const local7={spaces:ls.get('v7spaces',[]),joined:ls.get('v7joined',['orbit']),sposts:[],smsgs:{}};
 Object.assign(S,{spaces:[],memAll:[],kt:'home',kch:'umum',jt:'semua',asm:'ring',jj:{open:null},rv:null,rvf:'all',fbAll:[]});
 function userSpaces(){if(S.mode==='live')return S.spaces.flatMap(d=>(d.list||[]).map(x=>({...x,by:d.id})));return local7.spaces.map(x=>({...x,by:x.by||'me'}))}
-function allSpaces(){return [...SPX,...userSpaces()]}
+function allSpaces(){return [...SPX.filter(x=>x.official||contohOk()),...userSpaces()]}
 function spOf(id){return allSpaces().find(s=>s.id===id)}
 function myJoined(){if(S.mode==='live'){const d=S.memAll.find(x=>x.id===S.myId);return ['orbit',...((d&&d.sp)||[]).filter(x=>x!=='orbit')]}return local7.joined}
 function isMember(id){return id==='orbit'||myJoined().includes(id)}
@@ -3481,8 +3507,9 @@ function openSpaceForm(edit,nama){const milik=!edit||mySpaceList().some(x=>x.id=
  <fieldset class="q"><legend>Siapa yang bisa melihat kabar?</legend><div class="opts col"><label><input type="radio" name="spV" value="1" ${s.pub?'checked':''}>Publik: kabar ikut tampil di menu Komunitas</label><label><input type="radio" name="spV" value="0" ${s.pub?'':'checked'}>Khusus anggota: kabar hanya di ruang komunitas</label></div></fieldset>
  <span class="small muted">Jangan menaruh data pribadi anggota (nomor HP, alamat) di kabar atau deskripsi.</span>
  <div class="row between">${edit&&(milik||isUtama())?'<button type="button" class="btn sm" id="spDel">Hapus ruang</button>':'<span></span>'}<button class="btn primary">${edit?'Simpan':'Daftarkan'}</button></div></form>`);
- wirePoster('spPost',s.poster);wireBid();
+ wirePoster('spPost',s.poster);wireBid();if(!edit)cekAwal('spN','komunitas');
  $('#spf').onsubmit=async e=>{e.preventDefault();const n=$('#spN').value.trim();if(!n)return;
+  const aw=!edit&&awalCocok(n,'komunitas',1)[0];if(aw){openKlaim(aw.id);return}
   if(allSpaces().some(x=>x.id!==(edit||{}).id&&nmKey(x.n)===nmKey(n))){toast('“'+n+'” sudah terdaftar. Cari di menu Komunitas lalu tekan Gabung');$('#spN').focus();return}
   const id=edit?edit.id:(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'kom')+'-'+Math.random().toString(36).slice(2,6);
   const ch=$('#spH').value.split(',').map(x=>x.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'')).filter(Boolean).slice(0,8);
@@ -3491,10 +3518,10 @@ function openSpaceForm(edit,nama){const milik=!edit||mySpaceList().some(x=>x.id=
   try{await (edit?simpanSp(id,list):saveMySpaces(list))}catch(x){return}
   if(!milik){closeModal();render();toast('Komunitas diperbarui');return}
   if(!edit)await setJoined([...myJoined(),id]);if(!S.prog.kom||(edit&&nmKey(S.prog.kom)===nmKey(edit.n))){S.prog.kom=n;saveProg()}
-  closeModal();toast(edit?'Komunitas diperbarui':n+' sudah terdaftar 🎉');if(!edit)S.newSp=id;setCur(id)};
+  closeModal();toast(edit?'Komunitas diperbarui':n+' sudah terdaftar 🎉');if(!edit){S.newSp=id;S.prog.sbg='kom:'+id;saveProg()}setCur(id)};
  const dl=$('#spDel');if(dl)dl.onclick=async()=>{dl.textContent='Yakin hapus? Ketuk lagi';dl.onclick=async()=>{if(!milik){const s=userSpaces().find(x=>x.id===edit.id);try{if(s)await hapusSpace(s.by,s.id)}catch(x){toast('Gagal menghapus');return}closeModal();if(route()==='k')location.hash='jelajah';render();toast('Komunitas dihapus');return}await saveMySpaces(mySpaceList().filter(x=>x.id!==edit.id));await setJoined(myJoined().filter(x=>x!==edit.id));closeModal();ls.set('cur','orbit');location.hash='jelajah';render();toast('Ruang komunitas dihapus')}};
 }
-function switcherHTML(){const s=spOf(curSp());return `<button class="spsw" id="spSwBtn" aria-label="Komunitas aktif: ${esc(s.n)}. Ganti komunitas">${spAv(s,28)}<span><small>Komunitas aktif</small><b>${esc(s.n)}</b></span>${ico('swap')}</button>`}
+function switcherHTML(){const a=sbg();return `<button class="spsw" id="spSwBtn" aria-label="Masuk sebagai ${esc(a.n)}. Ganti peran atau komunitas">${avPeran(a,28)}<span><small>Masuk sebagai</small><b>${esc(a.n)}</b></span>${ico('swap')}</button>`}
 
 /* ---------- navigasi ---------- */
 function setNav(){NAVG.length=0;
@@ -3518,7 +3545,7 @@ const _render=render;
 render=function(){
  if(route()==='k'&&curSp()==='orbit'&&!S.kNoRedirect){history.replaceState(null,'','#beranda')}
  _render();
- const mt=document.querySelector('.mtop');if(mt&&!mt.querySelector('.spsw.m')){mt.insertAdjacentHTML('beforeend',`<button class="spsw m" id="spSwM" aria-label="Ganti komunitas">${spAv(spOf(curSp()),26)}</button>`);$('#spSwM').onclick=openSwitcher}
+ const mt=document.querySelector('.mtop');if(mt&&!mt.querySelector('.spsw.m')){mt.insertAdjacentHTML('beforeend',`<button class="spsw m" id="spSwM" aria-label="Masuk sebagai ${esc(sbg().n)}. Ganti peran atau komunitas">${avPeran(sbg(),30)}</button>`);$('#spSwM').onclick=openSwitcher}
  postRender7();
 };
 function postRender7(){const r=route(),v=$('#view');
@@ -3528,14 +3555,14 @@ function postRender7(){const r=route(),v=$('#view');
 }
 
 /* ---------- JELAJAH: beranda publik ala thread ---------- */
-function allPosts(){const base=S.posts.map(p=>({...p,sp:p.sp||'orbit'}));return [...base,...(S.mode==='live'?[]:local7.sposts),...SAMPLE_POSTS].sort((a,b)=>(b.at||0)-(a.at||0))}
+function allPosts(){const base=S.posts.map(p=>({...p,sp:p.sp||'orbit'}));return [...base,...(S.mode==='live'?[]:local7.sposts),...(contohOk()?SAMPLE_POSTS:[])].sort((a,b)=>(b.at||0)-(a.at||0))}
 function postVisible(p){const s=spOf(p.sp);if(!s)return false;return s.pub||isMember(p.sp)}
-function threadHTML(p,showSp=true){const s=spOf(p.sp)||SPX[0],likes=p.likes||[],me=S.myId||'me',liked=likes.includes(me),rp=p.replies||[],nm=p.nm||nameOf(p.by)||'Anggota',open=S.openRp===p.id;
- return `<article class="card thread" id="t-${esc(p.id)}"><div class="av ${avCls(p.by)}">${esc(initials(p.kom||nm))}</div><div class="body">
- <div class="meta"><b style="color:var(--ink)">${esc(nm)}</b>${p.kom&&p.kom!==s.n?' · '+esc(p.kom):''} · ${esc(ago(p.at))}${showSp?` · <button class="spchip" data-gosp="${esc(s.id)}">${esc(s.emo)} ${esc(s.n)}</button>`:''}${p.space&&p.space!=='umum'&&SPACES[p.space]?` <span class="pill p-pre">${esc(SPACES[p.space])}</span>`:''}${p.contoh?' <span class="pill p-warn">Contoh</span>':''}</div>
+function threadHTML(p,showSp=true){const s=spOf(p.sp)||SPX[0],likes=p.likes||[],me=S.myId||'me',liked=likes.includes(me),rp=p.replies||[],pub=namaPeran(p),nm=pub||p.nm||nameOf(p.by)||'Anggota',open=S.openRp===p.id;
+ return `<article class="card thread" id="t-${esc(p.id)}"><div class="av ${avCls(p.by)}">${esc(initials(pub||p.kom||nm))}</div><div class="body">
+ <div class="meta"><b style="color:var(--ink)">${esc(nm)}</b>${pub?labelPeran(p):p.kom&&p.kom!==s.n?' · '+esc(p.kom):''} · ${esc(ago(p.at))}${showSp?` · <button class="spchip" data-gosp="${esc(s.id)}">${esc(s.emo)} ${esc(s.n)}</button>`:''}${p.space&&p.space!=='umum'&&SPACES[p.space]?` <span class="pill p-pre">${esc(SPACES[p.space])}</span>`:''}${p.contoh?' <span class="pill p-warn">Contoh</span>':''}</div>
  <p class="txt">${esc(p.text)}</p>
  <div class="tacts"><button class="tact ${liked?'on':''}" data-tlike="${esc(p.id)}" aria-pressed="${liked}">${ico('heart')} ${likes.length||''}<span class="sr"> suka</span></button><button class="tact" data-trep="${esc(p.id)}" aria-expanded="${open}">${ico('reply')} ${rp.length||''}<span class="sr"> balasan</span></button>${!p.contoh&&(milikku(p.by)||isUtama())?`<button class="tact" data-delpost="${esc(p.id)}">Hapus</button>`:''}</div>
- ${open?`<div class="replies">${rp.map(r=>`<div class="rp"><span class="av sm ${avCls(r.by)}">${esc(initials(r.nm||nameOf(r.by)||'A'))}</span><div><span class="small"><b>${esc(r.nm||nameOf(r.by)||'Anggota')}</b> · ${esc(ago(r.at))}</span><p>${esc(r.text)}</p></div></div>`).join('')||'<span class="small muted">Belum ada balasan. Jadi yang pertama!</span>'}
+ ${open?`<div class="replies">${rp.map(r=>`<div class="rp"><span class="av sm ${avCls(r.by)}">${esc(initials(namaPeran(r)||r.nm||nameOf(r.by)||'A'))}</span><div><span class="small"><b>${esc(namaPeran(r)||r.nm||nameOf(r.by)||'Anggota')}</b>${namaPeran(r)?labelPeran(r):''} · ${esc(ago(r.at))}</span><p>${esc(r.text)}</p></div></div>`).join('')||'<span class="small muted">Belum ada balasan. Jadi yang pertama!</span>'}
  ${p.contoh?'<span class="small muted">Ini kabar contoh, tidak bisa dibalas.</span>':`<form class="rpf" data-rpf="${esc(p.id)}"><label class="sr" for="rp-${esc(p.id)}">Tulis balasan</label><input id="rp-${esc(p.id)}" maxlength="400" placeholder="Tulis balasan yang sopan…" required><button class="btn sm primary">Balas</button></form>`}</div>`:''}
  </div></article>`}
 function wireThreads(root){
@@ -3548,14 +3575,15 @@ function findPost(id){return allPosts().find(p=>p.id===id)}
 async function likePost(id){const p=findPost(id);if(!p)return;const me=S.myId||'me',likes=(p.likes||[]).includes(me)?p.likes.filter(x=>x!==me):[...(p.likes||[]),me];
  if(p.contoh||S.mode!=='live'){const t=[...S.posts,...local7.sposts,...SAMPLE_POSTS].find(x=>x.id===id);if(t)t.likes=likes;render();return}
  try{await S.db.doc('posts/'+id).update({likes})}catch(e){toast('Belum bisa memberi suka')}}
-async function replyPost(id,text){if(!text)return;const p=findPost(id);if(!p||p.contoh)return;const r={by:S.myId||'me',text,at:Date.now(),kom:S.prog.kom||''};
+async function replyPost(id,text){if(!text)return;const p=findPost(id);if(!p||p.contoh)return;const r={by:S.myId||'me',text,at:Date.now(),...capPeran()};
  if(S.mode==='live'){try{await S.db.doc('posts/'+id).update({replies:[...(p.replies||[]),r].slice(-100)})}catch(e){toast('Gagal membalas');return}}
  else{const t=[...S.posts,...local7.sposts].find(x=>x.id===id);if(t)t.replies=[...(t.replies||[]),r];render()}toast('Balasan terkirim')}
-async function sendSpPost(text,sp,topik){if(!text)return;const s=spOf(sp);const doc={text,sp,space:SPACES[topik]?topik:'umum',pub:!!(s&&s.pub),kom:S.prog.kom,by:S.myId||'me',at:Date.now(),likes:[],replies:[]};
+async function sendSpPost(text,sp,topik){if(!text)return;const s=spOf(sp);const doc={text,sp,space:SPACES[topik]?topik:'umum',pub:!!(s&&s.pub),...capPeran(),by:S.myId||'me',at:Date.now(),likes:[],replies:[]};
  if(S.mode==='live'){await save('posts',doc)}else{if(sp==='orbit'){await save('posts',doc)}else{local7.sposts.unshift({id:'L'+Date.now(),...doc})}}render();toast('Kabar terbit')}
 function composerHTML(sp,id){const j=myJoined();return `<form class="card composer" id="${id}"><label class="sr" for="${id}-t">Tulis kabar</label><textarea id="${id}-t" rows="2" maxlength="600" placeholder="Bagikan kabar atau idemu…" required></textarea>
+ ${sbg().k?`<span class="small muted">Menulis sebagai <b>${esc(sbg().n)}</b> · <button type="button" class="tautan" data-peran>Ganti</button></span>`:''}
  <div class="row between">${sp?`<span class="small muted">Terbit di ${esc((spOf(sp)||{}).n)}${(spOf(sp)||{}).pub?' · ikut tampil di menu Komunitas':' · khusus anggota'}</span>`:`<label class="small">Kirim ke <select id="${id}-s">${j.map(x=>{const s=spOf(x);return s?`<option value="${esc(x)}" ${x===curSp()?'selected':''}>${esc(s.emo)} ${esc(s.n)}</option>`:''}).join('')}</select></label><label class="small">Topik <select id="${id}-p">${Object.entries(SPACES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></label>`}<button class="btn sm primary">Kirim</button></div></form>`}
-function wireComposer(id,sp){const f=document.getElementById(id);if(!f)return;f.onsubmit=async e=>{e.preventDefault();const t=document.getElementById(id+'-t'),s=sp||document.getElementById(id+'-s').value;const tx=t.value.trim(),tp=document.getElementById(id+'-p');t.value='';try{await sendSpPost(tx,s,tp&&tp.value)}catch(x){t.value=tx}}}
+function wireComposer(id,sp){const f=document.getElementById(id);if(!f)return;const gp=f.querySelector('[data-peran]');if(gp)gp.onclick=openSwitcher;f.onsubmit=async e=>{e.preventDefault();const t=document.getElementById(id+'-t'),s=sp||document.getElementById(id+'-s').value;const tx=t.value.trim(),tp=document.getElementById(id+'-p');t.value='';try{await sendSpPost(tx,s,tp&&tp.value)}catch(x){t.value=tx}}}
 function openSpaceInfo(id){const s=spOf(id);if(!s)return;const n=spMembers(id);
  modal(`<div class="stack"><div class="row between">${spAv(s,48)}<button class="btn sm" data-close>Tutup</button></div><h2>${esc(s.n)}</h2>${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}${s.contoh?'<span class="pill p-warn" style="align-self:flex-start">Contoh (fiktif)</span>':''}<p style="margin:0">${esc(s.d||'')}</p><span class="small muted">${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'}${n?' · '+n.length+' anggota':''}</span>
  <button class="btn primary" id="siJoin" style="align-self:flex-start">Gabung & masuk</button></div>`);
@@ -3589,7 +3617,7 @@ function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='b
  else if(tab==='feed'){const ps=allPosts().filter(p=>p.sp===id);body=(mem?composerHTML(id,'kc'):`<div class="notice row between"><span>Gabung untuk ikut menulis di sini.</span><button class="btn sm primary" data-join="${esc(id)}">Gabung</button></div>`)+`<div class="stack" style="gap:10px">${ps.map(p=>threadHTML(p,false)).join('')||'<div class="empty"><b>Belum ada kabar</b><span>Sapa anggota lain dengan kabar pertama.</span></div>'}</div>`}
  else if(tab==='diskusi'){const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);subSpChat(key);const ms=(S.mode==='live'?(S.msgs[key]||[]).slice().reverse():(local7.smsgs[key]||[]));
   body=`${s.ch.length>1?`<div class="geser chips" role="group" aria-label="Topik diskusi">${s.ch.map(c=>`<button class="chip" data-kch="${esc(c)}" aria-pressed="${c===ch}"># ${esc(c)}</button>`).join('')}</div>`:''}
-  <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(nameOf(m.by)||'Anggota')}</b> · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p>${m.id&&(milikku(m.by)||isUtama())?`<button class="delx" data-delmsg="${esc(key)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
+  <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(namaPeran(m)||m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(namaPeran(m)||nameOf(m.by)||'Anggota')}</b>${namaPeran(m)?labelPeran(m):''} · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p>${m.id&&(milikku(m.by)||isUtama())?`<button class="delx" data-delmsg="${esc(key)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
   ${mem?`<form class="row" id="kChat" style="flex-wrap:nowrap"><label class="sr" for="kIn">Pesan</label><input type="text" id="kIn" maxlength="500" placeholder="Pesan ke #${esc(ch)}" required autocomplete="off" style="flex:1;min-width:0"><button class="btn primary">Kirim</button></form>`:'<span class="small muted">Gabung untuk ikut mengobrol.</span>'}</div>`}
  else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&isOwnerSp(s)&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun.</span></div>`}
  else if(tab==='event'){const evs=spAcara(s);
@@ -3609,7 +3637,7 @@ function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='b
  const hm=$('#khMat');if(hm)hm.onclick=()=>openKurForm(s,null);const he=$('#khEv');if(he)he.onclick=()=>openSpEventForm(s);
  wireComposer('kc',id);wireThreads(v);
  const kc=$('#kChat');if(kc)kc.onsubmit=async e=>{e.preventDefault();const i=$('#kIn'),t=i.value.trim();if(!t)return;i.value='';const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);
-  if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,kom:S.prog.kom,by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({id:'L'+Date.now(),text:t,by:'me',at:Date.now()});render()}};
+  if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,...capPeran(),by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({id:'L'+Date.now(),text:t,...capPeran(),by:'me',at:Date.now()});render()}};
  const ke=$('#kEdit');if(ke)ke.onclick=()=>openSpaceForm(ruangSp(id).find(x=>x.id===id));
  const kl=$('#kLeave');if(kl)kl.onclick=()=>leaveSp(id);
  const kv=$('#kEv');if(kv)kv.onclick=()=>openSpEventForm(s);
@@ -4007,13 +4035,13 @@ function memCount(s){const n=spMembers(s.id);if(n&&n.length)return n.length;retu
 Object.assign(S,{jv:'kom',jbid:'',jtp:'',jk:'all',jsort:'kota',jq:'',jlvf:'all'});
 /* ---------- JELAJAH: Linimasa | Komunitas (sort & filter kota) ---------- */
 function vJelajah(v){const view=S.jv,mine=mySpaceList()[0];
- v.innerHTML=`<header class="phead gz jhead"><span class="ph-ic o">${ico('globe')}</span><div style="flex:1;min-width:0"><span class="eyebrow">YC Networking</span><h1>Komunitas</h1><p>Baca kabar, cari komunitas di kotamu, dan ajak kreator berkolaborasi.</p></div><button class="btn primary" id="jNew">${view==='kre'?ico('plus')+' Daftar sebagai kreator':mine?'Atur komunitas saya':ico('plus')+' Tambah komunitas'}</button></header>
+ v.innerHTML=`<header class="phead gz jhead"><span class="ph-ic o">${ico('globe')}</span><div style="flex:1;min-width:0"><span class="eyebrow">YC Networking</span><h1>Komunitas</h1><p>Baca kabar, cari komunitas di kotamu, dan ajak kreator berkolaborasi.</p></div><button class="btn primary" id="jNew">${view==='kre'?(kreKu()?'Ubah profil kreator':ico('plus')+' Daftar sebagai kreator'):mine?'Atur komunitas saya':ico('plus')+' Tambah komunitas'}</button></header>
  <div class="seg" role="tablist" aria-label="Bagian komunitas">${[['kom','📍 Cari komunitas'],['feed','🧵 Kabar'],['kre','🎙️ Kreator']].map(([k,l])=>`<button role="tab" aria-selected="${view===k}" data-jv="${k}">${l}</button>`).join('')}</div>
  <div id="jvBody" class="stack"></div>`;
  const b=$('#jvBody');
  if(view==='feed')jFeed(b);else if(view==='kre')jKreator(b);else jKomunitas(b);
  v.querySelectorAll('[data-jv]').forEach(x=>x.onclick=()=>{S.jv=x.dataset.jv;render()});
- $('#jNew').onclick=()=>view==='kre'?openKreatorForm():openSpaceForm(mine);
+ $('#jNew').onclick=()=>view==='kre'?openKreatorForm(kreKu()):openSpaceForm(mine);
 }
 function jFeed(b){const tab=S.jt,j=myJoined();let posts=allPosts().filter(postVisible);if(tab==='saya')posts=posts.filter(p=>j.includes(p.sp));
  if(S.jtp)posts=posts.filter(p=>p.space===S.jtp);
@@ -4026,19 +4054,20 @@ function jFeed(b){const tab=S.jt,j=myJoined();let posts=allPosts().filter(postVi
  $('#jTp').onchange=e=>{S.jtp=e.target.value;render()}}
 function jKreator(b){const f=S.jbid,all=allCircles().filter(c=>c.type==='kreator'),list=all.filter(c=>!f||c.bid.includes(f)),fl=followIds();
  b.innerHTML=`<div class="geser chips" role="group" aria-label="Bidang"><button class="chip" data-jb="" aria-pressed="${!f}">Semua</button>${Object.entries(BIDANG).filter(([k])=>k===f||all.some(c=>c.bid.includes(k))).map(([k,[l]])=>`<button class="chip" data-jb="${k}" aria-pressed="${f===k}">${esc(l)}</button>`).join('')}</div>
- <div class="krg">${list.map(c=>`<article class="kr"><button class="kr-b" data-circ="${esc(c.id)}"><span class="kr-av" style="background:${bannerBg(c)}" aria-hidden="true">${esc(initials(c.n))}</span><b>${esc(c.n)}</b><small>${esc(c.tag||'')}</small>${c.contoh?'<span class="pill p-warn">Contoh</span>':''}</button><button class="btn sm ${fl.includes(c.id)?'going':'primary'}" data-follow="${esc(c.id)}" aria-pressed="${fl.includes(c.id)}">${fl.includes(c.id)?'✓ Diikuti':'+ Ikuti'}</button></article>`).join('')||'<div class="empty"><b>Belum ada kreator di bidang ini</b><span>Coba bidang lain.</span></div>'}</div>
- <p class="catatan no-gloss">Kreator berlabel Contoh adalah profil fiktif untuk peragaan.</p>`;
+ <div class="krg">${list.map(c=>`<article class="kr"><button class="kr-b" data-circ="${esc(c.id)}"><span class="kr-av" style="background:${bannerBg(c)}" aria-hidden="true">${esc(initials(c.n))}</span><b>${esc(c.n)}</b><small>${esc(c.tag||'')}</small>${c.contoh?'<span class="pill p-warn">Contoh</span>':c.awal?'<span class="pill p-pre">Menunggu pemilik</span>':''}</button><button class="btn sm ${fl.includes(c.id)?'going':'primary'}" data-follow="${esc(c.id)}" aria-pressed="${fl.includes(c.id)}">${fl.includes(c.id)?'✓ Diikuti':'+ Ikuti'}</button></article>`).join('')||'<div class="empty"><b>Belum ada kreator di bidang ini</b><span>Coba bidang lain.</span></div>'}</div>
+ ${contohOk()?'<p class="catatan no-gloss">Kreator berlabel Contoh adalah profil fiktif untuk peragaan.</p>':''}`;
  wireCircles(b);b.querySelectorAll('[data-jb]').forEach(x=>x.onclick=()=>{S.jbid=x.dataset.jb;render()})}
 /* daftar gabungan: yang punya ruang + profil yang belum membuka ruang */
 const PROV=['Aceh','Sumatera Utara','Sumatera Barat','Riau','Kepulauan Riau','Jambi','Sumatera Selatan','Bengkulu','Lampung','Kepulauan Bangka Belitung','DKI Jakarta','Jawa Barat','Banten','Jawa Tengah','DI Yogyakarta','Jawa Timur','Bali','Nusa Tenggara Barat','Nusa Tenggara Timur','Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara','Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara','Maluku','Maluku Utara','Papua','Papua Barat','Papua Selatan','Papua Tengah','Papua Pegunungan','Papua Barat Daya'];
 function komDir(){const cs=allCircles().filter(c=>c.type==='komunitas'),used=new Set();
  const a=allSpaces().map(x=>{const c=cs.find(k=>(roomOf(k)||{}).id===x.id);if(c)used.add(c.id);return {...x,ci:c||null,anchor:!!(c&&c.anchor),bid:x.bid||(c&&c.bid)||[]}});
  return [...a,...cs.filter(c=>!used.has(c.id)).map(c=>{const [w,p]=String(c.w||'').split(',').map(t=>t.trim()),pr=PROV.includes(w);
-  return {id:c.id,n:c.n,emo:initials(c.n),col:c.bid&&c.bid[0]&&BIDANG[c.bid[0]]?BIDANG[c.bid[0]][1]:'#3A4590',cat:c.tag,d:c.desc,kota:pr?'':w||'',prov:pr?w:p||'',lv:(JLV.find(l=>l.t===lvNm(c.cl))||{}).id||null,mem:0,contoh:c.contoh,pub:1,anchor:c.anchor,bid:c.bid||[],ci:c,noroom:1}})]}
+  return {id:c.id,n:c.n,emo:BID_EMO[(c.bid||[])[0]]||'🪐',col:c.bid&&c.bid[0]&&BIDANG[c.bid[0]]?BIDANG[c.bid[0]][1]:SPCOL[[...c.n].reduce((a,x)=>a+x.charCodeAt(0),0)%SPCOL.length],awal:c.awal,cat:c.tag,d:c.desc,kota:pr?'':w||'',prov:pr?w:p||'',lv:(JLV.find(l=>l.t===lvNm(c.cl))||{}).id||null,mem:0,contoh:c.contoh,pub:1,anchor:c.anchor,bid:c.bid||[],ci:c,noroom:1}})]}
 function kotaGroups(list){const m={};list.forEach(s=>{const k=kotaOf(s);(m[k]=m[k]||[]).push(s)});
  return Object.entries(m).sort((a,b)=>{const ua=/belum diisi/.test(a[0]),ub=/belum diisi/.test(b[0]);if(ua!==ub)return ua?1:-1;if(a[0]==='Online')return -1;if(b[0]==='Online')return 1;return a[0].localeCompare(b[0],'id')})}
-function kCard(s){const tempat=s.kota||s.prov||'';
- return `<article class="kcard">${spAv(s,48)}<div class="kbody"><button class="kname" ${s.noroom?'data-circ':'data-sinfo'}="${esc(s.id)}">${esc(s.n)}</button><small>${s.official?'Resmi · ':s.anchor?'Anchor · ':s.contoh?'Contoh · ':''}${esc(tempat||s.cat||'Komunitas')}</small></div>${s.noroom?joinBtn(s.ci):openRoom(s)}</article>`}
+const BID_EMO={islam:'🌙',didik:'📚',sosial:'🫶',hijau:'♻️',ekraf:'💡',karier:'💼',mental:'💛',seni:'🎨',tek:'💻'};
+function kCard(s){const tempat=s.kota||s.prov||'',tanda=s.official?'Resmi':isMember(s.id)?'✓ Anggotamu':s.awal?'Menunggu pemilik':s.contoh?'Contoh':'';
+ return `<article class="kcard" style="--c:${esc(s.col||'#3A4590')}"><div class="kc-t" aria-hidden="true">${spAv(s,64)}</div>${tanda?`<span class="kc-c">${tanda}</span>`:''}<div class="kbody"><button class="kname" ${s.noroom?'data-circ':'data-sinfo'}="${esc(s.id)}">${esc(s.n)}</button><p>${esc(s.cat||'Komunitas')}</p><small>📍 ${esc(tempat||'Kota menyusul')}</small></div>${s.awal?`<button class="btn sm" data-klaim="${esc(s.id)}">Ini komunitasku</button>`:s.noroom?joinBtn(s.ci):openRoom(s)}</article>`}
 openSpaceInfo=function(id){const s=spOf(id);if(!s)return;const n=memCount(s);
  modal(`<div class="stack"><div class="row between">${spAv(s,56)}<button class="btn sm" data-close>Tutup</button></div><h2>${esc(s.n)}</h2>${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}<div class="row" style="gap:6px">${s.contoh?'<span class="pill p-warn">Contoh (fiktif)</span>':''}${s.lv?lvPill(s.lv):''}</div><p style="margin:0">${esc(s.d||'')}</p>
  <span class="small muted">${ico('pin')} ${esc(kotaOf(s))}${s.kota&&s.prov&&s.kota!=='Online'?', '+esc(s.prov):''} · ${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'}${n?' · '+n.toLocaleString('id-ID')+' anggota':''}</span>
@@ -4266,16 +4295,22 @@ function jKomunitas(b){const q=S.jq.trim().toLowerCase();
  const groups=kotaGroups(base),keys=groups.map(g=>g[0]);if(S.jk!=='all'&&!keys.includes(S.jk))S.jk='all';
  const lbl=k=>k.replace(' (kota belum diisi)',''),j=myJoined(),pr=x=>x.official?0:j.includes(x.id)?1:x.anchor?2:x.contoh?4:3;
  const srt=S.jsort==='mem'?(a,c)=>memCount(c)-memCount(a):S.jsort==='az'?(a,c)=>a.n.localeCompare(c.n,'id'):(a,c)=>pr(a)-pr(c)||a.n.localeCompare(c.n,'id');
- const list=(S.jk==='all'?base:(groups.find(g=>g[0]===S.jk)||[,[]])[1]).slice().sort(srt),n=S.jsemua||q?list.length:8,saring=[S.jbid,S.jlvf!=='all',S.jk!=='all'].filter(Boolean).length;
+ const list=(S.jk==='all'?base:(groups.find(g=>g[0]===S.jk)||[,[]])[1]).slice().sort(srt),n=S.jsemua||q?list.length:8,saring=[S.jlvf!=='all',S.jk!=='all'].filter(Boolean).length;
  const pilih=(id,l,isi)=>`<label class="small">${l}<select id="${id}">${isi}</select></label>`,op=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
- b.innerHTML=`<label class="ksearch">${ico('search')}<span class="sr">Cari komunitas</span><input id="jq" placeholder="Cari nama, bidang, atau kota…" value="${esc(S.jq)}"></label>
- <details class="saring" ${S.jSaring?'open':''}><summary>${ico('sort')} Saring${saring?` · ${saring}`:''}</summary><div class="saring-i">${pilih('jkota','Kota',op('all','Semua kota',S.jk)+groups.map(([k,l])=>op(k,lbl(k)+' ('+l.length+')',S.jk)).join(''))}${pilih('jbid','Bidang',op('','Semua bidang',S.jbid)+Object.entries(BIDANG).map(([k,[l]])=>op(k,l,S.jbid)).join(''))}${pilih('jlv','Level',op('all','Semua level',S.jlvf)+JLV.map(L=>op(L.id,L.t,S.jlvf)).join(''))}${pilih('jsort','Urutkan',[['kota','Pilihan'],['mem','Anggota terbanyak'],['az','Nama A–Z']].map(([k,l])=>op(k,l,S.jsort)).join(''))}</div></details>
+ const bidA=Object.keys(BIDANG).filter(k=>k===S.jbid||komDir().some(s=>s.bid.includes(k)));
+ b.innerHTML=`<section class="geng" aria-label="Cari komunitas"><h2>Cari gengmu</h2><p>Pilih yang kamu banget, atau biarkan semesta yang milih.</p>
+  <label class="ksearch">${ico('search')}<span class="sr">Cari komunitas</span><input id="jq" placeholder="Nama, bidang, atau kota…" value="${esc(S.jq)}"></label>
+  <div class="geser gchips" role="group" aria-label="Bidang">${bidA.map(k=>`<button class="gchip" data-jgb="${k}" aria-pressed="${S.jbid===k}"><span aria-hidden="true">${BID_EMO[k]}</span>${esc(BIDANG[k][0])}</button>`).join('')}</div>
+  <button class="btn gold" id="jAcak">🎲 Kejutkan aku</button></section>
+ <details class="saring" ${S.jSaring?'open':''}><summary>${ico('sort')} Saring${saring?` · ${saring}`:''}</summary><div class="saring-i">${pilih('jkota','Kota',op('all','Semua kota',S.jk)+groups.map(([k,l])=>op(k,lbl(k)+' ('+l.length+')',S.jk)).join(''))}${pilih('jlv','Level',op('all','Semua level',S.jlvf)+JLV.map(L=>op(L.id,L.t,S.jlvf)).join(''))}${pilih('jsort','Urutkan',[['kota','Pilihan'],['mem','Anggota terbanyak'],['az','Nama A–Z']].map(([k,l])=>op(k,l,S.jsort)).join(''))}</div></details>
  ${list.length?`<div class="kgrid">${list.slice(0,n).map(kCard).join('')}</div>${list.length>n?`<button class="btn" id="jSemua">Tampilkan semua (${list.length})</button>`:''}`
   :`<div class="empty"><b>Belum ada komunitas yang cocok</b><span>Coba kata kunci lain, atau daftarkan komunitasmu.</span><button class="btn primary sm" id="jNew3" style="margin-top:8px">${ico('plus')} Tambah komunitas</button></div>`}
- <p class="catatan no-gloss">Komunitas berlabel Contoh adalah profil fiktif untuk peragaan.</p>`;
+ ${contohOk()?'<p class="catatan no-gloss">Komunitas berlabel Contoh adalah profil fiktif untuk peragaan.</p>':''}`;
+ b.querySelectorAll('[data-jgb]').forEach(x=>x.onclick=()=>{S.jbid=S.jbid===x.dataset.jgb?'':x.dataset.jgb;const g=x.parentElement.scrollLeft;render();const n=document.querySelector('.gchips');if(n)n.scrollLeft=g});
+ b.querySelectorAll('[data-klaim]').forEach(x=>x.onclick=()=>openKlaim(x.dataset.klaim));$('#jAcak').onclick=()=>openKejutan();
  const q$=$('#jq');q$.oninput=()=>{S.jq=q$.value;clearTimeout(S._jqT);S._jqT=setTimeout(()=>{render();const n=$('#jq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
  b.querySelector('.saring').ontoggle=e=>{S.jSaring=e.target.open};
- [['jkota','jk'],['jbid','jbid'],['jlv','jlvf'],['jsort','jsort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{S[k]=e.target.value;render()}});
+ [['jkota','jk'],['jlv','jlvf'],['jsort','jsort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{S[k]=e.target.value;render()}});
  const sm=$('#jSemua');if(sm)sm.onclick=()=>{S.jsemua=1;render()};
  wireCircles(b);b.querySelectorAll('[data-sinfo]').forEach(x=>x.onclick=()=>openSpaceInfo(x.dataset.sinfo));
  const n3=$('#jNew3');if(n3)n3.onclick=()=>openSpaceForm()};
@@ -5354,7 +5389,7 @@ setJoined=async function(list){const cl=[...new Set((list||[]).filter(x=>x!=='or
  ls.set(JN_K,{list:cl,at:Date.now()});return await _setJoined18(cl)};
 
 const _myJoined18=myJoined;
-myJoined=function(){if(S.mode!=='live')return _myJoined18();
+myJoined=function(){if(S.mode!=='live')return [...new Set([..._myJoined18(),...userSpaces().filter(isOwnerSp).map(x=>x.id)])];
  const loc=spMirror(JN_K),srv=srvDoc(S.memAll,S.myId);
  let list=(srv&&srv.sp)||[];
  if(loc&&(!srv||(srv.at||0)<(loc.at||0)))list=loc.list;
@@ -5365,21 +5400,125 @@ const _spMembers18=spMembers;
 spMembers=function(id){const base=_spMembers18(id);if(!base||id==='orbit')return base;
  const s=spOf(id);if(s&&s.by&&!base.includes(s.by))return [s.by,...base];return base};
 
-/* ---------- switcher komunitas ala Circle: induk + anak komunitas ---------- */
-function openSwitcher(){const j=myJoined(),c=curSp(),all=j.map(spOf).filter(Boolean);
- const induk=all.filter(s=>s.official),milik=all.filter(s=>!s.official&&isOwnerSp(s)),ikut=all.filter(s=>!s.official&&!isOwnerSp(s));
- const row=s=>{const on=s.id===c,srb=!s.official&&srbCfg(s).on;
-  return `<button class="swi ${on?'on':''}" data-sw="${esc(s.id)}">${spAv(s,36)}<span style="min-width:0;flex:1"><b>${esc(s.n)}</b><span class="small muted">${s.official?'Wadah induk · Orbit, Coaching, Networking':s.contoh?'Contoh (fiktif)':isOwnerSp(s)?'Kamu pemilik'+(srb?' · ruang materi aktif':''):'Anggota'+(srb?' · ada ruang materi':'')}</span></span>${on?'<span class="pill p-ok">Aktif</span>':'<span class="small muted">Pindah ›</span>'}</button>`};
- const grp=(t,l,note)=>l.length?`<div class="swgrp"><span class="eyebrow">${t}</span>${note?`<span class="small muted">${note}</span>`:''}<div class="swlist">${l.map(row).join('')}</div></div>`:'';
- modal(`<div class="stack swsheet"><div class="row between"><h2>Komunitas kamu</h2><button class="btn sm" data-close>Tutup</button></div>
- <button class="btn primary" id="swNew">${ico('plus')} Tambah komunitas</button>
- ${infoHTML('YC Networking adalah wadah induknya. Komunitasmu berdiri di dalamnya, masing-masing punya kabar, acara, dan ruang materi sendiri. Pindah kapan saja tanpa mengisi ulang data apa pun.')}
- ${grp('Wadah induk',induk)}
- ${grp('Komunitas yang kamu kelola',milik,milik.length?'Kamu bisa mengatur ruang materi dan membuka sesi Kelas Kelompok Belajar di sini.':'')}
- ${grp('Komunitas yang kamu ikuti',ikut)}
- <div class="row"><a class="btn" href="#jelajah" data-close>${ico('search')} Cari komunitas lain</a></div></div>`);
- document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{closeModal();setCur(b.dataset.sw)});
- $('#swNew').onclick=()=>openSpaceForm()}
+/* ============================================================
+   Satu login, banyak peran + data awal
+   - peran aktif: S.prog.sbg = '' (anggota) | 'kre' | 'kom:{id ruang}', hanya berlaku untuk profil milik sendiri
+   - kreator/{uid}: profil kreator, satu per akun, diisi pemiliknya
+   - awal/{id}: profil yang disiapkan admin; `uid` terisi setelah pemiliknya mengambil alih
+   - klaim/{uid} = {list:[{id,n,type,pesan,at,st:''|'ok'|'no'}]}: permintaan ambil alih, hanya terbaca admin dan pengirimnya
+   ============================================================ */
+const uidKu=()=>S.myId||'me';
+async function tulisDoc(coll,id,d){if(S.mode==='live'){await S.db.doc(coll+'/'+id).set(d);return}
+ const a=(local[coll]||[]).filter(x=>x.id!==id);a.unshift({id,...d});local[coll]=S[coll]=a;persistLocal()}
+/* profil kreator lama tersimpan di koleksi communities; dipindah saat pemiliknya menyimpan ulang */
+function semuaKreator(){const ada=new Set(S.kreator.map(x=>x.id));return [...S.kreator,...S.communities.filter(c=>c.type==='kreator'&&!ada.has(c.by)).map(c=>({...c,lama:c.id}))].filter(c=>typeof c.name==='string')}
+const kreKu=()=>semuaKreator().find(c=>(c.lama?c.by:c.id)===uidKu())||null;
+const punyaku=c=>!!c&&!c.contoh&&!c.awal&&!!c.uid&&c.uid===uidKu();
+/* data awal bawaan = komunitas anchor di CIRCLES; dokumen awal/{id} menimpanya */
+function awalList(semua){const m=new Map(CIRCLES.filter(c=>!c.contoh).map(c=>[c.id,c]));
+ S.awal.forEach(d=>m.set(d.id,{...(m.get(d.id)||{}),...d}));
+ return [...m.values()].filter(a=>!a.hapus&&typeof a.n==='string'&&(semua||!a.uid)).map(a=>({...a,type:a.type==='kreator'?'kreator':'komunitas',bid:(a.bid||[]).filter(b=>BIDANG[b]),fresh:false,awal:1}))}
+const pernahAnchor=(id,uid)=>!!id&&awalList(1).some(a=>a.id===id&&a.anchor&&a.uid===uid);
+function awalCocok(n,type,persis){const q=nmKey(n);if(q.length<3)return [];return awalList().filter(a=>a.type===type&&(persis?nmKey(a.n)===q:nmKey(a.n).includes(q)||q.includes(nmKey(a.n))))}
+function cekAwal(id,type){const el=$('#'+id);if(!el)return;const d=document.createElement('div');d.className='stack';d.hidden=true;el.closest('label').insertAdjacentElement('afterend',d);
+ el.addEventListener('input',()=>{const l=awalCocok(el.value,type).slice(0,3);d.hidden=!l.length;d.innerHTML=l.map(a=>`<div class="klm"><p><b>${esc(a.n)}</b> sudah disiapkan tim YC Networking. Tidak perlu daftar ulang.</p><button type="button" class="btn sm primary" data-klaim="${esc(a.id)}">${type==='kreator'?'Ini profilku':'Ini komunitasku'}</button></div>`).join('');
+  d.querySelectorAll('[data-klaim]').forEach(b=>b.onclick=()=>openKlaim(b.dataset.klaim))})}
+/* ---------- peran ---------- */
+function sbg(){const s=String(S.prog.sbg||''),k=s==='kre'?kreKu():null;if(k)return {k:'kre',n:k.name};
+ if(s.startsWith('kom:')){const x=userSpaces().find(y=>y.id===s.slice(4)&&isOwnerSp(y));if(x)return {k:'kom',n:x.n,s:x}}
+ return {k:'',n:nameOf(S.myId)||'Kamu'}}
+function avPeran(a,sz){return a.k==='kom'?spAv(a.s,sz):`<span class="spav bulat" style="--c:${a.k==='kre'?'#A8361B':'#3A4590'};width:${sz}px;height:${sz}px;font-size:${sz}px" aria-hidden="true"><span>${esc(initials(a.n))}</span></span>`}
+const capPeran=()=>{const a=sbg();return a.k?{kom:a.k==='kom'?a.n:'',sbg:S.prog.sbg}:{kom:S.prog.kom||''}};
+/* nama peran di kabar dan obrolan hanya dipakai kalau profil itu memang milik penulisnya */
+function namaPeran(p){const s=typeof p.sbg==='string'?p.sbg:'';if(!s||p.contoh)return '';
+ if(s==='kre'){const k=semuaKreator().find(c=>(c.lama?c.by:c.id)===p.by);return k?k.name:''}
+ const x=s.startsWith('kom:')?userSpaces().find(y=>y.id===s.slice(4)&&y.by===p.by):null;return x?x.n:''}
+const labelPeran=p=>` <span class="pill p-s1">${p.sbg==='kre'?'Kreator':'Komunitas'}</span>`;
+function gantiPeran(k,diam){S.prog.sbg=k;saveProg();closeModal();const a=sbg();
+ if(a.k==='kom')setCur(a.s.id);else if(a.k==='kre'){ls.set('cur','orbit');S.ci={...(S.ci||{}),open:kreatorCircle(kreKu()).id};location.hash='circle';render()}else setCur('orbit');
+ if(!diam)toast('Sekarang kamu masuk sebagai '+(a.k?a.n:'anggota'))}
+/* satu lembar untuk ganti peran dan pindah ruang, dibuka dari logo atau foto kanan atas */
+function openSwitcher(){const c=curSp(),a=sbg(),all=myJoined().map(spOf).filter(Boolean),milik=userSpaces().filter(isOwnerSp),ikut=all.filter(s=>!isOwnerSp(s)),k=kreKu(),tg=klaimKu().filter(x=>x.st!=='ok');
+ const row=(attr,on,av,n,ket,pil)=>`<button class="swi ${on?'on':''}" ${attr}>${av}<span style="min-width:0;flex:1"><b>${esc(n)}</b><span class="small muted">${esc(ket)}</span></span>${on?`<span class="pill p-ok">${pil}</span>`:'<span aria-hidden="true">›</span>'}</button>`,
+  diri={k:'',n:nameOf(S.myId)||'Kamu'};
+ modal(`<div class="stack swsheet"><div class="row between"><h2>Masuk sebagai</h2><button class="btn sm" data-close>Tutup</button></div>
+ <div class="swlist">${row('data-pr=""',!a.k,avPeran(diri,40),diri.n,'Anggota','Aktif')}${k?row('data-pr="kre"',a.k==='kre',avPeran({k:'kre',n:k.name},40),k.name,'Kreator','Aktif'):''}${milik.map(s=>row(`data-pr="kom:${esc(s.id)}"`,a.k==='kom'&&a.s.id===s.id,spAv(s,40),s.n,'Komunitas yang kamu kelola','Aktif')).join('')}</div>
+ ${tg.map(x=>`<div class="klm"><p><b>${esc(x.n)}</b><br><span class="small">${x.st==='no'?'Belum disetujui pengelola. Kamu bisa mengirim ulang dengan keterangan yang lebih jelas.':'Menunggu persetujuan pengelola YC Networking.'}</span></p>${x.st==='no'?`<button class="btn sm" data-klaim="${esc(x.id)}">Kirim ulang</button>`:DEMO?`<button class="btn sm" data-anggap="${esc(x.id)}">Pratinjau: anggap disetujui</button>`:''}</div>`).join('')}
+ <div class="row"><button class="btn primary" id="swNew">${ico('plus')} Tambah komunitas</button>${k?'':`<button class="btn" id="swKre">${ico('plus')} Jadi kreator</button>`}</div>
+ <div class="swgrp"><span class="eyebrow">Pindah ruang</span><div class="swlist">${ikut.map(s=>row(`data-sw="${esc(s.id)}"`,s.id===c,spAv(s,36),s.n,s.official?'Ruang utama':s.contoh?'Contoh (fiktif)':'Kamu anggota','Di sini')).join('')}</div></div>
+ <a class="btn" href="#jelajah" data-close style="align-self:flex-start">${ico('search')} Cari komunitas lain</a></div>`);
+ const m=q=>document.querySelectorAll('#modal '+q);
+ m('[data-pr]').forEach(b=>b.onclick=()=>gantiPeran(b.dataset.pr));m('[data-sw]').forEach(b=>b.onclick=()=>{closeModal();setCur(b.dataset.sw)});
+ m('[data-klaim]').forEach(b=>b.onclick=()=>openKlaim(b.dataset.klaim));
+ m('[data-anggap]').forEach(b=>b.onclick=async()=>{const x=klaimKu().find(y=>y.id===b.dataset.anggap);await setujuKlaim({...x,uid:'me'});closeModal();render();toast(x.n+' sekarang milikmu');openSwitcher()});
+ $('#swNew').onclick=()=>openSpaceForm();const kr=$('#swKre');if(kr)kr.onclick=()=>openKreatorForm()}
+/* ---------- ambil alih profil yang disiapkan admin ---------- */
+const klaimBersih=l=>(Array.isArray(l)?l:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string').slice(0,20);
+function klaimKu(){return klaimBersih(((S.mode==='live'?S.klaimKu:S.klaim.find(x=>x.id==='me'))||{}).list)}
+const klaimMasuk=()=>isAdmin()?S.klaim.flatMap(d=>klaimBersih(d.list).filter(x=>!x.st).map(x=>({...x,uid:d.id}))):[];
+function klaimKotak(c){const x=klaimKu().find(y=>y.id===c.id);
+ return `<section class="klm"><p><b>${x&&!x.st?'Permintaanmu sedang dicek':'Profil ini menunggu pemiliknya'}</b><br><span class="small">${x&&!x.st?'Setelah disetujui, kamu bisa mengisi dan mengelolanya sendiri.':'Data awalnya disiapkan tim YC Networking. Isinya dilengkapi sendiri oleh pemiliknya.'}</span></p>${x&&!x.st?'':`<button class="btn sm primary" data-klaim="${esc(c.id)}">${c.type==='kreator'?'Ini profilku':'Ini komunitasku'}</button>`}</section>`}
+function openKlaim(id){const a=awalList().find(x=>x.id===id);if(!a){toast('Profil ini sudah diambil pemiliknya');return}
+ if(klaimKu().some(x=>x.id===id&&!x.st)){toast('Permintaanmu masih dicek pengelola');return}
+ if(a.type==='kreator'&&kreKu()){toast('Akun ini sudah punya profil kreator');return}
+ modal(`<form class="stack" id="kmF"><div class="row between"><h2>Ambil alih ${esc(a.n)}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <p style="margin:0">Pengelola YC Networking mengecek dulu, lalu profil ini pindah ke akunmu dan bisa kamu isi sendiri.</p>
+ <label>${a.type==='kreator'?'Akun resmi yang bisa kami cek':'Peranmu di sana dan akun resmi yang bisa kami cek'}<textarea id="kmP" rows="3" required maxlength="300" placeholder="${a.type==='kreator'?'mis. Instagram @namamu':'mis. Ketua, Instagram @komunitasmu'}"></textarea></label>
+ <span class="small muted">Hanya terbaca pengelola. Jangan menulis nomor HP atau alamat.</span><button class="btn primary">Kirim permintaan</button></form>`);
+ $('#kmF').onsubmit=async e=>{e.preventDefault();const t=$('#kmP').value.trim(),b=e.submitter;if(!t)return;if(b)b.disabled=true;
+  const list=[...klaimKu().filter(x=>x.id!==id),{id,n:a.n,type:a.type,pesan:t,at:Date.now(),st:''}];
+  try{await tulisDoc('klaim',uidKu(),{list,at:Date.now()});if(S.mode==='live')S.klaimKu={list}}catch(x){if(b)b.disabled=false;toast(pesanGagal(x));return}
+  closeModal();render();toast('Permintaan terkirim. Statusnya ada di “Masuk sebagai”.')}}
+async function tandaiKlaim(k,st){const d=S.klaim.find(x=>x.id===k.uid);await tulisDoc('klaim',k.uid,{list:klaimBersih(d&&d.list).map(x=>x.id===k.id?{...x,st}:x),at:Date.now()})}
+/* urutannya aman diulang: profil pindah dulu, baru data awal ditandai sudah diambil */
+async function setujuKlaim(k){const a=awalList(1).find(x=>x.id===k.id);if(!a||(a.uid&&a.uid!==k.uid)){const e=new Error('taken');e.code='sudah_diambil';throw e}
+ const [w1,w2]=String(a.w||'').split(',').map(x=>x.trim()),pr=PROV.includes(w1),kota=a.kota||(pr?'':w1||''),prov=a.prov||(pr?w1:w2||'');
+ if(a.type==='kreator'){if(!S.kreator.some(x=>x.id===k.uid))await tulisDoc('kreator',k.uid,{name:a.n,tag:a.tag||'',city:a.w||[kota,prov].filter(Boolean).join(', '),bid:a.bid,desc:a.desc||'',plat:a.plat||'',reach:a.reach||'',open:a.open||[],url:a.url||'',dari:a.id,at:Date.now()})}
+ else{const list=daftarSp(k.uid);if(!list.some(x=>x.dari===a.id)){const it={id:'aw-'+a.id,dari:a.id,n:a.n,emo:BID_EMO[a.bid[0]]||'🪐',col:a.bid[0]?BIDANG[a.bid[0]][1]:SPCOL[1],cat:a.tag||'',bid:a.bid,basis:a.basis||'',since:a.since||'',size:a.size||'',kuat:a.kuat||[],butuh:a.butuh||[],logo:'',poster:'',kota,prov,d:a.desc||'',ch:['umum','diskusi','pengumuman'],pub:true,at:Date.now()};
+  if(S.mode==='live')await S.db.doc('spaces/'+k.uid).set({list:[...list,it],at:Date.now()});else{local7.spaces=[...local7.spaces,{...it,by:k.uid}];ls.set('v7spaces',local7.spaces)}}}
+ const {awal,fresh,id,hapus,...isi}=a;await tulisDoc('awal',a.id,{...isi,uid:k.uid,at:Date.now()});await tandaiKlaim(k,'ok')}
+/* ---------- Kelola: permintaan dan data awal ---------- */
+function klAwal(b){const kl=klaimMasuk(),aw=awalList(1).sort((x,y)=>(x.uid?1:0)-(y.uid?1:0)||x.n.localeCompare(y.n,'id'));
+ b.innerHTML=(kl.length?`<section class="card stack"><h2>Minta ambil alih</h2>${kl.map((k,i)=>`<div class="klm"><p><b>${esc(k.n)}</b> · ${esc(nameOf(k.uid)||'Anggota')}<br><span class="small">${esc(k.pesan||'')}</span></p><div class="row"><button class="btn sm primary" data-kok="${i}">Setujui</button><button class="btn sm" data-kno="${i}">Tolak</button></div></div>`).join('')}</section>`:'')+
+ `<details class="card runbox" data-klg="awal" ${S.kl.buka==='awal'?'open':''}><summary><b>Data awal</b><span class="small muted">${aw.filter(x=>!x.uid).length} menunggu pemilik</span></summary><div class="lip"><div class="row"><button class="btn sm primary" id="awBaru">Tambah satu</button><button class="btn sm" id="awBanyak">Isi banyak sekaligus</button></div>
+ ${aw.map(a=>`<button class="kl-row" data-aw="${esc(a.id)}" ${a.uid?'disabled':''}><span><b>${esc(a.n)}</b><span class="small muted">${a.type==='kreator'?'Kreator':'Komunitas'} · ${a.uid?'Sudah diisi '+esc(nameOf(a.uid)||'pemiliknya'):'Menunggu pemilik'}</span></span>${a.uid?'':'<span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span>'}</button>`).join('')||'<p class="small muted">Belum ada data awal.</p>'}</div></details>`;
+ b.querySelectorAll('[data-kok]').forEach(x=>x.onclick=async()=>{const k=kl[+x.dataset.kok];x.disabled=true;try{await setujuKlaim(k)}catch(e){toast(e.code==='sudah_diambil'?'Profil ini sudah diambil orang lain. Tolak permintaan ini.':pesanGagal(e));x.disabled=false;return}render();toast(k.n+' sudah pindah ke pemiliknya')});
+ b.querySelectorAll('[data-kno]').forEach(x=>x.onclick=async()=>{const k=kl[+x.dataset.kno];x.disabled=true;try{await tandaiKlaim(k,'no')}catch(e){toast(pesanGagal(e));x.disabled=false;return}render();toast('Permintaan ditolak')});
+ $('#awBaru').onclick=()=>openAwal();$('#awBanyak').onclick=openAwalBanyak;b.querySelectorAll('[data-aw]').forEach(x=>x.onclick=()=>openAwal(x.dataset.aw))}
+const idAwal=n=>(nmKey(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'profil')+'-'+Math.random().toString(36).slice(2,6);
+const sudahAda=(n,type,id)=>[...awalList(1),...allCircles()].some(c=>c.id!==id&&c.type===type&&nmKey(c.n)===nmKey(n));
+function openAwal(id){if(!isAdmin())return;const a=id?awalList(1).find(x=>x.id===id):null;if(id&&!a)return;const t=a?a.type:'komunitas',inp=(i,l,v,m,x='')=>`<label>${l}<input type="text" id="${i}" maxlength="${m}" value="${esc(v||'')}" ${x}></label>`;
+ modal(`<form class="stack" id="awF"><div class="row between"><h2>${a?'Ubah data awal':'Tambah data awal'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <p class="small muted" style="margin:0">Cukup nama dulu. Sisanya dilengkapi pemiliknya setelah mengambil alih.</p>
+ <label>Jenis<select id="awT">${[['komunitas','Komunitas'],['kreator','Kreator']].map(([k,l])=>`<option value="${k}" ${k===t?'selected':''}>${l}</option>`).join('')}</select></label>
+ ${inp('awN','Nama',a&&a.n,60,'required')}${inp('awK','Kalimat singkat',a&&a.tag,90)}${inp('awW','Kota atau provinsi',a&&a.w,60)}${bidField(a?a.bid:[])}
+ <label>Tentang<textarea id="awD" rows="3" maxlength="300">${esc(a&&a.desc||'')}</textarea></label><label>Tautan akun resmi (boleh kosong)<input type="url" id="awU" maxlength="300" value="${esc(a&&a.url||'')}" placeholder="https://…"></label>
+ <span class="small muted">Isi dengan data yang memang sudah publik. Tanpa nomor HP dan alamat pribadi.</span><span id="awE" class="pill p-warn" role="alert" hidden></span>
+ <div class="row between">${a&&isUtama()?'<button type="button" class="btn bahaya" id="awDel">Hapus</button>':'<span></span>'}<button class="btn primary">Simpan</button></div></form>`);wireBid();
+ const isi=()=>{const {awal,fresh,id:_,...x}=a||{};return x};
+ const dl=$('#awDel');if(dl)dl.onclick=()=>yakin('Hapus data awal ini?','“'+a.n+'” tidak tampil lagi di daftar.','Hapus',()=>CIRCLES.some(c=>c.id===id)?tulisDoc('awal',id,{...isi(),hapus:1,at:Date.now()}):hapusDoc('awal',id),'Data awal dihapus');
+ $('#awF').onsubmit=async e=>{e.preventDefault();const salah=q=>{$('#awE').hidden=false;$('#awE').textContent=q},n=$('#awN').value.trim(),u=$('#awU').value.trim(),type=$('#awT').value,b=e.submitter;
+  if(!n)return salah('Nama tidak boleh kosong.');if(u&&!tautanOk(u))return salah('Tautan harus diawali https://');if(sudahAda(n,type,id))return salah('“'+n+'” sudah ada di daftar.');
+  if(b)b.disabled=true;try{await tulisDoc('awal',id||idAwal(n),{...isi(),type,n,tag:$('#awK').value.trim(),w:$('#awW').value.trim(),kota:'',prov:'',bid:readBid(),desc:$('#awD').value.trim(),url:u,at:a&&a.at||Date.now()})}catch(x){if(b)b.disabled=false;return salah(pesanGagal(x))}
+  S.kl.buka='awal';closeModal();render();toast('Data awal tersimpan')}}
+function openAwalBanyak(){if(!isAdmin())return;const kunci=t=>Object.keys(BIDANG).find(k=>nmKey(BIDANG[k][0])===nmKey(t))||'';
+ modal(`<form class="stack" id="abF"><div class="row between"><h2>Isi banyak sekaligus</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <p class="small muted" style="margin:0">Satu baris satu profil, dipisah tanda <b>|</b>. Hanya jenis dan nama yang wajib.<br><span class="mono">Komunitas | Nama | Kota | Bidang | Kalimat singkat</span></p>
+ <label class="sr" for="abT">Daftar</label><textarea id="abT" rows="8" placeholder="Kreator | Nama panggung | Bandung | Seni &amp; desain | Belajar gambar dari nol"></textarea>
+ <span class="small muted">Bidang: ${Object.values(BIDANG).map(x=>esc(x[0])).join(', ')}.</span><span id="abE" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Simpan semua</button></form>`);
+ $('#abF').onsubmit=async e=>{e.preventDefault();const rows=[],lihat=new Set(),salah=q=>{$('#abE').hidden=false;$('#abE').textContent=q};let lewat=0;
+  for(const [i,l] of $('#abT').value.split('\n').entries()){if(!l.trim())continue;const [j,n,w,b,t]=l.split('|').map(x=>x.trim()),type=nmKey(j);
+   if(!['komunitas','kreator'].includes(type)||!n)return salah('Baris '+(i+1)+': tulis “Komunitas” atau “Kreator”, lalu namanya.');if(b&&!kunci(b))return salah('Baris '+(i+1)+': bidang “'+b+'” belum dikenal.');
+   const k=type+nmKey(n);if(lihat.has(k)||sudahAda(n,type)){lewat++;continue}lihat.add(k);rows.push({type,n:n.slice(0,60),w:(w||'').slice(0,60),bid:b?[kunci(b)]:[],tag:(t||'').slice(0,90),desc:'',url:'',at:Date.now()})}
+  if(!rows.length)return salah(lewat?'Semua nama itu sudah ada di daftar.':'Belum ada baris yang diisi.');if(rows.length>200)return salah('Maksimal 200 baris sekali simpan.');
+  const b=e.submitter;if(b)b.disabled=true;let ok=0;try{for(const d of rows){await tulisDoc('awal',idAwal(d.n),d);ok++}}catch(x){if(b)b.disabled=false;return salah(ok+' tersimpan, sisanya gagal. '+pesanGagal(x))}
+  S.kl.buka='awal';closeModal();render();toast(ok+' data awal tersimpan'+(lewat?', '+lewat+' nama dobel dilewati':''))}}
+/* ---------- cari komunitas: kejutan acak ---------- */
+function openKejutan(){const l=komDir().filter(s=>!s.official&&!isMember(s.id)&&(!S.jbid||s.bid.includes(S.jbid))),p=l.filter(s=>s.id!==S.jKej),c=p.length?p:l;if(!c.length){toast('Kamu sudah kenal semuanya');return}
+ const s=c[Math.floor(Math.random()*c.length)];S.jKej=s.id;
+ modal(`<div class="kejut"><div class="kc-t" style="--c:${esc(s.col||'#3A4590')}" aria-hidden="true">${spAv(s,64)}</div><h2>${esc(s.n)}</h2><p>${esc(s.cat||s.d||'')}</p><span class="small muted">📍 ${esc(s.kota||s.prov||'Kota menyusul')}${s.contoh?' · Contoh':''}</span>
+ <div class="row"><button class="btn primary" id="kjL">Kenalan</button><button class="btn" id="kjA">🎲 Acak lagi</button></div><button class="tautan" data-close>Tutup</button></div>`);
+ $('#kjA').onclick=openKejutan;$('#kjL').onclick=()=>{closeModal();if(!s.noroom)return openSpaceInfo(s.id);S.ci={...(S.ci||{}),open:s.id};location.hash='circle';render()}}
 
 /* ---------- komunitas baru langsung mendarat di ruang materinya ---------- */
 const _setCur18=setCur;
@@ -5742,7 +5881,7 @@ function vKelola(v){
  const K=S.kl=S.kl||{tab:'atur',buka:''};
  if(!isAdmin()){v.innerHTML=head('gear','n','Pengelola','Kelola','')+'<div class="card empty"><b>Halaman ini khusus pengelola</b>Minta pengelola utama mengundangmu sebagai admin.</div>';return}
  if(K.tab==='hapus'&&!isUtama())K.tab='atur';
- const tabs=[['atur','Acara'],['kom','Komunitas'],...(isUtama()?[['hapus','Hapus & reset']]:[]),['akun','Akun']];
+ const tabs=[['atur','Acara'],['kom','Komunitas'+(klaimMasuk().length?' · '+klaimMasuk().length:'')],...(isUtama()?[['hapus','Hapus & reset']]:[]),['akun','Akun']];
  v.innerHTML=head('gear','n',PERAN[peran()],'Kelola','Tempat pengelola mengisi tanggal acara, mengubah judul, dan mengatur komunitas. Perubahan langsung tampil di semua halaman.')+
  `<div class="seg" role="tablist" aria-label="Bagian Kelola">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${K.tab===k}" data-klt="${k}">${l}</button>`).join('')}</div><div class="stack" id="klB"></div>`;
  v.querySelectorAll('[data-klt]').forEach(b=>b.onclick=()=>{K.tab=b.dataset.klt;render()});
@@ -5758,8 +5897,9 @@ function klAtur(b){
  wireStage(b);b.querySelectorAll('[data-kemat]').forEach(x=>x.onclick=()=>{S.akLv=x.dataset.kemat;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
  b.querySelectorAll('[data-atur]').forEach(x=>x.onclick=()=>openAtur(x.dataset.atur))}
 /* semua komunitas, siapa pun pembuatnya */
-function klKom(b){const sp=userSpaces().sort((x,y)=>x.n.localeCompare(y.n,'id'));
- b.innerHTML=`<div class="row between"><span class="small muted">${sp.length} komunitas terdaftar</span><button class="btn sm primary" id="klBaru">Tambah komunitas</button></div>
+function klKom(b){klAwal(b);const w=document.createElement('div');w.className='stack';b.appendChild(w);klKomL(w)}
+function klKomL(b){const sp=userSpaces().sort((x,y)=>x.n.localeCompare(y.n,'id'));
+ b.innerHTML=`<div class="row between"><h2>Sudah terdaftar <span class="small muted">${sp.length} komunitas</span></h2><button class="btn sm primary" id="klBaru">Tambah komunitas</button></div>
  ${sp.length>7?'<input type="text" id="klCari" aria-label="Cari komunitas" placeholder="Cari nama atau kota">':''}
  ${sp.length?`<section class="card">${sp.map(s=>`<div class="kl-row" data-nm="${esc((s.n+' '+(s.kota||'')).toLowerCase())}">${spAv(s,36)}<span style="flex:1;min-width:0"><b>${esc(s.n)}</b><span class="small muted">${esc([s.kota,s.pub?'':'Khusus anggota',isOwnerSp(s)?'Punyamu':'Dibuat '+(nameOf(s.by)||'anggota')].filter(Boolean).join(' · '))}</span></span><span class="row" style="gap:6px;flex:none;flex-wrap:nowrap"><button class="btn sm" data-kbuka="${esc(s.id)}" aria-label="Buka ${esc(s.n)}">Buka</button><button class="btn sm" data-katur="${esc(s.id)}" aria-label="Atur ${esc(s.n)}">Atur</button></span></div>`).join('')}</section>`:'<div class="empty"><b>Belum ada komunitas</b><span>Komunitas yang didaftarkan pengguna akan muncul di sini.</span></div>'}`;
  if(S.mode==='live')resolveNames(sp.map(s=>s.by));
@@ -5778,7 +5918,7 @@ function klHapus(b){
  const G2=[
   ['kabar','Kabar',allPosts().filter(p=>!p.contoh).map(p=>[pt(p.text),nm(p.by)+' · '+ago(p.at),()=>hapusDoc('posts',p.id)])],
   ['acara','Acara dari komunitas',S.cevents.map(e=>[e.t,(e.orgName||'')+' · '+fmtD(e.d),()=>hapusDoc('cevents',e.id)])],
-  ['kom','Komunitas dan kreator',[...userSpaces().map(x=>[x.n,'Komunitas · '+nm(x.by),()=>hapusSpace(x.by,x.id)]),...S.communities.map(x=>[x.name,(x.type==='kreator'?'Kreator':'Komunitas')+' · '+nm(x.by),()=>hapusDoc('communities',x.id)])]],
+  ['kom','Komunitas dan kreator',[...userSpaces().map(x=>[x.n,'Komunitas · '+nm(x.by),()=>hapusSpace(x.by,x.id)]),...S.kreator.map(x=>[x.name,'Kreator · '+nm(x.id),()=>hapusDoc('kreator',x.id)]),...S.communities.map(x=>[x.name,(x.type==='kreator'?'Kreator':'Komunitas')+' · '+nm(x.by),()=>hapusDoc('communities',x.id)])]],
   ['materi','Materi tambahan',S.materi.map(x=>[x.t,(JLV.find(l=>l.id===x.lv)||{}).t||'',()=>hapusDoc('materi',x.id)])],
   ['rekaman','Rekaman kelas',S.recordings.map(x=>[x.title,x.session,()=>hapusDoc('recordings',x.id)])],
   ['bicara','Narasumber',(S.spkAll||[]).map(x=>[x.name,bidNm(x.bid),async()=>{if(S.mode==='live')await S.db.doc('speakersPublic/'+x.id).delete();await hapusDoc('speakers',x.id)}])]];
@@ -5796,7 +5936,7 @@ function klHapus(b){
  $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
 function klAkun(b){const A=[
   [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
-  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengubah isi Kelas Fondasi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan narasumber. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengubah isi Kelas Fondasi, menyiapkan data awal komunitas dan kreator, menyetujui permintaan pemiliknya, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan narasumber. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
   [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
  b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k&&!DEMO?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
  b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}

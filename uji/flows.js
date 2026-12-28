@@ -33,7 +33,7 @@ const injected=p=>p.evaluate(()=>[...document.querySelectorAll('#view img[src="x
   console.log('C5 overflow horizontal setelah pesan panjang:',await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth));
   await p.screenshot({path:'chat.png'});
   // KOMUNITAS
-  await p.getByRole('button',{name:'Ganti komunitas'}).click(); await p.waitForTimeout(400);
+  await p.getByRole('button',{name:/Ganti peran atau komunitas/}).click(); await p.waitForTimeout(400);
   await p.getByRole('button',{name:'Tambah komunitas',exact:true}).click(); await p.waitForTimeout(500);
   const fields=await p.evaluate(()=>[...document.querySelectorAll('#modal input,#modal select,#modal textarea')].map(e=>`${e.tagName}[${e.type}]#${e.id} max=${e.maxLength} req=${e.required} lbl=${(e.closest('label')||{}).innerText?.split('\n')[0]}`).join('\n'));
   console.log('K0 fields:\n'+fields);
