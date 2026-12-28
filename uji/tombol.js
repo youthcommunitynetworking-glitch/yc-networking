@@ -2,7 +2,7 @@
 const {start,URL}=require('./lib.js');
 const LAMA=/\bcircles?\b|\bfollow|jenjang|jelajah|linimasa|\brank\b|toolkit|feedback|\bpain\b|\bgain\b|\bevents?\b|glosarium|headliner|klaster|cek kesehatan|kelas live|assalam|alhamdu|dakwah|kajian|keislaman|amalan|masjid|ukhuwah|learning point|undefined|\bNaN\b|\[object|segmen\b|engagement|post-test|pre-test|\bLP\b|tahap [1-5]\b|120 menit|\bkanal\b/ig;
 const OKE=/Good Circle|berbasis kajian & karya/g;
-const routes=(process.argv[2]||'mulai,beranda,akademi,kelas,acara,ruang,profil,pembicara,asesmen,glosarium,jelajah,jelajah:feed,jelajah:kre,jenjang,serambi,riwayat,k').split(',');
+const routes=(process.argv[2]||'mulai,beranda,akademi,kelas,acara,ruang,profil,pembicara,asesmen,glosarium,jelajah,jelajah:feed,jelajah:kre,jenjang,coaching,networking,serambi,riwayat,k').split(',');
 (async()=>{const {b,p,errs}=await start({vp:{width:390,height:844}});await p.goto(URL);await p.waitForTimeout(600);
  await p.evaluate(()=>{document.documentElement.insertAdjacentHTML('beforeend','<style>*{animation:none!important;transition:none!important}</style>');window.open=()=>null});
  const hit={},dead=[];let n=0;const S0='#view button,#view [role=button],#view a[href^="#"],#view .mtop button';

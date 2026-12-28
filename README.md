@@ -13,6 +13,7 @@ Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lok
 - Satu nama untuk satu hal: Jenjang/Klaster/Jalur → **Level**, Cek Kesehatan → **Asesmen**, Kelas Live → **Rekaman Kelas**, Circle/Jelajah → **Komunitas**, Ruang (chat) → **Obrolan**, Event → **Acara**, Rank → **Peringkat**, LP → **Koin**, Feed → **Kabar**, Glosarium → **Kamus istilah**.
 - Bahasa umum: label dan sapaan bernuansa dakwah diganti. Isi materi Kelas Fondasi dan Kelas Kelompok Belajar tidak diubah.
 - Satu halaman Komunitas (Cari komunitas, Kabar, Kreator) dan satu formulir "Daftarkan komunitas". Tautan lama `#circle` dan `#komunitas` diarahkan ke `#jelajah`.
+- Halaman depan hanya menampilkan 3 Stage dan level Mikro, Menengah, Makro. Tiap level membuka kumpulan materinya; penjelasan ada di "Tentang level", halaman Coaching/Networking, dan Panduan. Judul materi ditandai sementara.
 - Tiap modul punya satu nama di semua halaman; jadwal dan durasi mengikuti PDF.
 - Id internal dan kunci localStorage tidak berubah, jadi data lama tetap terbaca.
 - Uji baru: `uji/alur.js` (alur) dan `uji/tombol.js` (menekan semua tombol, bisa per halaman: `node uji/tombol.js beranda,acara`).

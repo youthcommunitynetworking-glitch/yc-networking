@@ -9,18 +9,27 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  const {b,ctx,p,errs}=await start({vp:{width:1280,height:900}});
  await p.goto(URL);await p.waitForTimeout(900);
  // istilah lama tidak muncul di halaman mana pun (isi materi Kelas Fondasi memang tetap)
- for(const h of ['mulai','beranda','akademi','kelas','acara','ruang','profil','pembicara','asesmen','glosarium','jelajah','jenjang','serambi','riwayat']){await go(p,h);
+ for(const h of ['mulai','beranda','akademi','kelas','acara','ruang','profil','pembicara','asesmen','glosarium','jelajah','jenjang','coaching','networking','serambi','riwayat']){await go(p,h);
   const t=(await p.evaluate(()=>document.body.innerText)).replace(/Good Circle/g,''),m=t.match(LAMA);T('istilah '+h,!m,m&&t.slice(Math.max(0,m.index-30),m.index+30))}
  // satu pintu: tiap tujuan muncul sekali di menu
  await go(p,'beranda');
  const nav=await p.evaluate(()=>[...document.querySelectorAll('#nav a')].map(a=>[a.getAttribute('href'),a.innerText.trim()]));
  T('menu tanpa tujuan ganda',new Set(nav.map(x=>x[0])).size===nav.length&&new Set(nav.map(x=>x[1])).size===nav.length,nav);
  T('topbar tidak mengulang menu',await p.evaluate(()=>![...document.querySelectorAll('.mtop a[href],.mtop [data-tour]')].length));
+ T('dibuka langsung ke beranda',await p.evaluate(()=>route()==='beranda'));
+ T('beranda hanya 3 Stage dan 3 level',await p.evaluate(()=>{const t=[...document.querySelectorAll('#view .fst h2,#view .flv b')].map(x=>x.innerText).join();return t==='Upgrading Community,Mikro,Menengah,Makro,Coaching,Networking'&&!document.querySelector('#view p')&&document.querySelector('#view').innerText.length<260}));
+ for(const [l,i] of [['mikro',0],['menengah',1],['makro',2]]){await go(p,'beranda');await p.click(`[data-flv=${l}]`);await p.waitForTimeout(250);T('kumpulan materi '+l,await p.evaluate(i=>document.querySelectorAll('.mat').length===6&&document.querySelector('#view h1').innerText==='Materi '+JLV[i].t&&/sementara/.test(document.querySelector('#view').innerText),i))}
+ await p.click('[data-mat]');await p.waitForTimeout(250);T('materi terbuka',await p.evaluate(()=>!!document.querySelector('.tahap-hero')));await p.click('#back');await p.waitForTimeout(200);T('kembali ke level yang sama',(await p.evaluate(()=>document.querySelector('#view h1').innerText))==='Materi Makro');
+ await p.click('#matInfo');await p.waitForTimeout(250);T('penjelasan level terlipat',await p.evaluate(()=>document.querySelector('#view h1').innerText==='Tentang level Makro'&&document.querySelectorAll('#view details').length>=7&&!document.querySelector('#view details[open]')));
+ await p.click('#nvB');await p.waitForTimeout(250);T('tombol Kembali menjaga level',(await p.evaluate(()=>document.querySelector('#view h1').innerText))==='Materi Makro');
+ for(const h of ['coaching','networking']){await go(p,'beranda');await p.click(`#view a[href="#${h}"]`);await p.waitForTimeout(250);T('Stage '+h,await p.evaluate(()=>document.querySelectorAll('.mat').length===3));await p.click('.mat');T('jadwal terbuka '+h,await p.evaluate(()=>/judul masih sementara/.test(document.querySelector('#modal').innerText)));await p.keyboard.press('Escape')}
+ await go(p,'mulai');T('panduan memuat langkah awal, peta, tahap',await p.evaluate(()=>!!document.querySelector('.start')&&document.querySelectorAll('.onode').length>5&&/Jan–Jun 2027/.test(document.querySelector('#view').innerText)));
+ await go(p,'beranda');
  T('beranda tanpa kolom tulis',await p.evaluate(()=>!document.querySelector('#view textarea')));
  // tautan lama
  for(const h of ['circle','komunitas']){await go(p,h);T('tautan lama #'+h,(await p.evaluate(()=>document.querySelector('#view h1').innerText))==='Komunitas')}
  // daftar sekali
- await go(p,'beranda');await p.click('#bNewSp');await p.fill('#spN','Uji Muda <b>X</b>');await p.fill('#spC','Tagline uji');
+ await go(p,'jelajah');await p.click('#jNew');await p.fill('#spN','Uji Muda <b>X</b>');await p.fill('#spC','Tagline uji');
  await p.check('#modal [name=bid][value=hijau]');await p.check('#modal [name=bid][value=didik]');
  T('bidang maks 2',await p.evaluate(()=>document.querySelector('#modal [name=bid][value=tek]').disabled));
  await p.fill('#spK','Garut');await p.click('#modal details summary');await p.fill('#spKu','Relawan, Desain');await p.fill('#spBu','Pendanaan');
@@ -48,8 +57,8 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  // tulis kabar dengan topik, saring
  await p.fill('#jc-t','ZZKABAR');await p.selectOption('#jc-s','orbit');await p.selectOption('#jc-p','stage-1');await p.click('#jc button.primary');await p.waitForTimeout(250);
  await p.selectOption('#jTp','stage-1');await p.waitForTimeout(200);const kb=await view(p);T('saring topik',/ZZKABAR/.test(kb)&&!/ZZKOLAB/.test(kb));await p.selectOption('#jTp','');
- // gabung komunitas contoh → acaranya naik di beranda
- await p.evaluate(async()=>{await joinSp('teman-mengaji')});await go(p,'beranda');T('acara komunitas sendiri di depan',await p.evaluate(()=>/Teman Belajar/.test(document.querySelector('.pcard').innerText)));
+ // gabung komunitas contoh → acaranya ada di halaman Acara
+ await p.evaluate(async()=>{await joinSp('teman-mengaji')});await go(p,'acara');T('acara komunitas sendiri tampil',/Teman Belajar/.test(await view(p)));
  await p.evaluate(()=>setCur('teman-mengaji'));await p.waitForTimeout(250);
  for(const k of ['feed','diskusi','event','materi','cek','asesmen','feedback','anggota','tentang']){await p.evaluate(k=>{S.kt=k;render()},k);const m=(await view(p)).replace(/Lanjut sesi.*/g,'').match(LAMA);T('ruang tab '+k,!m,m&&m[0])}
  T('label tab unik',await p.evaluate(()=>{S.kt='feed';render();document.querySelector('#ktMore').click();const l=[...document.querySelectorAll('[data-kt3],#modal [data-ktg] b')].map(x=>x.innerText);closeModal();return new Set(l).size===l.length&&l.length===9}));
@@ -58,9 +67,9 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  await go(p,'acara');await p.click('#newEv');await p.fill('#eT','ZZACARA');await p.fill('#eO','Uji Muda <b>X</b>');await p.fill('#eD','2027-03-15');await p.click('#ef button.primary');await p.waitForTimeout(300);
  T('acara terbit',/ZZACARA/.test(await view(p)));T('acara tersambung ke komunitas',await p.evaluate(()=>circleEvents(allCircles().find(c=>/Uji Muda/.test(c.n))).length===1));
  await p.evaluate(()=>{const e=allEvents().find(x=>x.t==='ZZACARA');openAnyEvent(e.id)});await p.click('#modal [data-rs$="|going"]');await p.waitForTimeout(200);T('hadir',/1 orang hadir/.test(await p.evaluate(()=>document.querySelector('#modal').innerText)));await p.keyboard.press('Escape');
- await go(p,'jenjang');await p.click('.jpath [data-js]');await p.waitForTimeout(200);const ps=await view(p);T('pertemuan sesuai konsep',/Misi 14 hari/.test(ps)&&!/120 menit|2 pekan|LAMA/.test(ps));
+ await go(p,'jenjang');await p.click('.jbukti summary');await p.click('.jpath [data-js]');await p.waitForTimeout(200);const ps=await view(p);T('pertemuan sesuai konsep',/Misi 14 hari/.test(ps)&&!/120 menit|2 pekan|LAMA/.test(ps));
  await p.click('#view [data-om]');await p.waitForTimeout(300);T('pertemuan membuka modul',/#akademi/.test(await p.evaluate(()=>location.hash)));
- T('hitungan modul sama',await p.evaluate(()=>{S.ak={t:null};render();return /\/18/.test(document.querySelector('#rail').innerText)&&/dari 18/.test(document.querySelector('#view').innerText)}));
+ T('hitungan modul sama',await p.evaluate(()=>{S.ak={t:null};render();return /0\/18/.test(document.querySelector('#rail').innerText)}));
  // semua istilah di kamus bisa dibuka
  await go(p,'glosarium');T('kamus tanpa istilah ganda',await p.evaluate(()=>new Set(GLOSS.map(g=>g[1])).size===GLOSS.length&&GLOSS.every(g=>GCATS.includes(g[2]))&&[...document.querySelectorAll('.gcard')].length===GLOSS.length));
  T('istilah yang ditautkan ada artinya',await p.evaluate(()=>['klaster','anchor','lp','xp','rank','h',...Object.values(STT)].every(k=>GLOSS.some(g=>g[0]===k))));
@@ -82,7 +91,7 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  await p.keyboard.press('Escape');T('tanpa galat (data lama)',!errs.filter(e=>!/ERR_|Failed to load/.test(e)).length,errs);await b.close()}
  // tata letak
  for(const [w,s] of [[360,'dark'],[768,'light'],[1280,'dark']]){const {b,p,errs}=await start({vp:{width:w,height:800},scheme:s});await p.goto(URL);await p.waitForTimeout(500);const bad=[];
-  for(const h of ['mulai','beranda','akademi','kelas','pelita','acara','jelajah','ruang','profil','asesmen','jenjang','glosarium','pembicara','serambi']){await go(p,h);const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(o>1)bad.push(h+' '+o)}
+  for(const h of ['mulai','beranda','akademi','kelas','pelita','acara','jelajah','ruang','profil','asesmen','jenjang','coaching','networking','glosarium','pembicara','serambi']){await go(p,h);const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(o>1)bad.push(h+' '+o)}
   for(const jv of ['feed','kre']){await p.evaluate(j=>{S.jv=j;location.hash='jelajah';render()},jv);await p.waitForTimeout(150);const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(o>1)bad.push(jv+' '+o)}
   T('tata letak '+w+' '+s,!bad.length&&!errs.filter(e=>!/ERR_|Failed to load/.test(e)).length,[bad,errs]);await b.close()}
  console.log(`\n${ok} lulus, ${no} gagal`);process.exit(no?1:0)
