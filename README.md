@@ -12,10 +12,12 @@ Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lok
 ## Perubahan v26.4 (istilah mudah, tanpa dobel)
 - Satu nama untuk satu hal: Jenjang/Klaster/Jalur → **Level**, Cek Kesehatan → **Asesmen**, Kelas Live → **Rekaman Kelas**, Circle/Jelajah → **Komunitas**, Ruang (chat) → **Obrolan**, Event → **Acara**, Rank → **Peringkat**, LP → **Koin**, Feed → **Kabar**, Glosarium → **Kamus istilah**.
 - Bahasa umum: label dan sapaan bernuansa dakwah diganti. Isi materi Kelas Fondasi dan Kelas Kelompok Belajar tidak diubah.
-- Satu halaman Komunitas (Cari komunitas, Kabar, Kreator) dan satu formulir "Daftarkan komunitas". Tautan lama `#circle` dan `#komunitas` diarahkan ke `#jelajah`.
+- Satu halaman Komunitas (Cari komunitas, Kabar, Kreator) dan satu formulir "Tambah komunitas". Tautan lama `#circle` dan `#komunitas` diarahkan ke `#jelajah`.
 - Halaman depan hanya menampilkan 3 Stage dan level Mikro, Menengah, Makro. Tiap level membuka kumpulan materinya; penjelasan ada di "Tentang level", halaman Coaching/Networking, dan Panduan. Judul materi ditandai sementara.
 - Tiap modul punya satu nama di semua halaman; jadwal dan durasi mengikuti PDF.
 - **Tanggal acara YC Networking tidak ditulis di kode.** Selama kosong, semua halaman menampilkan "Coming soon". Pengelola mengisinya di menu **Kelola**, termasuk jam, tempat, tautan Zoom, judul acara, dan judul materi. Tersimpan di `eventsMeta/{kode}` (`tgl, mulai, selesai, tempat, judul, materi, zoom`).
+- Kartu Stage 2 dan 3 punya tulisan "Coming soon" dan deskripsi yang bisa diubah atau dihilangkan (`eventsMeta/STAGE2`, `STAGE3`). Materi bisa ditambah dan judulnya diubah dari halaman materi tiap level (`materi/{id}`).
+- Logo YC Networking (kiri atas) dan Menu (kanan bawah) punya tombol "Tambah komunitas" yang membuka formulir yang sama.
 - Tiga jenis akun: **Pengelola utama** (pemilik artifact; bisa hapus dan reset), **Admin** (Editor; isi tanggal, judul, rekaman, pembicara), **Pengguna**. Aturan database ada di `aturan-db.json` dan harus ikut dideklarasikan saat dipasang.
 - Penjelasan halaman ada di tombol **Info**; Kamus istilah menampilkan istilahnya saja, arti dibuka dengan ketukan.
 - Uji baru: `uji/kelola.js`.

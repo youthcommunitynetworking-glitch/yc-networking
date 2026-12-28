@@ -5,7 +5,7 @@ const go=async(p,h)=>{await p.evaluate(x=>{closeModal();location.hash=x},h);awai
 const isi=p=>p.evaluate(()=>document.querySelector('#view').textContent+document.querySelector('#rail').textContent+document.querySelector('#modal').textContent);
 /* tiruan claude.use: db di memori dengan izin per tingkat */
 const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:id?1:0;
- const adm=['eventsMeta','speakers','speakersPublic','recordings','episodes'],sendiri=['rsvp','spaces','spaceData','members','board','follows','feedback'];
+ const adm=['eventsMeta','materi','speakers','speakersPublic','recordings','episodes'],sendiri=['rsvp','spaces','spaceData','members','board','follows','feedback'];
  const boleh=p=>{const a=p.split('/');if(a[0]==='data')return a[2]===id;if(adm.includes(a[0]))return lv>=2;if(sendiri.includes(a[0]))return lv>=3||(lv>=1&&a[1]===id);return lv>=1};
  const tolak=()=>{const e=new Error('x');e.code='permission_denied';throw e};
  const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).map(k=>({id:k.split('/').pop(),data:()=>D[k]}))});
@@ -50,6 +50,29 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
  /* lihat sebagai pengguna */
  await p.click('[data-klt=akun]');await p.click('[data-lihat="0"]');await p.waitForTimeout(200);T('tampilan pengguna tanpa Kelola',await p.evaluate(()=>!document.querySelector('#nav a[href="#kelola"]')&&!!document.querySelector('#lihatX')&&route()==='beranda'));
  await go(p,'kelola');T('kelola tertutup',/khusus pengelola/.test(await isi(p)));await p.click('#lihatX');await p.waitForTimeout(100);T('kembali ke akun',await p.evaluate(()=>isUtama()&&!!document.querySelector('#nav a[href="#kelola"]')));
+ /* tulisan Stage 2 dan 3 */
+ await go(p,'beranda');const kt=()=>p.evaluate(()=>[...document.querySelectorAll('.fs2')].map(x=>x.innerText.replace(/\s+/g,' ')));
+ T('stage 2 dan 3 coming soon',(await kt()).every(x=>/Coming soon$/.test(x)),await kt());
+ await p.click('[data-ubst=coaching]');await p.fill('#stL','Segera <i>x</i>');await p.fill('#stD','Kelompok kecil & coach');await p.click('#stF button.primary');await p.waitForTimeout(150);
+ T('tulisan dan deskripsi berubah',/Segera <i>x<\/i> Kelompok kecil & coach$/.test((await kt())[0])&&/Coming soon$/.test((await kt())[1]),await kt());
+ await p.click('[data-ubst=coaching]');await p.uncheck('#stOn');await p.fill('#stD','');await p.click('#stF button.primary');await p.waitForTimeout(150);await p.reload();await p.waitForTimeout(400);
+ T('tulisan hilang dan tetap hilang',/^Stage 2 Coaching$/i.test((await kt())[0]),await kt());
+ await p.click('.fs2[href="#coaching"]');await p.waitForTimeout(150);T('halaman ikut',await p.evaluate(()=>!document.querySelector('.stgx .soonp')&&!!document.querySelector('.stgx [data-ubst]')));
+ await p.click('.stgx [data-ubst]');await p.check('#stOn');await p.click('#stF button.primary');await p.waitForTimeout(150);T('bisa dimunculkan lagi',await p.evaluate(()=>!!document.querySelector('.stgx .soonp')));
+ /* tambah dan ubah materi */
+ await p.evaluate(()=>{S.akLv='menengah';S.ak={}});await go(p,'akademi');T('6 materi awal',await p.locator('.matlist .mat').count()===6);
+ await p.click('[data-ubmat=CD8]');await p.fill('#jmT','JUDUL DARI HALAMAN');await p.click('#jmF button.primary');await p.waitForTimeout(150);T('judul diubah di tempat',await p.evaluate(()=>MODULES[6].t==='JUDUL DARI HALAMAN'&&document.querySelector('[data-mat] b').textContent==='JUDUL DARI HALAMAN'));
+ await p.click('#matAdd');await p.fill('#mtT','Baru <img src=x onerror=window.__x=1>');await p.fill('#mtI','## Poin\n- <b>satu</b>');await p.evaluate(()=>{const u=document.querySelector('#mtU');u.type='text';u.value='javascript:alert(1)'});await p.click('#mtF button.primary');T('tautan berbahaya ditolak',await p.isVisible('#mtX'));
+ await p.fill('#mtU','https://contoh.id/a.pdf');await p.click('#mtF button.primary');await p.waitForTimeout(150);T('materi bertambah',await p.locator('.matlist .mat').count()===7);
+ await p.reload();await p.waitForTimeout(400);T('materi tersimpan',await p.evaluate(()=>S.materi.length===1&&S.materi[0].lv==='menengah'));
+ await p.evaluate(()=>{S.akLv='menengah';S.ak={};render()});await p.click('[data-mtb]');T('isi materi tampil aman',await p.evaluate(()=>/<b>satu<\/b>/.test(document.querySelector('#modal').textContent)&&!window.__x));await p.click('#mtD');await p.waitForTimeout(100);T('materi tuntas',await p.locator('.mat.done').count()===1);
+ await p.click('[data-ubmt]');await p.selectOption('#mtL','makro');await p.uncheck('#mtV');await p.click('#mtF button.primary');await p.waitForTimeout(150);T('pindah level dan disembunyikan',/Disembunyikan/.test(await isi(p))&&await p.evaluate(()=>S.akLv==='makro'));
+ await p.evaluate(()=>{S.lihat=0;render()});T('peserta tidak melihat yang disembunyikan',await p.evaluate(()=>document.querySelectorAll('.matlist .mat').length===6&&!document.querySelector('[data-ubmat],[data-ubmt],#matAdd')));
+ await p.evaluate(()=>{S.lihat=1;render()});await p.click('[data-ubmt]');T('admin tanpa hapus',!await p.locator('#mtDel').count());await p.evaluate(()=>{closeModal();S.lihat=null;render()});
+ await p.click('[data-ubmt]');await p.click('#mtDel');await p.click('#ykOk');await p.waitForTimeout(150);T('materi dihapus',await p.evaluate(()=>!S.materi.length&&document.querySelectorAll('.matlist .mat').length===6));
+ /* logo dan menu kanan bawah membuka formulir komunitas yang sama */
+ await go(p,'beranda');for(const buka of ['.mbrand','#spSwM','#moreBtn']){await p.click(buka);await p.locator('#modal button',{hasText:'Tambah komunitas'}).click();T('formulir komunitas dari '+buka,await p.locator('#spf').count()===1);await p.evaluate(()=>closeModal())}
+ await p.setViewportSize({width:1280,height:800});await p.click('#brandBtn');await p.click('#swNew');T('formulir komunitas dari logo laptop',await p.locator('#spf').count()===1);await p.fill('#spN','Uji Logo');await p.click('#spf button.primary');await p.waitForTimeout(300);T('komunitas baru jadi',await p.evaluate(()=>mySpaceList().some(x=>x.n==='Uji Logo')));await p.evaluate(()=>{closeModal();setCur('orbit')});await p.setViewportSize({width:390,height:844});
  /* 3. info & kamus */
  await go(p,'acara');T('info tertutup',await p.isHidden('#ph-info'));await p.click('.infob');T('info terbuka',await p.isVisible('#ph-info'));await p.evaluate(()=>render());T('tetap terbuka saat digambar ulang',await p.isVisible('#ph-info'));
  await go(p,'glosarium');T('kamus tertutup semua',await p.evaluate(()=>document.querySelectorAll('.gcard').length>40&&!document.querySelector('.gcard[open]')));
@@ -61,10 +84,13 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
   const {b,p,errs}=await start();await p.addInitScript(tiruan,o);await p.goto(URL);await p.waitForTimeout(500);
   T(n+': menu Kelola',await p.evaluate(()=>!!document.querySelector('#nav a[href="#kelola"]'))===!!h[0]);
   T(n+': tanggal bersama terbaca',await p.evaluate(()=>evOf('PRE').d)===(o.dbAda===false?'':'2031-05-06'));
+  T(n+': tombol Ubah di Stage',await p.evaluate(()=>document.querySelectorAll('[data-ubst]').length)===(h[0]?2:0));
   await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');T(n+': hapus & reset',await p.evaluate(()=>!!document.querySelector('#rsT'))===!!h[1]);
   await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');T(n+': hapus kabar orang',await p.evaluate(()=>!!document.querySelector('[data-delpost=p1]'))===!!h[2]);
   await p.evaluate(()=>openEvent('PRE'));T(n+': atur acara',await p.evaluate(()=>!!document.querySelector('#evAtur'))===!!h[0]);
   await p.evaluate(()=>{closeModal();S.k={course:null}});await go(p,'kelas');T(n+': tambah rekaman',await p.evaluate(()=>!!document.querySelector('#addRec'))===!!h[0]);
+  await p.evaluate(()=>{S.ak={}});await go(p,'akademi');T(n+': tambah materi',!!await p.locator('#matAdd').count()===!!h[0]);
+  if(h[0]){await p.click('#matAdd');await p.fill('#mtT','Bersama');await p.click('#mtF button.primary');await p.waitForTimeout(150);await p.click('[data-ubmt]');await p.fill('#mtT','Bersama 2');await p.click('#mtF button.primary');await p.waitForTimeout(150);T(n+': materi bersama',await p.evaluate(()=>Object.entries(__D).filter(([k,v])=>k.startsWith('materi/')&&v.t==='Bersama 2'&&v.lv==='mikro').length===1))}
   if(h[0]){await p.evaluate(()=>openAtur('C1'));await p.fill('#atD','2031-01-02');await p.click('#atF button.primary');await p.waitForTimeout(150);T(n+': simpan bersama',await p.evaluate(()=>__D['eventsMeta/C1'].tgl==='2031-01-02'&&evOf('C1').d==='2031-01-02'))}
   if(h[1]){await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');await p.click('[data-delpost=p1]');await p.click('#ykOk');await p.waitForTimeout(150);T('kabar terhapus',await p.evaluate(()=>!__D['posts/p1']));
    await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===2))}

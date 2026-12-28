@@ -9,6 +9,11 @@
     "write": "admin"
    },
    {
+    "path": "materi",
+    "read": "view",
+    "write": "admin"
+   },
+   {
     "path": "speakersPublic",
     "read": "view",
     "write": "admin"

@@ -5,7 +5,7 @@ const P=k=>`<img src=x onerror=__x.${k}=1>`;
   await p.addInitScript(()=>{window.__x={}});
   await p.goto(URL); await p.waitForTimeout(1200);
   await p.locator('#spSwBtn:visible, #spSwM:visible').first().click(); await p.waitForTimeout(400);
-  await p.getByRole('button',{name:'Daftarkan komunitas'}).click(); await p.waitForTimeout(500);
+  await p.getByRole('button',{name:'Tambah komunitas',exact:true}).click(); await p.waitForTimeout(500);
   await p.fill('#spN',P('nama')); await p.fill('#spC',P('bidang')); await p.fill('#spK',P('kota')); await p.fill('#spPv',P('prov')); await p.fill('#spD',P('tentang')); await p.fill('#spH',P('kanal')+', umum');
   await p.getByRole('button',{name:'Daftarkan',exact:true}).click(); await p.waitForTimeout(1500);
   const seen={};

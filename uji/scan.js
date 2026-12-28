@@ -9,7 +9,7 @@ const routes='mulai beranda akademi kelas acara circle ruang profil pembicara as
     for(const m of t.matchAll(new RegExp('.{0,40}'+bad.source+'.{0,40}','gi'))){const k=m[0].replace(/\s+/g,' ');if(!hits[k])hits[k]=where;}};
   // create community to see space
   await p.locator('#spSwBtn:visible, #spSwM:visible').first().click(); await p.waitForTimeout(400);
-  await p.getByRole('button',{name:'Daftarkan komunitas'}).click(); await p.waitForTimeout(400);
+  await p.getByRole('button',{name:'Tambah komunitas',exact:true}).click(); await p.waitForTimeout(400);
   await p.fill('#spN','Komunitas Uji'); await p.getByRole('button',{name:'Daftarkan',exact:true}).click(); await p.waitForTimeout(1200);
   await grab('#k');
   const routesAll=['k',...routes];

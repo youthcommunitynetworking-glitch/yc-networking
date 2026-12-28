@@ -67,6 +67,8 @@ h1{font-size:2rem;line-height:1.15} h2{font-size:1.35rem;line-height:1.2} h3{fon
 /* shell */
 .shell{display:grid;grid-template-columns:252px minmax(0,1fr) 312px;height:100%}
 .side{background:var(--brand);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.brand,.mbrand{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.mbrand{padding:0;flex-wrap:nowrap}
 .brand{display:flex;align-items:center;gap:11px;padding:0 8px}
 .brand b{font-family:var(--f-display);font-size:1.32rem;color:#fff;line-height:1.1}
 .brand small{display:block;font-size:.64rem;color:var(--lav);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
@@ -948,7 +950,7 @@ body.nocap #view textarea,body.nocap #view input{-webkit-user-select:text;user-s
 .swgrp .eyebrow{margin:0}
 .swgrp+.swgrp{padding-top:8px;border-top:1px solid var(--line)}
 .swi{align-items:center;gap:10px}
-.swi>.pill,.swi>span.small{flex:0 0 auto;width:auto;align-self:center;white-space:nowrap}
+#modal .swi>.pill,.swi>span.small{flex:0 0 auto;width:auto;align-self:center;white-space:nowrap}
 .newsp{border:1px solid #0A7D7955;background:linear-gradient(180deg,rgba(11,138,134,.08),transparent)}
 .newsp ol{display:flex;flex-direction:column;gap:6px}
 
@@ -1070,6 +1072,11 @@ input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--orange)}
 .flv span{font-size:2.1rem;line-height:1}.flv b{font-family:var(--f-display);font-size:1.15rem}
 .fs2{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 22px;color:var(--ink);text-decoration:none}
 .fs2 small{color:var(--accent)}
+.matw{display:flex;align-items:center;gap:8px}.matw .mat{flex:1;min-width:0}.matw>.btn{flex:none}
+.fs2w{position:relative;display:flex}.fs2w .fs2{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.fs2 p{margin:10px 0 0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.soonp{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--gold-soft);color:var(--ink);font-size:.82rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}.stgx .soonp{margin-top:0}
+.fs-ubah{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;border:0;background:none;color:var(--accent-text);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
 .flv button:hover,.fs2:hover,.mat:hover{filter:brightness(1.05);border-color:var(--accent)}
 .matlist{display:flex;flex-direction:column;gap:10px}
 .mat{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -1093,10 +1100,10 @@ label.chk{flex-direction:row;font-weight:400}
 <a class="skip" href="#view">Lewati ke konten</a>
 <div class="shell">
   <aside class="side" aria-label="Navigasi utama">
-    <div class="brand">
+    <button class="brand" id="brandBtn" aria-haspopup="dialog" aria-label="YC Networking: ganti atau tambah komunitas">
       <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#4A57A8" stroke-width="1.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#4A57A8" stroke-width="1.5"/><circle cx="17" cy="17" r="4.5" fill="#F2A93B"/><circle cx="28" cy="6.5" r="2.6" fill="#C94424"/><circle cx="8.5" cy="24" r="2.4" fill="#0A7D79"/></svg>
-      <div><b>YC Networking</b><small>Belajar &amp; berjejaring</small></div>
-    </div>
+      <span><b>YC Networking</b><small>Belajar &amp; berjejaring</small></span>
+    </button>
     <div id="spSw"></div>
     <nav class="nav" id="nav"></nav>
     <div class="me" id="meCard"></div>
@@ -1248,14 +1255,14 @@ const ROUTES=[['beranda','Beranda','home'],['akademi','Upgrading Community','cap
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
 const S={db:null,user:null,assets:null,mode:'connecting',myId:null,role:0,lihat:null,names:{},
  posts:[],communities:[],recordings:[],msgs:{},chan:'umum',rsvpAll:[],meta:{},spkAll:null,spkPub:[],
- prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],ak:{t:null,ep:null,quiz:false},
+ prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],materi:[],ak:{t:null,ep:null,quiz:false},
  k:{course:null,lesson:null},acara:{tab:'upcoming',st:'all'},draft:ls.get('draft',Array(10).fill(0))};
 /* 3 jenis akun: 2 = pengelola utama (pemilik aplikasi), 1 = admin (Editor), 0 = pengguna */
 const PERAN=['Pengguna','Admin','Pengelola utama'];
 const peran=()=>S.lihat==null?S.role:Math.min(S.role,S.lihat);
 const isAdmin=()=>peran()>=1,isUtama=()=>peran()>=2;
 const milikku=by=>S.mode==='live'?by===S.myId:by==='me';
-const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[]},ls.get('local',{}));
+const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[]},ls.get('local',{}));
 function persistLocal(){if(S.mode!=='live')ls.set('local',local)}
 const A11Y=Object.assign({fs:16,hc:0,sp:0,rm:0,th:'auto'},ls.get('a11y',{}));
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
@@ -1288,13 +1295,14 @@ function renderNav(){
  $('#editProf').onclick=openProfile;
  $('#moreBtn').onclick=openMore;
 }
-function topbar(){const n=upcomingGoing(7).length,cur=(ROUTES.find(r=>r[0]===route())||ROUTES[0])[1];return `<div class="mtop"><div class="row mbrand" style="gap:8px"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#4A57A8" stroke-width="1.5"/><circle cx="17" cy="17" r="4.5" fill="#F2A93B"/><circle cx="28" cy="6.5" r="2.6" fill="#C94424"/></svg><b style="font-family:var(--f-display);font-size:1.2rem">YC Networking</b></div><span class="crumb">YC Networking <span aria-hidden="true">/</span> <b>${esc(cur)}</b></span><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="tb" data-remind aria-label="Pengingat acara (${n})">${ico('bell')}<span class="tl">Pengingat</span>${n?`<span class="badge">${n}</span>`:''}</button><button class="tb" data-a11y aria-label="Aksesibilitas">${ico('access')}<span class="tl">Aksesibilitas</span></button></div></div>`}
+function topbar(){const n=upcomingGoing(7).length,cur=(ROUTES.find(r=>r[0]===route())||ROUTES[0])[1];return `<div class="mtop"><button class="row mbrand" data-brand aria-haspopup="dialog" aria-label="YC Networking: ganti atau tambah komunitas" style="gap:8px"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#4A57A8" stroke-width="1.5"/><circle cx="17" cy="17" r="4.5" fill="#F2A93B"/><circle cx="28" cy="6.5" r="2.6" fill="#C94424"/></svg><b style="font-family:var(--f-display);font-size:1.2rem">YC Networking</b></button><span class="crumb">YC Networking <span aria-hidden="true">/</span> <b>${esc(cur)}</b></span><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="tb" data-remind aria-label="Pengingat acara (${n})">${ico('bell')}<span class="tl">Pengingat</span>${n?`<span class="badge">${n}</span>`:''}</button><button class="tb" data-a11y aria-label="Aksesibilitas">${ico('access')}<span class="tl">Aksesibilitas</span></button></div></div>`}
 function render(){
  const keep={};['jc-t','jc-s','jc-p','kc-t','chatIn','glq','refl'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]={v:el.value,f:document.activeElement===el}});
  renderNav();
  const v=$('#view');({beranda:vBeranda,kelas:vKelas,acara:vAcara,ruang:vRuang,komunitas:vKomunitas,pembicara:vPembicara,asesmen:vAsesmen,glosarium:vGlosarium,akademi:vAkademi,jelajah:vJelajah,k:vSpace,jenjang:vJenjang,akar:vAkar,pelita:vAkar,serambi:vSerambi,riwayat:vRiwayat,circle:vCircle,profil:vProfil,acara:vEvent,mulai:vMulai,coaching:vStg,networking:vStg,kelola:vKelola})[route()](v);
  v.insertAdjacentHTML('afterbegin',topbar());
  v.querySelectorAll('[data-remind]').forEach(b=>b.onclick=openReminders);
+ v.querySelectorAll('[data-brand]').forEach(b=>b.onclick=openSwitcher);$('#brandBtn').onclick=openSwitcher;
  v.querySelectorAll('[data-a11y]').forEach(b=>b.onclick=openA11y);
  v.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>{location.hash='mulai'});
  Object.entries(keep).forEach(([id,k])=>{const el=document.getElementById(id);if(el){el.value=k.v;if(k.f)el.focus()}});
@@ -1588,7 +1596,7 @@ function vKomunitas(v){
  `<div class="row" style="flex-wrap:nowrap"><label class="sr" for="q">Cari komunitas</label><input type="search" id="q" placeholder="Cari nama, kota, atau basis…" value="${esc(S.q)}"><button class="btn primary" id="addKom" style="flex:none">+ Daftarkan</button></div>
  <div class="grid2">${list.map(c=>`<div class="card stack" style="gap:8px"><div class="row" style="flex-wrap:nowrap"><div class="av ${c.r==='Anchor'?'':'g'}">${esc(initials(c.n))}</div><div style="min-width:0"><b style="display:block">${esc(c.n)}</b><span class="muted small">${esc(c.w)}${c.b?' · '+esc(c.b):''}</span></div></div><div class="row" style="gap:6px">${c.r?`<span class="pill ${c.r==='Anchor'?'p-s1':'p-pre'}">${esc(c.r==='Anchor'?'Anchor wilayah':c.r)}</span>`:''}${c.fresh?'<span class="pill p-s2">Baru bergabung</span>':''}</div>${c.by?`<span class="muted small">Penggerak: ${esc(c.by)}</span>`:''}</div>`).join('')||'<div class="card empty"><b>Tidak ada yang cocok</b>Coba kata kunci lain.</div>'}</div>`;
  const qi=$('#q');qi.oninput=()=>{S.q=qi.value;const p=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
- $('#addKom').onclick=()=>{modal(`<form class="stack" id="kf"><div class="row between"><h2>Daftarkan komunitas</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Nama komunitas<input type="text" id="kN" required maxlength="80"></label><label>Kota / provinsi<input type="text" id="kW" required maxlength="60"></label><label>Basis<select id="kB"><option>Online</option><option>Offline</option><option>Hybrid</option><option>Cinta & karier</option><option>Tematik</option></select></label><label>Fokus isu<input type="text" id="kF" maxlength="80" placeholder="Literasi, lingkungan, olahraga…"></label><p class="muted small" style="margin:0">Hanya profil komunitas yang tampil. Data pengurus diminta lewat form asesmen dengan persetujuan (UU PDP No. 27/2022).</p><button class="btn primary">Daftarkan</button></form>`);
+ $('#addKom').onclick=()=>{modal(`<form class="stack" id="kf"><div class="row between"><h2>Tambah komunitas</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Nama komunitas<input type="text" id="kN" required maxlength="80"></label><label>Kota / provinsi<input type="text" id="kW" required maxlength="60"></label><label>Basis<select id="kB"><option>Online</option><option>Offline</option><option>Hybrid</option><option>Cinta & karier</option><option>Tematik</option></select></label><label>Fokus isu<input type="text" id="kF" maxlength="80" placeholder="Literasi, lingkungan, olahraga…"></label><p class="muted small" style="margin:0">Hanya profil komunitas yang tampil. Data pengurus diminta lewat form asesmen dengan persetujuan (UU PDP No. 27/2022).</p><button class="btn primary">Daftarkan</button></form>`);
   $('#kf').onsubmit=async e=>{e.preventDefault();await save('communities',{name:$('#kN').value.trim(),city:$('#kW').value.trim(),basis:$('#kB').value,focus:$('#kF').value.trim(),at:Date.now(),by:S.myId||'me'});closeModal();render();toast('Komunitas terdaftar dan tampil di peta Beranda')}};
 }
 
@@ -2742,10 +2750,10 @@ function vBeranda(v){
  <section class="fst" aria-label="Tiga Stage">
   <article class="fs1"><a class="fs-h" href="#akademi"><small>Stage 1</small><h2>Upgrading Community</h2></a>
    <div class="flv">${JLV.map(L=>`<button data-flv="${L.id}" style="--c1:${L.col[0]};--c2:${L.col[1]}"><span aria-hidden="true">${L.emo}</span><b>${L.t}</b></button>`).join('')}</div></article>
-  <a class="fs2" href="#coaching"><small>Stage 2</small><h2>Coaching</h2></a>
-  <a class="fs2" href="#networking"><small>Stage 3</small><h2>Networking</h2></a>
+  ${Object.entries(STG).map(([h,x])=>{const l=labelStage(x);return `<div class="fs2w"><a class="fs2" href="#${h}"><small>${x.n}</small><h2>${x.t}</h2>${l.label?`<span class="soonp">${esc(l.label)}</span>`:''}${l.desk?`<p>${esc(l.desk)}</p>`:''}</a>${isAdmin()?`<button class="fs-ubah" data-ubst="${h}" aria-label="Ubah tulisan ${x.n}">Ubah</button>`:''}</div>`}).join('')}
  </section>`;
  v.querySelectorAll('[data-flv]').forEach(b=>b.onclick=()=>{S.akLv=b.dataset.flv;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
+ wireStage(v);
  v.querySelector('.fs-h').onclick=()=>{S.ak={t:null,ep:null,quiz:false,mod:null}};
  const gn=$('#goNx');if(gn)gn.onclick=()=>{S.ak=nx.quiz?{t:nx.T.id,ep:null,quiz:true,mod:null}:{t:nx.T.id,ep:nx.i,quiz:false,mod:null};location.hash='akademi'};
 }
@@ -2755,22 +2763,75 @@ function vMateri(v){
  v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">Stage 1 · Upgrading Community</span><h1>Materi ${L.t}</h1></div></header>
  <div class="seg lvseg" role="tablist" aria-label="Pilih level">${JLV.map(x=>`<button role="tab" aria-selected="${cur===x.id}" data-mlv="${x.id}" style="--c1:${x.col[0]}">${x.emo} ${x.t}</button>`).join('')}</div>
  <section class="matlist" aria-label="Kumpulan materi ${L.t}">${ms.map(m=>{const T=tFindMod(m),n=T.ep.length,k=tahapEpDone(T),d=tahapDone(T);
-  return `<button class="mat ${d?'done':''}" data-mat="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.emo}</span><b>${esc(MODUL[m].t)}</b>${d?'<small>Tuntas</small>':k?`<small>${k}/${n}</small>`:''}<span aria-hidden="true">›</span></button>`}).join('')}</section>
+  return `<div class="matw"><button class="mat ${d?'done':''}" data-mat="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.emo}</span><b>${esc(MODUL[m].t)}</b>${d?'<small>Tuntas</small>':k?`<small>${k}/${n}</small>`:''}<span aria-hidden="true">›</span></button>${isAdmin()?`<button class="btn sm" data-ubmat="${m}" aria-label="Ubah judul ${esc(MODUL[m].t)}">Ubah</button>`:''}</div>`}).join('')}
+  ${materiTambah(cur).map(x=>{const d=S.prog.done['mt:'+x.id];return `<div class="matw"><button class="mat ${d?'done':''}" data-mtb="${esc(x.id)}"><span class="mat-e" aria-hidden="true">${d?'✓':'📄'}</span><b>${esc(x.t)}</b>${x.draf?'<small>Disembunyikan</small>':d?'<small>Tuntas</small>':''}<span aria-hidden="true">›</span></button>${isAdmin()?`<button class="btn sm" data-ubmt="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}">Ubah</button>`:''}</div>`}).join('')}</section>
+ ${isAdmin()?`<button class="btn primary" id="matAdd" style="align-self:flex-start">${ico('plus')} Tambah materi ${L.t}</button>`:''}
  ${ms.some(m=>!judulBaru(m))?'<p class="small muted" style="margin:0">Judul materi masih sementara.</p>':''}
- <div class="row"><button class="btn" id="matInfo">Tentang level ${L.t}</button>${myLevel()?'':'<a class="btn" href="#asesmen" id="matAsm">Belum tahu levelmu? Ikuti asesmen</a>'}${isAdmin()?`<button class="btn" id="matAtur">${ico('gear')} Ubah judul</button>`:''}</div>`;
+ <div class="row"><button class="btn" id="matInfo">Tentang level ${L.t}</button>${myLevel()?'':'<a class="btn" href="#asesmen" id="matAsm">Belum tahu levelmu? Ikuti asesmen</a>'}</div>`;
  v.querySelectorAll('[data-mlv]').forEach(b=>b.onclick=()=>{S.akLv=b.dataset.mlv;render()});
  v.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>{S.ak={t:b.dataset.mat,ep:null,quiz:false,mod:null};render();$('#main').scrollTop=0});
  $('#matInfo').onclick=()=>{S.jj={open:null,lv:cur};location.hash='jenjang'};
- const mu=$('#matAtur');if(mu)mu.onclick=()=>{S.kl={tab:'atur',buka:'s1-'+cur};location.hash='kelola'};
+ v.querySelectorAll('[data-ubmat]').forEach(b=>b.onclick=()=>openJudulMateri(b.dataset.ubmat));
+ v.querySelectorAll('[data-mtb]').forEach(b=>b.onclick=()=>openMateri(b.dataset.mtb));
+ v.querySelectorAll('[data-ubmt]').forEach(b=>b.onclick=()=>openMateriForm(cur,b.dataset.ubmt));
+ const ma=$('#matAdd');if(ma)ma.onclick=()=>openMateriForm(cur);
  const a=$('#matAsm');if(a)a.onclick=()=>{S.asm='kom'};
 }
+/* materi tambahan dari pengelola: materi/{id} = {lv,t,isi,url,draf,at,by} */
+const tautanOk=u=>/^https:\/\/\S+$/i.test(u||'');
+const materiTambah=lv=>S.materi.filter(x=>x.lv===lv&&typeof x.t==='string'&&x.t.trim()&&(!x.draf||isAdmin())).sort((a,b)=>(a.at||0)-(b.at||0));
+function openMateri(id){const x=S.materi.find(y=>y.id===id);if(!x)return;const k='mt:'+id,d=S.prog.done[k];
+ modal(`<div class="stack"><div class="row between"><span class="eyebrow">Materi ${esc((JLV.find(l=>l.id===x.lv)||{}).t||'')}</span><button class="btn sm" data-close>Tutup</button></div><h2>${esc(x.t)}</h2>
+ ${x.isi?`<div class="notes">${mdLite(String(x.isi))}</div>`:''}${tautanOk(x.url)?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('ext')} Buka bahan materi</a>`:''}
+ ${!x.isi&&!tautanOk(x.url)?`<p class="muted" style="margin:0">Isi materinya menyusul.</p>`:`<button class="btn ${d?'going':'primary'}" id="mtD">${ico('check')} ${d?'Sudah selesai':'Tandai selesai'}</button>`}</div>`);
+ const b=$('#mtD');if(b)b.onclick=()=>{if(d)delete S.prog.done[k];else S.prog.done[k]=true;saveProg();closeModal();render()}}
+function openJudulMateri(m){const c='M'+(CD18.indexOf(m)+1);if(!isAdmin()||!evOf(c))return;
+ modal(`<form class="stack" id="jmF"><div class="row between"><h2>Ubah judul materi</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label>Judul materi<input type="text" id="jmT" required maxlength="120" value="${esc(MODUL[m].t)}"></label>
+ <span id="jmX" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Simpan</button></form>`);
+ $('#jmF').onsubmit=async e=>{e.preventDefault();const t=$('#jmT').value.trim(),salah=q=>{$('#jmX').hidden=false;$('#jmX').textContent=q};if(!t)return salah('Judul tidak boleh kosong.');
+  try{await metaSave(c,{materi:t===BAWAAN.ses[c]?'':t})}catch(q){return salah(pesanGagal(q))}closeModal();render();toast('Judul materi tersimpan')}}
+function openMateriForm(lv,id){if(!isAdmin())return;const x=id?S.materi.find(y=>y.id===id):null;if(id&&!x)return;
+ modal(`<form class="stack" id="mtF"><div class="row between"><h2>${x?'Ubah materi':'Tambah materi'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label>Judul materi<input type="text" id="mtT" required maxlength="120" value="${esc(x?x.t:'')}"></label>
+ <label>Level<select id="mtL">${JLV.map(l=>`<option value="${l.id}" ${l.id===(x?x.lv:lv)?'selected':''}>${l.t}</option>`).join('')}</select></label>
+ <label>Isi materi (boleh menyusul)<textarea id="mtI" rows="7" maxlength="6000">${esc(x&&x.isi||'')}</textarea></label>
+ <label>Tautan video, slide, atau PDF (boleh kosong)<input type="url" id="mtU" maxlength="500" value="${esc(x&&x.url||'')}" placeholder="https://…"></label>
+ <label class="misi" style="margin:0"><input type="checkbox" id="mtV" ${x&&x.draf?'':'checked'}><span>Tampilkan ke peserta</span></label>
+ <span id="mtX" class="pill p-warn" role="alert" hidden></span>
+ <div class="row between">${x&&isUtama()?'<button type="button" class="btn bahaya" id="mtDel">Hapus</button>':'<span></span>'}<button class="btn primary">Simpan</button></div></form>`);
+ const dl=$('#mtDel');if(dl)dl.onclick=()=>yakin('Hapus materi ini?','“'+x.t+'” hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus materi',()=>hapusDoc('materi',id),'Materi dihapus');
+ $('#mtF').onsubmit=async e=>{e.preventDefault();const salah=q=>{$('#mtX').hidden=false;$('#mtX').textContent=q},u=$('#mtU').value.trim(),b=e.submitter;
+  const d={lv:$('#mtL').value,t:$('#mtT').value.trim(),isi:$('#mtI').value.trim(),url:u,draf:!$('#mtV').checked};
+  if(!d.t)return salah('Judul tidak boleh kosong.');if(u&&!tautanOk(u))return salah('Tautan harus diawali https://');
+  if(b)b.disabled=true;
+  try{if(!x)await save('materi',{...d,at:Date.now(),by:S.myId||'me'});else if(S.mode==='live')await S.db.doc('materi/'+id).update(d);else{Object.assign(x,d);persistLocal()}}
+  catch(q){if(b)b.disabled=false;return salah(pesanGagal(q))}
+  S.akLv=d.lv;closeModal();render();toast(x?'Materi tersimpan':'Materi ditambahkan ke '+JLV.find(l=>l.id===d.lv).t)}}
 /* ---------- Stage 2 dan Stage 3 ---------- */
 const STG={coaching:{n:'Stage 2',t:'Coaching',st:'s2',d:'Pendampingan kelompok kecil per level untuk menggarap rencana aksi 90 hari.',who:'Untuk komunitas yang rutin hadir di Stage 1 dan terpilih.'},
  networking:{n:'Stage 3',t:'Networking',st:'s3',d:'Mempertemukan komunitas lintas kota dan minat, membentuk proyek kolaborasi, dan membuka akses ke mitra.',who:'Untuk komunitas yang terpilih setelah Stage 1.'}};
-function vStg(v){const G2=STG[route()],ev=EVENTS.filter(e=>e.st===G2.st);
+/* tulisan di kartu Stage 2 dan 3: diatur pengelola, tersimpan di eventsMeta/STAGE2 dan STAGE3 */
+const kodeStage=x=>x.n.replace(' ','').toUpperCase();
+function labelStage(x){const m=S.meta[kodeStage(x)]||{},t=(a,n)=>typeof a==='string'?a.trim().slice(0,n):'';
+ return {label:m.sembunyi===true?'':t(m.label,30)||SOON,desk:t(m.desk,160)}}
+function wireStage(v){v.querySelectorAll('[data-ubst]').forEach(b=>b.onclick=()=>openStage(b.dataset.ubst))}
+function openStage(h){const x=STG[h];if(!x||!isAdmin())return;const c=kodeStage(x),m=S.meta[c]||{},l=labelStage(x);
+ modal(`<form class="stack" id="stF"><div class="row between"><h2>${x.n} · ${x.t}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label class="misi" style="margin:0"><input type="checkbox" id="stOn" ${m.sembunyi===true?'':'checked'}><span>Tampilkan tulisan</span></label>
+ <label id="stLw">Tulisan<input type="text" id="stL" maxlength="30" value="${esc(l.label||(typeof m.label==='string'&&m.label)||SOON)}"></label>
+ <label>Deskripsi tambahan (boleh kosong)<textarea id="stD" rows="3" maxlength="160">${esc(l.desk)}</textarea></label>
+ <span id="stX" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Simpan</button></form>`);
+ const on=$('#stOn'),lw=()=>{$('#stLw').hidden=!on.checked};on.onchange=lw;lw();
+ $('#stF').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;const t=$('#stL').value.trim();
+  try{await metaSave(c,{sembunyi:!on.checked||!t,label:t===SOON?'':t,desk:$('#stD').value.trim()})}catch(q){if(b)b.disabled=false;$('#stX').hidden=false;$('#stX').textContent=pesanGagal(q);return}
+  closeModal();render();toast('Tersimpan. '+x.n+' sudah diperbarui.')}}
+function vStg(v){const G2=STG[route()],L2=labelStage(G2),ev=EVENTS.filter(e=>e.st===G2.st);
  v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">${G2.n}</span><h1>${G2.t}</h1><p>${G2.d} ${G2.who}</p></div></header>
+ ${L2.label||L2.desk||isAdmin()?`<div class="row stgx">${L2.label?`<span class="soonp">${esc(L2.label)}</span>`:''}${L2.desk?`<span>${esc(L2.desk)}</span>`:''}${isAdmin()?`<button class="btn sm" data-ubst="${route()}">Ubah</button>`:''}</div>`:''}
  <section class="matlist" aria-label="Jadwal ${G2.t}">${ev.map((e,i)=>`<button class="mat" data-open="${e.c}"><span class="mat-e" aria-hidden="true">${i+1}</span><b>${esc(e.t.split(' · ').slice(1).join(' · '))}</b><small>${esc(fmtD(e.d))}</small><span aria-hidden="true">›</span></button>`).join('')}</section>
 `;
+ wireStage(v);
  v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEvent(b.dataset.open));
 }
 function startHTML(){
@@ -2808,7 +2869,7 @@ function openProfile(){const own=mySpaceList(),opt=[...new Set([...own.map(x=>x.
  document.querySelectorAll('#modal [data-pfk]').forEach(b=>b.onclick=()=>{$('#pfK').value=b.dataset.pfk;document.querySelectorAll('#modal [data-pfk]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  const nw=$('#pfNew');if(nw)nw.onclick=()=>openSpaceForm(null,$('#pfK').value.trim());const ed=$('#pfEdit');if(ed)ed.onclick=()=>openSpaceForm(own[0]);
  $('#pf').onsubmit=e=>{e.preventDefault();S.prog.kom=$('#pfK').value.trim();saveProg();closeModal();render();toast('Komunitasmu tersimpan')}}
-function openMore(){const r=route();modal(`<div class="stack menu-sheet"><div class="row between"><h2>Semua menu</h2><button class="btn sm" data-close>Tutup</button></div>${NAVG.map(([g,ids])=>`<div class="mg"><span>${g||'Utama'}</span><div class="mtiles">${ids.map(id=>{const [,l,i]=RT(id);return `<a class="mtile" href="#${id}" data-close ${r===id?'aria-current="page"':''}>${ico(i)}${esc(l)}</a>`}).join('')}</div></div>`).join('')}<div class="mg"><span>Akun</span><div class="mtiles"><button class="mtile" id="mProf">${ico('kom')}Komunitas saya</button></div></div></div>`);$('#mProf').onclick=openProfile}
+function openMore(){const r=route();modal(`<div class="stack menu-sheet"><div class="row between"><h2>Semua menu</h2><button class="btn sm" data-close>Tutup</button></div><button class="btn primary" id="mNew">${ico('plus')} Tambah komunitas</button>${NAVG.map(([g,ids])=>`<div class="mg"><span>${g||'Utama'}</span><div class="mtiles">${ids.map(id=>{const [,l,i]=RT(id);return `<a class="mtile" href="#${id}" data-close ${r===id?'aria-current="page"':''}>${ico(i)}${esc(l)}</a>`}).join('')}</div></div>`).join('')}<div class="mg"><span>Akun</span><div class="mtiles"><button class="mtile" id="mProf">${ico('kom')}Komunitas saya</button></div></div></div>`);$('#mProf').onclick=openProfile;$('#mNew').onclick=()=>openSpaceForm()}
 function openA11y(){
  const opt=(k,lab,desc)=>`<label style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;font-weight:400;border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px"><span><b>${lab}</b><br><span class="small muted">${desc}</span></span><input type="checkbox" data-k="${k}" ${A11Y[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--accent)"></label>`;
  modal(`<div class="stack"><div class="row between"><h2>Aksesibilitas</h2><button class="btn sm" data-close>Selesai</button></div>
@@ -2839,7 +2900,7 @@ function switchChan(id){S.chan=id;if(S.mode==='live')subChat();render()}
 function subChat(){if(chatUnsub)chatUnsub();const ch=S.chan;chatUnsub=S.db.collection('chat/'+ch+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[ch]=docs(s);resolveNames(S.msgs[ch].map(m=>m.by));if(route()==='ruang')render()},()=>{})}
 async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,kom:S.prog.kom,by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
 function goLocal(){if(S.mode==='live')return;S.mode='local';S.myId=null;
- if(!S.cfgDb&&S.role){S.meta=ls.get('meta',{});terapkanAtur()}
+ if(!S.cfgDb&&S.role){S.meta=ls.get('meta',{});S.materi=local.materi;terapkanAtur()}
  ['posts','communities','recordings','cevents'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
  if(!S._lpInt){S._lpInt=setInterval(persistLocal,4000);addEventListener('pagehide',persistLocal);document.addEventListener('visibilitychange',persistLocal)}
  render()}
@@ -2853,6 +2914,7 @@ async function boot(){
   if(user){try{S.role=await user.isOwner()?2:await user.canEdit()?1:0;S.myId=await user.id()}catch(e){}}
   // tanggal, judul, dan pembicara terbaca juga oleh pengunjung yang belum bisa menyimpan
   if(db){db.collection('eventsMeta').onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d);terapkanAtur();render()},()=>{});
+   db.collection('materi').limit(500).onSnapshot(s=>{S.materi=docs(s);if(['akademi','kelola'].includes(route()))render()},()=>{});
    db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{})}
   S.cfgDb=!!db;
   if(!db||!S.myId){goLocal();return}
@@ -3211,7 +3273,7 @@ const mySpaceList=()=>userSpaces().filter(isOwnerSp).map(({by,...x})=>x);
 const SPCOL=['#141A3F','#3A4590','#0A7D79','#2E7D4F','#C94424','#6C3FA0','#A8361B','#086B68'];
 function spAv(s,sz){return `<span class="spav" style="--c:${esc(s.col||'#3A4590')};${sz?`width:${sz}px;height:${sz}px;font-size:${sz*.5}px`:''}" aria-hidden="true">${esc(s.emo||'👥')}</span>`}
 function openSpaceForm(edit,nama){const s=edit||{n:nama||'',emo:'🌟',col:SPCOL[1],cat:'',d:'',pub:1,ch:['umum','diskusi','pengumuman']};
- modal(`<form class="stack" id="spf"><div class="row between"><h2>${edit?'Atur komunitas':'Daftarkan komunitas'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ modal(`<form class="stack" id="spf"><div class="row between"><h2>${edit?'Atur komunitas':'Tambah komunitas'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
  ${edit?'':'<p class="muted small" style="margin:0">Cukup sekali daftar. Komunitasmu langsung punya profil, kabar, diskusi, acara, dan ruang belajar sendiri. Yang wajib hanya nama, sisanya bisa dilengkapi nanti.</p>'}
  <label>Nama komunitas<input type="text" id="spN" required maxlength="40" value="${esc(s.n)}" placeholder="mis. Rumah Baca Senja"></label>
  <div class="row" style="flex-wrap:nowrap;gap:10px"><label style="width:84px;flex:none">Ikon<input type="text" id="spE" maxlength="4" value="${esc(s.emo)}"></label><label style="flex:1;min-width:0">Tagline (1 kalimat)<input type="text" id="spC" maxlength="90" value="${esc(s.cat)}" placeholder="Bersih-bersih sungai tiap bulan…"></label></div>
@@ -3240,11 +3302,6 @@ function openSpaceForm(edit,nama){const s=edit||{n:nama||'',emo:'🌟',col:SPCOL
   closeModal();toast(edit?'Komunitas diperbarui':n+' sudah terdaftar 🎉');if(!edit)S.newSp=id;setCur(id)};
  const dl=$('#spDel');if(dl)dl.onclick=async()=>{dl.textContent='Yakin hapus? Ketuk lagi';dl.onclick=async()=>{await saveMySpaces(mySpaceList().filter(x=>x.id!==edit.id));await setJoined(myJoined().filter(x=>x!==edit.id));closeModal();ls.set('cur','orbit');location.hash='jelajah';render();toast('Ruang komunitas dihapus')}};
 }
-function openSwitcher(){const j=myJoined(),c=curSp();
- modal(`<div class="stack"><div class="row between"><h2>Ganti komunitas</h2><button class="btn sm" data-close>Tutup</button></div>
- <div class="swlist">${j.map(id=>{const s=spOf(id);if(!s)return'';return `<button class="swi ${id===c?'on':''}" data-sw="${esc(id)}">${spAv(s,36)}<span style="min-width:0"><b>${esc(s.n)}</b><span class="small muted">${s.official?'Ruang resmi':s.contoh?'Contoh (fiktif)':isOwnerSp(s)?'Kamu pemilik':'Anggota'}</span></span>${id===c?'<span class="pill p-ok">Aktif</span>':''}</button>`}).join('')}</div>
- <div class="row"><a class="btn" href="#jelajah" data-close>${ico('search')} Cari komunitas lain</a><button class="btn primary" id="swNew">${ico('plus')} Daftarkan komunitas</button></div></div>`);
- document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{closeModal();setCur(b.dataset.sw)});$('#swNew').onclick=()=>openSpaceForm()}
 function switcherHTML(){const s=spOf(curSp());return `<button class="spsw" id="spSwBtn" aria-label="Komunitas aktif: ${esc(s.n)}. Ganti komunitas">${spAv(s,28)}<span><small>Komunitas aktif</small><b>${esc(s.n)}</b></span>${ico('swap')}</button>`}
 
 /* ---------- navigasi ---------- */
@@ -3739,7 +3796,7 @@ function memCount(s){const n=spMembers(s.id);if(n&&n.length)return n.length;retu
 Object.assign(S,{jv:'kom',jbid:'',jtp:'',jk:'all',jsort:'kota',jq:'',jlvf:'all'});
 /* ---------- JELAJAH: Linimasa | Komunitas (sort & filter kota) ---------- */
 function vJelajah(v){const view=S.jv,mine=mySpaceList()[0];
- v.innerHTML=`<header class="phead gz jhead"><span class="ph-ic o">${ico('globe')}</span><div style="flex:1;min-width:0"><span class="eyebrow">YC Networking</span><h1>Komunitas</h1><p>Baca kabar, cari komunitas di kotamu, dan ajak kreator berkolaborasi.</p></div><button class="btn primary" id="jNew">${view==='kre'?ico('plus')+' Daftar sebagai kreator':mine?'Atur komunitas saya':ico('plus')+' Daftarkan komunitas'}</button></header>
+ v.innerHTML=`<header class="phead gz jhead"><span class="ph-ic o">${ico('globe')}</span><div style="flex:1;min-width:0"><span class="eyebrow">YC Networking</span><h1>Komunitas</h1><p>Baca kabar, cari komunitas di kotamu, dan ajak kreator berkolaborasi.</p></div><button class="btn primary" id="jNew">${view==='kre'?ico('plus')+' Daftar sebagai kreator':mine?'Atur komunitas saya':ico('plus')+' Tambah komunitas'}</button></header>
  <div class="seg" role="tablist" aria-label="Bagian komunitas">${[['kom','📍 Cari komunitas'],['feed','🧵 Kabar'],['kre','🎙️ Kreator']].map(([k,l])=>`<button role="tab" aria-selected="${view===k}" data-jv="${k}">${l}</button>`).join('')}</div>
  <div id="jvBody" class="stack"></div>`;
  const b=$('#jvBody');
@@ -4017,7 +4074,7 @@ function jKomunitas(b){const q=S.jq.trim().toLowerCase();
   <div class="chips" role="group" aria-label="Saring level"><button class="chip sm" data-jl="all" aria-pressed="${S.jlvf==='all'}">Semua level</button>${JLV.map(L=>`<button class="chip sm" data-jl="${L.id}" aria-pressed="${S.jlvf===L.id}">${L.emo} ${L.t}</button>`).join('')}</div></div>
  ${shown.length?(S.jsort==='kota'?shown.map(([k,l])=>`<section class="kgroup">${S.jk==='all'?`<h2 class="kgh">${k==='Online'?'🌐':'📍'} ${esc(lbl(k))} <span>${l.length} komunitas</span><button class="btn sm kgo" data-jk="${esc(k)}">Lihat kota ini ›</button></h2>`:''}<div class="kgrid">${[...l].sort(urut).map(kCard).join('')}</div></section>`).join('')
   :`<div class="kgrid">${shown.flatMap(g=>g[1]).sort(srt).map(kCard).join('')}</div>`)
-  :`<div class="empty"><b>Belum ada komunitas yang cocok</b><span>Coba kota atau kata kunci lain, atau daftarkan komunitasmu.</span><button class="btn primary sm" id="jNew3" style="margin-top:8px">${ico('plus')} Daftarkan komunitas</button></div>`}
+  :`<div class="empty"><b>Belum ada komunitas yang cocok</b><span>Coba kota atau kata kunci lain, atau daftarkan komunitasmu.</span><button class="btn primary sm" id="jNew3" style="margin-top:8px">${ico('plus')} Tambah komunitas</button></div>`}
  ${S.jk!=='all'&&(prev!==null||next)?`<div class="row between">${prev!==null?`<button class="btn" data-kp="${esc(prev)}">‹ ${prev==='all'?'Semua kota':esc(lbl(prev))}</button>`:'<span></span>'}${next?`<button class="btn primary" data-kp="${esc(next)}">${esc(lbl(next))} ›</button>`:''}</div>`:''}
  <p class="small muted">Komunitas berlabel Contoh adalah profil fiktif untuk peragaan. * Kota belum diisi, jadi ditampilkan per provinsi. Data pengurus tidak ditampilkan (UU PDP No. 27/2022).</p>`;
  const go=k=>{S.jk=k;render();const m=$('#main');if(m)m.scrollTop=0;window.scrollTo(0,0)};
@@ -5122,20 +5179,20 @@ spMembers=function(id){const base=_spMembers18(id);if(!base||id==='orbit')return
  const s=spOf(id);if(s&&s.by&&!base.includes(s.by))return [s.by,...base];return base};
 
 /* ---------- switcher komunitas ala Circle: induk + anak komunitas ---------- */
-openSwitcher=function(){const j=myJoined(),c=curSp(),all=j.map(spOf).filter(Boolean);
+function openSwitcher(){const j=myJoined(),c=curSp(),all=j.map(spOf).filter(Boolean);
  const induk=all.filter(s=>s.official),milik=all.filter(s=>!s.official&&isOwnerSp(s)),ikut=all.filter(s=>!s.official&&!isOwnerSp(s));
  const row=s=>{const on=s.id===c,srb=!s.official&&srbCfg(s).on;
   return `<button class="swi ${on?'on':''}" data-sw="${esc(s.id)}">${spAv(s,36)}<span style="min-width:0;flex:1"><b>${esc(s.n)}</b><span class="small muted">${s.official?'Wadah induk · Upgrading Community, Coaching, Networking':s.contoh?'Contoh (fiktif)':isOwnerSp(s)?'Kamu pemilik'+(srb?' · ruang materi aktif':''):'Anggota'+(srb?' · ada ruang materi':'')}</span></span>${on?'<span class="pill p-ok">Aktif</span>':'<span class="small muted">Pindah ›</span>'}</button>`};
  const grp=(t,l,note)=>l.length?`<div class="swgrp"><span class="eyebrow">${t}</span>${note?`<span class="small muted">${note}</span>`:''}<div class="swlist">${l.map(row).join('')}</div></div>`:'';
  modal(`<div class="stack swsheet"><div class="row between"><h2>Komunitas kamu</h2><button class="btn sm" data-close>Tutup</button></div>
- <span class="small muted">YC Networking adalah wadah induknya. Komunitasmu berdiri di dalamnya, masing-masing punya kabar, acara, dan ruang materi sendiri. Pindah kapan saja tanpa mengisi ulang data apa pun.</span>
+ <button class="btn primary" id="swNew">${ico('plus')} Tambah komunitas</button>
+ ${infoHTML('YC Networking adalah wadah induknya. Komunitasmu berdiri di dalamnya, masing-masing punya kabar, acara, dan ruang materi sendiri. Pindah kapan saja tanpa mengisi ulang data apa pun.')}
  ${grp('Wadah induk',induk)}
  ${grp('Komunitas yang kamu kelola',milik,milik.length?'Kamu bisa mengatur ruang materi dan membuka sesi Kelas Kelompok Belajar di sini.':'')}
  ${grp('Komunitas yang kamu ikuti',ikut)}
- ${milik.length?'':'<div class="notice small">Komunitasmu belum terdaftar? Daftarkan sekali, dan ruang belajarnya langsung siap dipakai.</div>'}
- <div class="row"><a class="btn" href="#jelajah" data-close>${ico('search')} Cari komunitas lain</a><button class="btn primary" id="swNew">${ico('plus')} Daftarkan komunitas</button></div></div>`);
+ <div class="row"><a class="btn" href="#jelajah" data-close>${ico('search')} Cari komunitas lain</a></div></div>`);
  document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{closeModal();setCur(b.dataset.sw)});
- $('#swNew').onclick=()=>openSpaceForm()};
+ $('#swNew').onclick=()=>openSpaceForm()}
 
 /* ---------- komunitas baru langsung mendarat di ruang materinya ---------- */
 const _setCur18=setCur;
@@ -5462,6 +5519,7 @@ function openAtur(c){const e=evOf(c),m=S.meta[c]||{},ses=sessOf(c),s1=e&&e.st===
   try{await metaSave(c,p)}catch(x){ev.submitter&&(ev.submitter.disabled=false);salah(pesanGagal(x));return}
   closeModal();render();toast(d?'Tersimpan. Tanggalnya sudah tampil ke peserta.':'Tersimpan. Peserta melihat “'+SOON+'”.')}}
 
+const STGK={s2:'coaching',s3:'networking'};
 const KLG=[['pre','Pre-launch',e=>e.c==='PRE'],...JLV.map(L=>['s1-'+L.id,'Stage 1 · '+L.t,e=>e.st==='s1'&&sessOf(e.c).j===L.t]),['boot','Launching',e=>e.st==='boot'],['s2','Stage 2 · Coaching',e=>e.st==='s2'],['s3','Stage 3 · Networking',e=>e.st==='s3']];
 function vKelola(v){
  const K=S.kl=S.kl||{tab:'atur',buka:''};
@@ -5476,7 +5534,8 @@ function vKelola(v){
 }
 function klAtur(b){
  b.innerHTML=KLG.map(([k,l,f])=>{const ev=EVENTS.filter(f).sort((x,y)=>x.o-y.o),n=ev.filter(e=>e.d).length;
-  return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('');
+  return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${STGK[k]?`<button class="kl-row" data-ubst="${STGK[k]}"><span><b>Tulisan di halaman depan</b><span class="small muted">${esc(labelStage(STG[STGK[k]]).label||'Tidak ditampilkan')}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`:''}${k.startsWith('s1-')?`<button class="kl-row" data-kemat="${k.slice(3)}"><span><b>Tambah atau ubah materi</b><span class="small muted">Di halaman ${esc(l.split(' · ')[1])}</span></span><span aria-hidden="true">›</span></button>`:''}${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('');
+ wireStage(b);b.querySelectorAll('[data-kemat]').forEach(x=>x.onclick=()=>{S.akLv=x.dataset.kemat;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
  b.querySelectorAll('[data-atur]').forEach(x=>x.onclick=()=>openAtur(x.dataset.atur))}
 /* hanya pengelola utama */
 async function resetMeta(kunci){for(const c of Object.keys(S.meta)){if(kunci.some(k=>S.meta[c][k]))await metaSave(c,Object.fromEntries(kunci.map(k=>[k,''])))}}
@@ -5490,6 +5549,7 @@ function klHapus(b){
   ['kabar','Kabar',allPosts().filter(p=>!p.contoh).map(p=>[pt(p.text),nm(p.by)+' · '+ago(p.at),()=>hapusDoc('posts',p.id)])],
   ['acara','Acara dari komunitas',S.cevents.map(e=>[e.t,(e.orgName||'')+' · '+fmtD(e.d),()=>hapusDoc('cevents',e.id)])],
   ['kom','Komunitas dan kreator',[...userSpaces().map(x=>[x.n,'Komunitas · '+nm(x.by),()=>hapusSpace(x.by,x.id)]),...S.communities.map(x=>[x.name,(x.type==='kreator'?'Kreator':'Komunitas')+' · '+nm(x.by),()=>hapusDoc('communities',x.id)])]],
+  ['materi','Materi tambahan',S.materi.map(x=>[x.t,(JLV.find(l=>l.id===x.lv)||{}).t||'',()=>hapusDoc('materi',x.id)])],
   ['rekaman','Rekaman kelas',S.recordings.map(x=>[x.title,x.session,()=>hapusDoc('recordings',x.id)])],
   ['bicara','Pembicara',(S.spkAll||[]).map(x=>[x.name,x.session,async()=>{if(S.mode==='live')await S.db.doc('speakersPublic/'+x.id).delete();await hapusDoc('speakers',x.id)}])]];
  const aksi={};
@@ -5504,7 +5564,7 @@ function klHapus(b){
  $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
 function klAkun(b){const A=[
   [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
-  [1,'Bisa mengisi tanggal, mengubah judul, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
   [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
  b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
  b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}

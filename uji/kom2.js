@@ -4,7 +4,7 @@ const X='<img src=x onerror=__xss=1>';
   const {b,p,errs}=await start();
   await p.goto(URL); await p.waitForTimeout(1200);
   await p.getByRole('button',{name:'Ganti komunitas'}).click(); await p.waitForTimeout(400);
-  await p.getByRole('button',{name:'Daftarkan komunitas'}).click(); await p.waitForTimeout(500);
+  await p.getByRole('button',{name:'Tambah komunitas',exact:true}).click(); await p.waitForTimeout(500);
   await p.fill('#spN',X); await p.fill('#spK','Bandung');
   await p.getByRole('button',{name:'Daftarkan',exact:true}).click(); await p.waitForTimeout(1500);
   console.log('__xss setelah buat komunitas =',await p.evaluate(()=>window.__xss));
