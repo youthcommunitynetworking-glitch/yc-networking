@@ -1,0 +1,73 @@
+/* Coming soon, halaman Kelola, 3 jenis akun, dan tombol info */
+const {start,URL}=require('./lib.js');
+let ok=0,no=0;const T=(n,c,x)=>{c?ok++:no++;if(!c)console.log('GAGAL',n,x===undefined?'':x)};
+const go=async(p,h)=>{await p.evaluate(x=>{closeModal();location.hash=x},h);await p.waitForTimeout(120)};
+const isi=p=>p.evaluate(()=>document.querySelector('#view').textContent+document.querySelector('#rail').textContent+document.querySelector('#modal').textContent);
+/* tiruan claude.use: db di memori dengan izin per tingkat */
+const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:id?1:0;
+ const adm=['eventsMeta','speakers','speakersPublic','recordings','episodes'],sendiri=['rsvp','spaces','spaceData','members','board','follows','feedback'];
+ const boleh=p=>{const a=p.split('/');if(a[0]==='data')return a[2]===id;if(adm.includes(a[0]))return lv>=2;if(sendiri.includes(a[0]))return lv>=3||(lv>=1&&a[1]===id);return lv>=1};
+ const tolak=()=>{const e=new Error('x');e.code='permission_denied';throw e};
+ const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).map(k=>({id:k.split('/').pop(),data:()=>D[k]}))});
+ const kabar=()=>L.forEach(([c,f])=>f(snap(c)));
+ const q=c=>({orderBy:()=>q(c),limit:()=>q(c),onSnapshot:f=>{L.push([c,f]);setTimeout(()=>f(snap(c)),5);return()=>{}},add:async d=>{const k=c+'/n'+Math.random().toString(36).slice(2);if(!boleh(k))tolak();D[k]=d;kabar()}});
+ const doc=k=>({get:async()=>({exists:!!D[k],data:()=>D[k]}),set:async d=>{if(!boleh(k))tolak();D[k]=d;kabar()},update:async d=>{if(!boleh(k))tolak();D[k]={...D[k],...d};kabar()},delete:async()=>{if(!boleh(k))tolak();delete D[k];kabar()}});
+ window.__D=D;D['posts/p1']={text:'Kabar orang lain',by:'u-lain',at:Date.now(),sp:'orbit',likes:[],replies:[]};D['eventsMeta/PRE']={tgl:'2031-05-06'};
+ const user={id:async()=>id,isOwner:async()=>pem,canEdit:async()=>edit,profiles:async()=>({})};
+ window.claude={use:async n=>n==='user'?user:n==='db'?(dbAda?{collection:q,doc}:null):null}};
+(async()=>{
+ {const {b,p,errs}=await start();await p.goto(URL);await p.waitForTimeout(400);
+ /* 1. tidak ada tanggal program yang bocor */
+ const kode=require('fs').readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
+ T('kode tanpa tanggal rencana',!/2027-0[1-9]-\d\d|2026-12-29|29 Desember|26 Juni/.test(kode.replace(/\{id:'s5'[^\n]*/,'')));
+ const bocor=/(Senin|Selasa|Rabu|Sabtu), \d+ \w+ 2027|(Januari|Juni|Juli|September) 2027|Jan–Jun|Jul–Sep/;
+ for(const h of ['beranda','akademi','coaching','networking','kelas','acara','mulai','glosarium','jelajah','jenjang','pembicara','profil','kelola']){await go(p,h);T('tanpa tanggal: '+h,!bocor.test(await isi(p)))}
+ await p.evaluate(()=>{S.k={course:'webinar',lesson:null}});await go(p,'kelas');T('kelas coming soon',/Coming soon/.test(await isi(p)));
+ for(const c of ['PRE','M1','C1','I3','FIN']){await p.evaluate(x=>openEvent(x),c);const t=await isi(p);T('detail '+c,/Coming soon/.test(t)&&!/Google Calendar/.test(t)&&!/Infinity|NaN|undefined|Invalid/.test(t))}
+ await p.evaluate(()=>closeModal());await go(p,'acara');T('acara: bagian coming soon',await p.evaluate(()=>document.querySelectorAll('.soonbox [data-ev]').length===26));
+ await p.click('.soonbox [data-ev=PRE]');await p.click('#modal [data-rs="PRE|going"]');await p.waitForTimeout(150);T('hadir tanpa tanggal',await p.evaluate(()=>myRsvp().PRE==='going'));
+ T('tanpa check-in',await p.evaluate(()=>!canCheckin('PRE')&&upcomingGoing(14).length===0));
+ for(const [w,vw] of [['mine','poster'],['mine','list'],['up','list']]){await p.evaluate(([a,c])=>{closeModal();S.ev.when=a;S.ev.view=c;render()},[w,vw]);T('acara '+w+vw,!/NaN|undefined|Infinity/.test(await isi(p)))}
+ /* 2. isi tanggal dan judul dari Kelola */
+ await go(p,'kelola');await p.click('[data-klg=s1-mikro] summary');await p.click('[data-atur=M1]');
+ await p.fill('#atS','20:00');await p.fill('#atE','19:00');await p.click('#atF button.primary');T('jam terbalik ditolak',await p.isVisible('#atX'));
+ await p.fill('#atE','21:00');await p.fill('#atD','2030-03-04');await p.fill('#atJ','ACARA <img src=x onerror=window.__x=1>');await p.fill('#atM','MATERI & <b>Baru</b>');await p.fill('#atZ','https://evil.com/j/1');await p.click('#atF button.primary');T('zoom palsu ditolak',await p.isVisible('#atX'));
+ await p.fill('#atZ','https://us06web.zoom.us/j/1');await p.click('#atF button.primary');await p.waitForTimeout(200);
+ T('tertutup dan grup tetap terbuka',await p.evaluate(()=>!document.querySelector('#modal .card')&&document.querySelector('[data-klg=s1-mikro]').open));
+ const M='MATERI & <b>Baru</b>';
+ T('judul materi sama di semua data',await p.evaluate(m=>MODULES[0].t===m&&JST[0].t===m&&TAHAP[0].t===m&&MODUL.CD1.t===m,M));
+ for(const [h,f] of [['akademi',()=>{S.akLv='mikro';S.ak={}}],['kelas',()=>{S.k={course:'webinar',lesson:null}}],['jenjang',()=>{S.jj={open:'mi1'}}]]){await p.evaluate(f);await go(p,h);T('judul baru di '+h,(await isi(p)).includes(M))}
+ await p.evaluate(()=>{S.ev={src:'orbit',mode:'all',aud:'all',when:'up',view:'poster'}});await go(p,'acara');let t=await isi(p);T('tanggal tampil di acara',/4 Mar 2030/.test(t)&&t.includes('ACARA <img'));
+ await p.evaluate(()=>openEvent('M1'));t=await isi(p);T('detail bertanggal',/4 Mar 2030 · 20:00–21:00 WIB/.test(t)&&/Google Calendar/.test(t));
+ T('tidak ada kode yang jalan',await p.evaluate(()=>!window.__x));
+ await p.reload();await p.waitForTimeout(400);T('tersimpan setelah muat ulang',await p.evaluate(m=>evOf('M1').d==='2030-03-04'&&MODUL.CD1.t===m,M));
+ await p.evaluate(()=>openAtur('M1'));await p.fill('#atD','');await p.click('#atF button.primary');await p.waitForTimeout(150);T('kosong kembali coming soon',await p.evaluate(()=>evOf('M1').d===''&&S.meta.M1.zoom.includes('zoom')));
+ await p.evaluate(()=>openAtur('M14'));await p.fill('#atM','Judul Makro Uji');await p.click('#atF button.primary');await p.waitForTimeout(150);T('judul video ikut',await p.evaluate(()=>TAHAP[13].ep[0].t.startsWith('Judul Makro Uji')));
+ /* reset */
+ await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');await p.click('#rsJ');await p.click('#modal [data-close]');T('batal tidak mereset',await p.evaluate(()=>TAHAP[13].t==='Judul Makro Uji'));
+ await p.click('#rsJ');await p.click('#ykOk');await p.waitForTimeout(150);T('reset judul',await p.evaluate(()=>TAHAP[13].t===BAWAAN.ses.M14&&TAHAP[13].ep[0].t.startsWith(BAWAAN.ses.M14)));
+ await p.click('#rsH');await p.click('#ykOk');await p.waitForTimeout(150);T('reset hadir',await p.evaluate(()=>!Object.keys(myRsvp()).length));
+ /* lihat sebagai pengguna */
+ await p.click('[data-klt=akun]');await p.click('[data-lihat="0"]');await p.waitForTimeout(200);T('tampilan pengguna tanpa Kelola',await p.evaluate(()=>!document.querySelector('#nav a[href="#kelola"]')&&!!document.querySelector('#lihatX')&&route()==='beranda'));
+ await go(p,'kelola');T('kelola tertutup',/khusus pengelola/.test(await isi(p)));await p.click('#lihatX');await p.waitForTimeout(100);T('kembali ke akun',await p.evaluate(()=>isUtama()&&!!document.querySelector('#nav a[href="#kelola"]')));
+ /* 3. info & kamus */
+ await go(p,'acara');T('info tertutup',await p.isHidden('#ph-info'));await p.click('.infob');T('info terbuka',await p.isVisible('#ph-info'));await p.evaluate(()=>render());T('tetap terbuka saat digambar ulang',await p.isVisible('#ph-info'));
+ await go(p,'glosarium');T('kamus tertutup semua',await p.evaluate(()=>document.querySelectorAll('.gcard').length>40&&!document.querySelector('.gcard[open]')));
+ await p.click('#gl-klaster summary');T('arti terbuka',await p.isVisible('#gl-klaster p'));
+ await p.evaluate(()=>{S.glFocus='xp';render()});await p.waitForTimeout(150);T('dari istilah langsung terbuka',await p.isVisible('#gl-xp p'));
+ T('tanpa error',!errs.length,errs);await b.close()}
+ /* 4. tiga akun dengan data bersama */
+ for(const [n,o,h] of [['utama',{pem:true,edit:true,id:'u1'},[1,1,1]],['admin',{pem:false,edit:true,id:'u2'},[1,0,0]],['pengguna',{pem:false,edit:false,id:'u3'},[0,0,0]],['tamu luar',{pem:false,edit:false,id:null},[0,0,0]],['belum masuk',{pem:false,edit:false,id:null,dbAda:false},[0,0,0]]]){
+  const {b,p,errs}=await start();await p.addInitScript(tiruan,o);await p.goto(URL);await p.waitForTimeout(500);
+  T(n+': menu Kelola',await p.evaluate(()=>!!document.querySelector('#nav a[href="#kelola"]'))===!!h[0]);
+  T(n+': tanggal bersama terbaca',await p.evaluate(()=>evOf('PRE').d)===(o.dbAda===false?'':'2031-05-06'));
+  await p.evaluate(()=>{S.kl={tab:'hapus',buka:''}});await go(p,'kelola');T(n+': hapus & reset',await p.evaluate(()=>!!document.querySelector('#rsT'))===!!h[1]);
+  await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');T(n+': hapus kabar orang',await p.evaluate(()=>!!document.querySelector('[data-delpost=p1]'))===!!h[2]);
+  await p.evaluate(()=>openEvent('PRE'));T(n+': atur acara',await p.evaluate(()=>!!document.querySelector('#evAtur'))===!!h[0]);
+  await p.evaluate(()=>{closeModal();S.k={course:null}});await go(p,'kelas');T(n+': tambah rekaman',await p.evaluate(()=>!!document.querySelector('#addRec'))===!!h[0]);
+  if(h[0]){await p.evaluate(()=>openAtur('C1'));await p.fill('#atD','2031-01-02');await p.click('#atF button.primary');await p.waitForTimeout(150);T(n+': simpan bersama',await p.evaluate(()=>__D['eventsMeta/C1'].tgl==='2031-01-02'&&evOf('C1').d==='2031-01-02'))}
+  if(h[1]){await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');await p.click('[data-delpost=p1]');await p.click('#ykOk');await p.waitForTimeout(150);T('kabar terhapus',await p.evaluate(()=>!__D['posts/p1']));
+   await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===2))}
+  if(n==='pengguna'){const g=await p.evaluate(async()=>{try{await metaSave('M1',{tgl:'2031-01-01'});return 'lolos'}catch(e){return e.code}});T('server menolak pengguna',g==='permission_denied'&&await p.evaluate(()=>evOf('M1').d===''))}
+  T(n+': tanpa error',!errs.length,errs);await b.close()}
+ console.log('LULUS',ok,'GAGAL',no);process.exit(no?1:0)})();

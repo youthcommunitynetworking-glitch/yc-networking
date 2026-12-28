@@ -15,14 +15,18 @@ Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lok
 - Satu halaman Komunitas (Cari komunitas, Kabar, Kreator) dan satu formulir "Daftarkan komunitas". Tautan lama `#circle` dan `#komunitas` diarahkan ke `#jelajah`.
 - Halaman depan hanya menampilkan 3 Stage dan level Mikro, Menengah, Makro. Tiap level membuka kumpulan materinya; penjelasan ada di "Tentang level", halaman Coaching/Networking, dan Panduan. Judul materi ditandai sementara.
 - Tiap modul punya satu nama di semua halaman; jadwal dan durasi mengikuti PDF.
+- **Tanggal acara YC Networking tidak ditulis di kode.** Selama kosong, semua halaman menampilkan "Coming soon". Pengelola mengisinya di menu **Kelola**, termasuk jam, tempat, tautan Zoom, judul acara, dan judul materi. Tersimpan di `eventsMeta/{kode}` (`tgl, mulai, selesai, tempat, judul, materi, zoom`).
+- Tiga jenis akun: **Pengelola utama** (pemilik artifact; bisa hapus dan reset), **Admin** (Editor; isi tanggal, judul, rekaman, pembicara), **Pengguna**. Aturan database ada di `aturan-db.json` dan harus ikut dideklarasikan saat dipasang.
+- Penjelasan halaman ada di tombol **Info**; Kamus istilah menampilkan istilahnya saja, arti dibuka dengan ketukan.
+- Uji baru: `uji/kelola.js`.
 - Id internal dan kunci localStorage tidak berubah, jadi data lama tetap terbaca.
 - Uji baru: `uji/alur.js` (alur) dan `uji/tombol.js` (menekan semua tombol, bisa per halaman: `node uji/tombol.js beranda,acara`).
 
 ## Perubahan v26.3 (selaras PDF "Konsep Utuh & Launching 2027")
 - Istilah: "Kelas Serambi" → **Kelas Kelompok Belajar** (lencana "Kelompok Belajar Tuntas"); "Modul Dasar" → **Upgrading Community**; sisa struktur "5 tahap" → 18 pertemuan; glosarium tanpa halaqah/liqa/muwashafat.
-- Jadwal Stage 1: Mikro Senin, Menengah Selasa, Makro Rabu (Jan–Jun 2027), judul sesi sesuai PDF; open room 19.00, acara 19.30–21.30.
-- Stage 2 Coaching & Stage 3 Networking: masing-masing 3 sesi, Selasa, Jul–Sep 2027.
-- Event baru: Pre-launch 29 Des 2026; Showcase & Wisuda Des 2027 diganti **Launching "Komunitas Naik Kelas" 26 Jun 2027**.
+- Jadwal Stage 1: Mikro Senin, Menengah Selasa, Makro Rabu (tanggal: lihat menu Kelola), judul sesi sesuai PDF; open room 19.00, acara 19.30–21.30.
+- Stage 2 Coaching & Stage 3 Networking: masing-masing 3 sesi, tiap Selasa.
+- Event baru: Pre-launch; Showcase & Wisuda diganti **Launching "Komunitas Naik Kelas"**.
 - Halaman Jenjang berjudul "Jenjang komunitas" (tidak kembar dengan Upgrading Community); tombol kembali kelas kelompok belajar tidak lagi menampilkan kode SVG.
 
 ## Perubahan v26.2

@@ -1,0 +1,103 @@
+{
+ "assets": {},
+ "user": {},
+ "db": {
+  "rules": [
+   {
+    "path": "eventsMeta",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "speakersPublic",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "speakers",
+    "read": "admin",
+    "write": "admin"
+   },
+   {
+    "path": "recordings",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "episodes",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "rsvp",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "rsvp/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "spaces",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "spaces/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "spaceData",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "spaceData/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "members",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "members/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "board",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "board/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "follows",
+    "read": "view",
+    "write": "owner"
+   },
+   {
+    "path": "follows/{self}",
+    "read": "view",
+    "write": "interact"
+   },
+   {
+    "path": "feedback",
+    "read": "admin",
+    "write": "owner"
+   },
+   {
+    "path": "feedback/{self}",
+    "read": "interact",
+    "write": "interact"
+   }
+  ]
+ }
+}

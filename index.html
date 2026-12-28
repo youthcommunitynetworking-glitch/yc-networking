@@ -717,7 +717,7 @@ a.card:hover,button.card:hover,.ccard:not([style*="default"]):hover{border-color
 .chip[aria-pressed="true"] .cnt{background:#F2A93B;color:#141A3F}
 .chip.sm{padding:5px 11px;font-size:.82rem}
 .phead.gz p{max-width:56ch}
-@media(max-width:640px){.phead p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.phead h1{font-size:1.7rem}}
+@media(max-width:640px){.phead p{max-width:none}.phead h1{font-size:1.7rem}}
 /* segmented control */
 .seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
@@ -798,6 +798,24 @@ a.card:hover,button.card:hover,.ccard:not([style*="default"]):hover{border-color
 .cdm{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface-2);font:inherit;color:inherit;text-align:left;cursor:pointer}
 .cdm b{font-size:.8rem;color:var(--accent-text)}.cdm span{font-size:.84rem;line-height:1.3}.cdm em{font-style:normal;font-weight:800;font-size:.8rem;color:#A85A0C;margin-top:auto}
 .runbox summary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;cursor:pointer;list-style:none}.runbox summary::-webkit-details-marker{display:none}
+.phead p[hidden]{display:none!important}
+.infob{align-self:flex-start;min-height:36px;padding:4px 12px 4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent-text);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center;margin-top:4px}
+.infob::before,.inf summary::before{content:'i';display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.6px solid currentColor;font:700 12px/1 Georgia,serif}
+.inf summary{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer;list-style:none;color:var(--accent-text);font-size:.84rem;font-weight:700}.inf summary::-webkit-details-marker{display:none}
+.inf p{margin:4px 0 0;font-size:.88rem;color:var(--muted)}
+.glist{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.glist .gcard{border-bottom:1px solid var(--line);padding:0;margin:0}.glist .gcard:last-child{border-bottom:0}
+.glist .gcard summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 16px;cursor:pointer;list-style:none}.glist .gcard summary::-webkit-details-marker{display:none}
+.glist .gcard summary::after{content:'+';font-size:1.2rem;color:var(--muted)}.glist .gcard[open] summary::after{content:'–'}
+.glist .gcard p{margin:0;padding:0 16px 14px;max-width:66ch}
+.ccard{text-decoration:none}
+.date.soon b{font-size:1.05rem}
+.kl-row{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
+.kl-row:last-child{border-bottom:0}.kl-row>span:first-child{flex:1;min-width:0}.kl-row b{display:block;overflow-wrap:anywhere}button.kl-row{cursor:pointer}
+.kl-row .btn{flex:none}
+.btn.bahaya{background:var(--red-soft,#FBE4DD);color:var(--red-text);border-color:currentColor}
+.delx{border:0;background:none;color:var(--red-text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:4px 0;min-height:28px}
+.lihatbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .runbox summary::after{content:'▾';margin-left:auto}.runbox[open] summary::after{content:'▴'}
 .run{list-style:none;margin:12px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
 .run li{display:flex;gap:12px;align-items:flex-start}.run .rt{flex:none;min-width:64px;text-align:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:.78rem;padding:4px 6px}
@@ -1092,13 +1110,11 @@ label.chk{flex-direction:row;font-weight:400}
 
 <script>
 /* ================= DATA PROGRAM v26 · 3 tahap =================
-   Stage 1 Upgrading Community: 18 pertemuan (Mikro 6 · Menengah 6 · Makro 6), sebulan sekali Jan–Jun 2027
-   Stage 2 Coaching: 9 sesi · Stage 3 Networking: 5 sesi · Jul–Des 2027
-   Semua jadwal = usulan sampai disepakati panitia. */
+   Stage 1 Upgrading Community: 18 pertemuan (Mikro 6 · Menengah 6 · Makro 6)
+   Stage 2 Coaching: 3 sesi · Stage 3 Networking: 3 sesi
+   Tanggal acara YC Networking TIDAK ditulis di sini, karena siapa pun bisa membaca kode halaman.
+   Pengelola mengisinya di menu Kelola; selama kosong, semua halaman menampilkan "Coming soon". */
 const JALUR=[{id:'mikro',n:'Mikro',e:'🌱'},{id:'menengah',n:'Menengah',e:'🌿'},{id:'makro',n:'Makro',e:'🌳'}];
-const S1_TGL=['2027-01-04','2027-02-01','2027-03-29','2027-04-12','2027-05-03','2027-06-07'];
-// tanggal per jalur (PDF Konsep Utuh, Des 2026): Senin Mikro · Selasa Menengah · Rabu Makro
-const S1_TGLJ={mikro:S1_TGL,menengah:['2027-01-05','2027-02-02','2027-03-30','2027-04-13','2027-05-04','2027-06-08'],makro:['2027-01-06','2027-02-03','2027-03-31','2027-04-14','2027-05-05','2027-06-09']};
 const S1_JUDUL=['Bikin Anggota Bangga Jadi Bagian','Logo yang Bercerita','Dari Penonton Jadi Penggerak','Program yang Ditunggu','Konten yang Bikin Orang Mau Gabung','Rekrut Orang yang Tepat','Komunitas yang Jalan Tanpa Nunggu Ketua','Kader Tumbuh, Pengurus Nggak Tumbang','Bikin Anggota Betah >3 Bulan','Satu Program, Dampaknya Terasa','Stop Patungan: Dana Berlapis','Dampakmu Sudah Tercatat?','Amanah yang Tertulis','Siapa Penerusmu?','Komunitas yang Menghidupi Dirinya','Dari Satu Kota ke Banyak Kota','Kolaborasi, Bukan Logo Bareng','Dampak Terjaga, Pengurus Beregenerasi'];
 const S1_DATA=[
  ['Membuat Komunitas Dikenal dan Anggota Betah','Kalimat posisi + 3 pilar pesan; persona; kalender ritual'],
@@ -1119,28 +1135,30 @@ const S1_DATA=[
  ['Membuka Cabang di Kota Lain','Playbook chapter; kriteria pembukaan; dashboard antarkota'],
  ['Kemitraan untuk Dampak Bersama','Partnership map; agenda & indikator bersama; MoU'],
  ['Mengelola Dampak dan Reputasi','Impact dossier + SROI-lite; protokol krisis; rencana warisan']];
-// c = M1..M18 = nomor modul; tiap jalur punya hari sendiri (Senin/Selasa/Rabu), judul sesi dari PDF Konsep Utuh
-const MODULES=S1_DATA.map((a,i)=>({c:'M'+(i+1),d:S1_TGLJ[JALUR[Math.floor(i/6)].id][i%6],t:a[0],k:a[1],j:JALUR[Math.floor(i/6)].n,pk:(i%6)+1,jd:S1_JUDUL[i]}));
+// c = M1..M18 = nomor modul, judul acara (jd) dari PDF Konsep Utuh
+const MODULES=S1_DATA.map((a,i)=>({c:'M'+(i+1),d:'',t:a[0],k:a[1],j:JALUR[Math.floor(i/6)].n,pk:(i%6)+1,jd:S1_JUDUL[i]}));
 const CLINICS=[
- ['C1','2027-07-06','Dari Stage 1 ke Rencana Aksi 90 Hari','Rencana Aksi 90 Hari (usulan)'],['C2','2027-08-03','Cek Progres Rencana Aksi','Progres + hambatan (usulan)'],
- ['C3','2027-09-07','Review 90 Hari & Langkah Lanjut','Rapor rencana aksi (usulan)']].map(a=>({c:a[0],d:a[1],t:a[2],k:a[3]}));
-const INTI=[['I1','2027-07-20','Peta kekuatan & pembentukan proyek kolaborasi'],['I2','2027-08-24','Rencana kolaborasi & kebutuhan jejaring'],['I3','2027-09-21','Network Session: mitra sesuai kebutuhan']].map(a=>({c:a[0],d:a[1],t:a[2]}));
+ ['C1','Dari Stage 1 ke Rencana Aksi 90 Hari','Rencana Aksi 90 Hari (usulan)'],['C2','Cek Progres Rencana Aksi','Progres + hambatan (usulan)'],
+ ['C3','Review 90 Hari & Langkah Lanjut','Rapor rencana aksi (usulan)']].map(a=>({c:a[0],d:'',t:a[1],k:a[2]}));
+const INTI=[['I1','Peta kekuatan & pembentukan proyek kolaborasi'],['I2','Rencana kolaborasi & kebutuhan jejaring'],['I3','Network Session: mitra sesuai kebutuhan']].map(a=>({c:a[0],d:'',t:a[1]}));
 const EVENTS=[
  {c:'LS',d:'2026-10-25',s:'19:30',e:'21:30',t:'Listening Session 5 Anchor Komunitas',st:'pre',place:'Zoom',who:'Undangan khusus 5 anchor wilayah',rsvp:false},
  {c:'FGD',d:'2026-11-22',s:'09:00',e:'12:00',t:'Youth Community Networking — Tempat Komunitas Bertumbuh',st:'pre',place:'Zoom',who:'Founder/ketua + 1 pengurus inti; kuota 30 komunitas'},
- ...MODULES.map(m=>({c:m.c,d:m.d,s:'19:30',e:'21:30',t:'Pertemuan '+m.pk+' · '+m.j+' · '+m.jd,st:'s1',place:'Zoom',who:'Level '+m.j+' · pertemuan '+m.pk+' dari 6 · open room 19.00 WIB · judul masih sementara'})),
- ...CLINICS.map(m=>({c:m.c,d:m.d,s:'19:30',e:'21:30',t:'Coaching '+m.c+' · '+m.t,st:'s2',place:'Zoom',who:'Khusus komunitas Stage 2 terpilih · judul masih sementara'})),
- ...INTI.map(m=>({c:m.c,d:m.d,s:'19:30',e:'',t:'Networking '+m.c+' · '+m.t,st:'s3',place:'Zoom',who:'Khusus komunitas Stage 3 terpilih · judul masih sementara'})),
- {c:'PRE',d:'2026-12-29',s:'19:30',e:'21:30',t:'Pre-launch · Udah Berjuang, Kok Belum Naik Level?',st:'pre',place:'Zoom',who:'Bedah komunitas + asesmen level. Open room 19.00 WIB. Pemateri kandidat'},
- {c:'FIN',d:'2027-06-26',s:'19:30',e:'21:30',t:'Launching · Komunitas Naik Kelas',st:'boot',place:'Hibrida · kota tuan rumah (usulan Bandung; opsi Jakarta, Yogyakarta) + Zoom + YouTube Live',who:'Rapor naik level, YCN Awards 2027, pembukaan Stage 2 & 3. Open room 19.00 WIB. Tiket gratis untuk komunitas Stage 1'},
-].sort((a,b)=>a.d.localeCompare(b.d));
+ {c:'PRE',d:'',s:'19:30',e:'21:30',t:'Pre-launch · Udah Berjuang, Kok Belum Naik Level?',st:'pre',place:'Zoom',who:'Bedah komunitas + asesmen level'},
+ ...MODULES.slice().sort((a,b)=>a.pk-b.pk).map(m=>({c:m.c,d:'',s:'19:30',e:'21:30',t:'Pertemuan '+m.pk+' · '+m.j+' · '+m.jd,st:'s1',place:'Zoom',who:'Level '+m.j+' · pertemuan '+m.pk+' dari 6'})),
+ {c:'FIN',d:'',s:'19:30',e:'21:30',t:'Launching · Komunitas Naik Kelas',st:'boot',place:'Tempat menyusul + Zoom + YouTube Live',who:'Rapor naik level, YCN Awards, dan pembukaan Stage 2 & 3. Gratis untuk komunitas Stage 1'},
+ ...CLINICS.map(m=>({c:m.c,d:'',s:'19:30',e:'21:30',t:'Coaching '+m.c+' · '+m.t,st:'s2',place:'Zoom',who:'Khusus komunitas Stage 2 terpilih'})),
+ ...INTI.map(m=>({c:m.c,d:'',s:'19:30',e:'',t:'Networking '+m.c+' · '+m.t,st:'s3',place:'Zoom',who:'Khusus komunitas Stage 3 terpilih'})),
+].map((e,o)=>({...e,o}));
+/* yang belum bertanggal selalu di belakang, urut sesuai program */
+const urutTgl=(a,b)=>(a.d||'9').localeCompare(b.d||'9')||(a.o||0)-(b.o||0);
 const STT={pre:'pra',s1:'s1',s2:'s2',s3:'s3',boot:'boot'};
 const STAGE={pre:'Persiapan',s1:'Stage 1 · Upgrading Community',s2:'Stage 2 · Coaching',s3:'Stage 3 · Networking',boot:'Launching'};
 const COURSES=[
  {id:'orientasi',t:'Orientasi YC Networking',sub:'Mulai di sini · 4 materi singkat · bisa dibaca tanpa video',cv:'c0'},
- {id:'webinar',t:'Upgrading Community',sub:'Stage 1 · 18 pertemuan · Jan–Jun 2027',cv:'',sessions:MODULES},
- {id:'clinic',t:'Coaching',sub:'Stage 2 · 3 sesi · Jul–Sep 2027',cv:'c2',sessions:CLINICS},
- {id:'inti',t:'Networking',sub:'Stage 3 · 3 sesi · Jul–Sep 2027',cv:'c3',sessions:INTI}];
+ {id:'webinar',t:'Upgrading Community',sub:'Stage 1 · 18 pertemuan',cv:'',sessions:MODULES},
+ {id:'clinic',t:'Coaching',sub:'Stage 2 · 3 sesi',cv:'c2',sessions:CLINICS},
+ {id:'inti',t:'Networking',sub:'Stage 3 · 3 sesi',cv:'c3',sessions:INTI}];
 const ORIENT=[
  {t:'Kenalan dengan menu aplikasi',min:3,body:'YC Networking punya beberapa menu. Beranda berisi langkah berikutnya dan peta komunitas. Upgrading Community berisi 18 pertemuan belajar untuk level Mikro, Menengah, dan Makro. Rekaman Kelas berisi rekaman sesi. Acara berisi jadwal, tombol Hadir atau Tidak hadir, tautan Zoom, dan pengingat. Obrolan adalah tempat mengobrol per topik. Komunitas adalah tempat mencari, mengikuti, dan mendaftarkan komunitas. Asesmen berisi 10 pertanyaan untuk tahu level komunitasmu.'},
  {t:'Alur ikut sesi: daftar, tautan Zoom, lalu rekaman',min:3,body:'Buka Acara, pilih sesi, lalu tekan Hadir. Setelah itu tautan Zoom muncul di kartu acara begitu panitia memasangnya, beserta tombol tambah ke kalender. Setelah sesi selesai, rekamannya terbit di Rekaman Kelas. Rekaman dibagi menjadi beberapa bagian pendek agar mudah diikuti dan diulang.'},
@@ -1185,9 +1203,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const BULAN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const HARI=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const fmtD=s=>{const x=pd(s);return HARI[x.getDay()]+', '+x.getDate()+' '+BULAN[x.getMonth()]+' '+x.getFullYear()};
+const SOON='Coming soon';
+const fmtD=s=>{if(!s)return SOON;const x=pd(s);return HARI[x.getDay()]+', '+x.getDate()+' '+BULAN[x.getMonth()]+' '+x.getFullYear()};
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
-const daysTo=s=>Math.round((pd(s)-today())/864e5);
+const daysTo=s=>!s?Infinity:Math.round((pd(s)-today())/864e5);
+/* jam hanya tampil bila tanggalnya sudah diisi */
+const jamOf=e=>e.d&&e.s?' · '+e.s+(e.e?'–'+e.e:'')+' WIB':'';
+const isZoom=e=>/zoom/i.test(e.place||'');
 const hn=d=>d===0?'Hari ini':d===1?'Besok':'H-'+d;
 function ago(ts){if(!ts)return'';const s=(Date.now()-ts)/1000;if(s<60)return'baru saja';if(s<3600)return Math.floor(s/60)+' mnt';if(s<86400)return Math.floor(s/3600)+' jam';const x=new Date(ts);return x.getDate()+' '+BULAN[x.getMonth()]}
 const initials=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
@@ -1199,7 +1221,8 @@ const sessOf=c=>[...MODULES,...CLINICS,...INTI].find(x=>x.c===c);
 const courseOf=c=>c[0]==='M'?'webinar':c[0]==='C'?'clinic':'inti';
 const evOf=c=>EVENTS.find(e=>e.c===c);
 
-const P={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+const P={gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
  kelas:'<path d="M3 6.5 12 3l9 3.5-9 3.5z M7 8.5v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5 M21 6.5v6"/>',
  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
  kom:'<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M2.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14 15c2.8-.6 5.6.7 6.5 4"/>',
@@ -1219,14 +1242,19 @@ const P={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1
  cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3v-4.2M21.5 9.5v5"/>',
  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-const ROUTES=[['beranda','Beranda','home'],['akademi','Upgrading Community','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Pembicara','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap']];
+const ROUTES=[['beranda','Beranda','home'],['akademi','Upgrading Community','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Pembicara','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap'],['kelola','Kelola','gear']];
 
 /* ================= STATE ================= */
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
-const S={db:null,user:null,assets:null,mode:'connecting',myId:null,canEdit:false,names:{},
+const S={db:null,user:null,assets:null,mode:'connecting',myId:null,role:0,lihat:null,names:{},
  posts:[],communities:[],recordings:[],msgs:{},chan:'umum',rsvpAll:[],meta:{},spkAll:null,spkPub:[],
  prog:Object.assign(blankProg(),ls.get('prog',{})),sp:'all',q:'',epv:{},board:[],follows:[],cevents:[],ak:{t:null,ep:null,quiz:false},
  k:{course:null,lesson:null},acara:{tab:'upcoming',st:'all'},draft:ls.get('draft',Array(10).fill(0))};
+/* 3 jenis akun: 2 = pengelola utama (pemilik aplikasi), 1 = admin (Editor), 0 = pengguna */
+const PERAN=['Pengguna','Admin','Pengelola utama'];
+const peran=()=>S.lihat==null?S.role:Math.min(S.role,S.lihat);
+const isAdmin=()=>peran()>=1,isUtama=()=>peran()>=2;
+const milikku=by=>S.mode==='live'?by===S.myId:by==='me';
 const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[]},ls.get('local',{}));
 function persistLocal(){if(S.mode!=='live')ls.set('local',local)}
 const A11Y=Object.assign({fs:16,hc:0,sp:0,rm:0,th:'auto'},ls.get('a11y',{}));
@@ -1256,7 +1284,7 @@ function renderNav(){
  const bot=[['beranda','Beranda','home'],['akademi','Belajar','cap'],['acara','Acara','agenda'],['circle','Circle','kom']];
  $('#bottom').innerHTML=bot.map(([id,l,i])=>`<a href="#${id}" ${r===id?'aria-current="page"':''}>${ico(i)}${l}</a>`).join('')+`<button id="moreBtn" ${['kelas','ruang','profil','pembicara','asesmen','glosarium','mulai'].includes(r)?'aria-current="page"':''}>${ico('more')}Menu</button>`;
  const nm=S.myId?nameOf(S.myId):'';
- $('#meCard').innerHTML=`<div class="row" style="flex-wrap:nowrap"><div class="av">${esc(initials(S.prog.kom||nm||'Kamu'))}</div><div style="min-width:0"><b style="display:block;font-size:.9rem">${esc(nm||'Kamu')}</b><span class="muted" style="font-size:.8rem">${esc(S.prog.kom||'Komunitas belum diisi')}</span></div></div><button class="btn sm" id="editProf">Komunitas saya</button><span class="muted" style="font-size:.74rem">${S.mode==='live'?'● Tersambung · tersimpan bersama':S.mode==='connecting'?'Menyambungkan…':'Mode pratinjau · data hanya di perangkat ini'}</span>`;
+ $('#meCard').innerHTML=`<div class="row" style="flex-wrap:nowrap"><div class="av">${esc(initials(S.prog.kom||nm||'Kamu'))}</div><div style="min-width:0"><b style="display:block;font-size:.9rem">${esc(nm||'Kamu')}</b><span class="muted" style="font-size:.8rem">${esc(S.prog.kom||'Komunitas belum diisi')}</span></div></div><button class="btn sm" id="editProf">Komunitas saya</button><span class="muted" style="font-size:.74rem">${S.mode==='live'?'● Tersambung · tersimpan bersama':S.mode==='connecting'?'Menyambungkan…':'Mode pratinjau · data hanya di perangkat ini'}${S.role?' · '+PERAN[peran()]:''}</span>`;
  $('#editProf').onclick=openProfile;
  $('#moreBtn').onclick=openMore;
 }
@@ -1264,7 +1292,7 @@ function topbar(){const n=upcomingGoing(7).length,cur=(ROUTES.find(r=>r[0]===rou
 function render(){
  const keep={};['jc-t','jc-s','jc-p','kc-t','chatIn','glq','refl'].forEach(id=>{const el=document.getElementById(id);if(el)keep[id]={v:el.value,f:document.activeElement===el}});
  renderNav();
- const v=$('#view');({beranda:vBeranda,kelas:vKelas,acara:vAcara,ruang:vRuang,komunitas:vKomunitas,pembicara:vPembicara,asesmen:vAsesmen,glosarium:vGlosarium,akademi:vAkademi,jelajah:vJelajah,k:vSpace,jenjang:vJenjang,akar:vAkar,pelita:vAkar,serambi:vSerambi,riwayat:vRiwayat,circle:vCircle,profil:vProfil,acara:vEvent,mulai:vMulai,coaching:vStg,networking:vStg})[route()](v);
+ const v=$('#view');({beranda:vBeranda,kelas:vKelas,acara:vAcara,ruang:vRuang,komunitas:vKomunitas,pembicara:vPembicara,asesmen:vAsesmen,glosarium:vGlosarium,akademi:vAkademi,jelajah:vJelajah,k:vSpace,jenjang:vJenjang,akar:vAkar,pelita:vAkar,serambi:vSerambi,riwayat:vRiwayat,circle:vCircle,profil:vProfil,acara:vEvent,mulai:vMulai,coaching:vStg,networking:vStg,kelola:vKelola})[route()](v);
  v.insertAdjacentHTML('afterbegin',topbar());
  v.querySelectorAll('[data-remind]').forEach(b=>b.onclick=openReminders);
  v.querySelectorAll('[data-a11y]').forEach(b=>b.onclick=openA11y);
@@ -1290,11 +1318,11 @@ function renderRail(){
  <div class="stack"><span class="eyebrow">Perjalananmu</span><div class="card stack">
    <div class="row between"><b>Level</b><span class="pill ${a?'p-s2':'p-pre'}">${esc(a?a.cl:'Belum asesmen')}</span></div>
    <div><div class="row between small"><span>Stage 1 · modul tuntas</span><span class="mono">${CD_ALL().filter(tahapDone).length}/${CD_ALL().length}</span></div><div class="prog"><i style="width:${CD_ALL().filter(tahapDone).length/CD_ALL().length*100}%"></i></div></div>
-   <span class="small">Stage 2 Coaching dan Stage 3 Networking dibuka untuk komunitas terpilih setelah Stage 1.</span>
+   ${infoHTML('Stage 2 Coaching dan Stage 3 Networking dibuka untuk komunitas terpilih setelah Stage 1.')}
    ${a?'':'<a class="btn sm primary" href="#asesmen">Asesmen komunitas</a>'}
   </div></div>
-<div class="stack"><span class="eyebrow">Pengingatmu</span>${up.length?up.map(e=>`<a class="card" href="#acara" data-open="${e.c}" style="text-decoration:none;color:inherit;padding:12px 14px"><div class="row between"><b class="small">${esc(e.t)}</b><span class="pill p-warn">${hn(daysTo(e.d))}</span></div><span class="muted small">${esc(fmtD(e.d))}${e.s?' · '+e.s+' WIB':''}</span></a>`).join(''):`<p class="muted small" style="margin:0">Belum ada. Tekan <b>Hadir</b> di sebuah acara agar muncul di sini.</p>`}</div>
- ${ne?`<div class="stack"><span class="eyebrow">Acara berikutnya</span><div class="card stack" style="gap:6px"><span class="pill p-${ne.st}" data-term="${STT[ne.st]}" style="align-self:flex-start">${esc(STAGE[ne.st])}</span><b>${esc(ne.t)}</b><span class="muted small">${esc(fmtD(ne.d))}${ne.s?' · '+ne.s+'–'+ne.e+' WIB':''}</span><button class="btn sm" data-open="${ne.c}">Lihat & daftar</button></div></div>`:''}`;
+<div class="stack"><span class="eyebrow">Pengingatmu</span>${up.length?up.map(e=>`<a class="card" href="#acara" data-open="${e.c}" style="text-decoration:none;color:inherit;padding:12px 14px"><div class="row between"><b class="small">${esc(e.t)}</b><span class="pill p-warn">${hn(daysTo(e.d))}</span></div><span class="muted small">${esc(fmtD(e.d))}${jamOf(e)}</span></a>`).join(''):`<p class="muted small" style="margin:0">Belum ada. Tekan <b>Hadir</b> di sebuah acara agar muncul di sini.</p>`}</div>
+ ${ne?`<div class="stack"><span class="eyebrow">Acara berikutnya</span><div class="card stack" style="gap:6px"><span class="pill p-${ne.st}" data-term="${STT[ne.st]}" style="align-self:flex-start">${esc(STAGE[ne.st])}</span><b>${esc(ne.t)}</b><span class="muted small">${esc(fmtD(ne.d))}${jamOf(ne)}</span><button class="btn sm" data-open="${ne.c}">Lihat & daftar</button></div></div>`:''}`;
  $('#rail').querySelectorAll('[data-open]').forEach(b=>b.onclick=e=>{e.preventDefault();openEvent(b.dataset.open)});
 }
 
@@ -1352,7 +1380,7 @@ function vKelas(v){
  if(k.course)return vCourse(v);
  v.innerHTML=head('kelas','','Rekaman Kelas','Rekaman Kelas','Rekaman sesi Upgrading Community, Coaching, dan Networking yang dipotong per bagian beberapa menit, plus lembar kerja dan kuis akhir. Semua ada ringkasan teksnya, jadi bisa dipelajari tanpa muter video.')+
  `<div class="grid2">${COURSES.map(c=>{const p=courseProgress(c.id);return `<button class="card ccard" data-c="${c.id}"><div class="cover ${c.cv}">${coverSVG()}<b>${esc(c.t)}</b></div><div class="cbody"><span class="muted small">${esc(c.sub)}</span><div class="row between small"><span>${p.n?`${p.d} dari ${p.n} ${c.id==='orientasi'?'materi':'segmen'} selesai`:'Rekaman mulai terbit setelah sesi pertama'}</span><span class="mono">${p.n?Math.round(p.d/p.n*100):0}%</span></div><div class="prog"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div></div></button>`}).join('')}</div>
- ${S.canEdit||S.mode!=='live'?`<div class="notice row between"><span><b>Panitia:</b> tambahkan rekaman Zoom dan bagi menjadi bagian per menit.</span><button class="btn sm primary" id="addRec">+ Tambah rekaman</button></div>`:''}`;
+ ${isAdmin()?`<div class="notice row between"><span><b>Pengelola:</b> tambahkan rekaman Zoom dan bagi menjadi bagian per menit.</span><button class="btn sm primary" id="addRec">+ Tambah rekaman</button></div>`:''}`;
  v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.k={course:b.dataset.c,lesson:null};render();$('#main').scrollTop=0});
  const ar=$('#addRec');if(ar)ar.onclick=openAddRec;
 }
@@ -1369,14 +1397,14 @@ function vCourse(v){
    const recs=S.recordings.filter(r=>r.session===s.c),ev=evOf(s.c),past=daysTo(s.d)<0,qs=quizState(s.c),hasQ=!!QUIZ[s.c];
    const lessons=recs.flatMap(r=>(r.segments||[]).map((g,i)=>({r,g,i})));
    const unlocked=postUnlocked(s.c,recs);
-   return `<section class="card sess" aria-label="${esc(s.c)}"><header><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="code">${s.c}</span><div style="min-width:0"><b>${esc(s.t)}</b><div class="muted small">${esc(fmtD(s.d))}${ev&&ev.d2?' – '+esc(fmtD(ev.d2))+' · tatap muka offline':''}${s.k?' · Lembar kerja: '+esc(s.k):''}</div></div></div><span class="pill ${recs.length?'p-ok':past?'p-warn':'p-pre'}">${recs.length?'Rekaman tersedia':past?'Menunggu rekaman':'Terjadwal'}</span></header>
+   return `<section class="card sess" aria-label="${esc(s.c)}"><header><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="code">${s.c}</span><div style="min-width:0"><b>${esc(s.t)}</b><div class="muted small">${s.d?esc(fmtD(s.d)):''}${s.k?(s.d?' · ':'')+'Lembar kerja: '+esc(s.k):''}</div></div></div><span class="pill ${recs.length?'p-ok':past?'p-warn':'p-pre'}">${recs.length?'Rekaman tersedia':past?'Menunggu rekaman':s.d?'Terjadwal':SOON}</span></header>
     ${lessons.length?lessons.map(({r,g,i},n)=>{const d=S.prog.done[r.id+':'+i];return `<button class="lesson" data-les="${r.id}|${i}"><span class="th ${d?'done':''}">${ico(d?'check':'play')}</span><span style="min-width:0"><b style="display:block">${n+1}. ${esc(g.t)}</b><span class="muted small">${d?'Selesai · ':''}${esc(g.start)}–${esc(g.end)} · ${fmtSec(toSec(g.end)-toSec(g.start))}${g.clip?' · video di aplikasi':''}</span></span><span class="muted">›</span></button>`}).join(''):`<div class="empty" style="padding:18px"><b style="font-size:1rem">${past?'Rekaman sedang disiapkan panitia':'Belum ada rekaman'}</b>${s.c[0]==='C'?'Rangkuman, rekaman, dan tugas 30 hari terbit H+3.':'Rekaman, rangkuman, dan materi terbit H+2 setelah sesi.'}</div>`}
     <footer>${ev?`<button class="btn sm" data-open="${s.c}">${ico('agenda')} Acara & link Zoom</button>`:''}
      ${hasQ?`<button class="btn sm" data-quiz="${s.c}|pre">Kuis awal${qs.pre!=null?' · '+qs.pre+'/5':''}</button><button class="btn sm ${unlocked?'primary':''}" data-quiz="${s.c}|post" ${unlocked?'':'disabled'} title="${unlocked?'':'Terbuka setelah semua bagian selesai atau sesi berlangsung'}">${unlocked?ico('quiz'):ico('lock')} Kuis akhir${qs.post!=null?' · '+qs.post+'/5':''}</button>`:''}
      ${s.k?`<button class="btn sm ${S.prog.toolkit.includes(s.c)?'going':''}" data-tk="${s.c}">${S.prog.toolkit.includes(s.c)?ico('check')+' Lembar kerja ditandai':'Tandai lembar kerja dikirim'}</button>`:''}</footer></section>`}).join('');
  }
  v.innerHTML=`<button class="btn sm" id="back" style="align-self:flex-start">${ico('back')} Semua kelas</button>
- <div class="card ccard" style="cursor:default"><div class="cover flat ${c.cv}">${coverSVG()}<b>${esc(c.t)}</b></div><div class="cbody"><span class="muted">${esc(c.sub)}</span><div class="row between small"><b>Kemajuan</b><span class="mono">${p.d}/${p.n||0} · ${p.n?Math.round(p.d/p.n*100):0}%</span></div><div class="prog"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div>${c.id==='clinic'?'<span class="small muted">Khusus komunitas Stage 2 terpilih: sudah melewati Stage 1, wawancara 30 menit, dan surat komitmen.</span>':c.id==='inti'?'<span class="small muted">Khusus komunitas Stage 3 terpilih: sudah melewati Stage 1 dan lolos seleksi singkat (presentasi 10 menit). Kuota 8–12 komunitas (usulan).</span>':c.id==='webinar'?'<span class="small muted">Tiket Stage 2 (usulan): hadir ≥ 4 dari 6 pertemuan di levelmu dan setor Misi 14 hari.</span>':''}${nextLesson(c)?`<button class="btn primary" id="contBtn" style="align-self:flex-start">${ico('play')} ${p.d?'Lanjutkan':'Mulai'}: ${esc(nextLesson(c).t)}</button>`:''}</div></div>
+ <div class="card ccard" style="cursor:default"><div class="cover flat ${c.cv}">${coverSVG()}<b>${esc(c.t)}</b></div><div class="cbody"><span class="muted">${esc(c.sub)}</span><div class="row between small"><b>Kemajuan</b><span class="mono">${p.d}/${p.n||0} · ${p.n?Math.round(p.d/p.n*100):0}%</span></div><div class="prog"><i style="width:${p.n?p.d/p.n*100:0}%"></i></div>${c.id==='clinic'?infoHTML('Khusus komunitas Stage 2 terpilih: sudah melewati Stage 1, wawancara 30 menit, dan surat komitmen.'):c.id==='inti'?infoHTML('Khusus komunitas Stage 3 terpilih: sudah melewati Stage 1 dan lolos seleksi singkat (presentasi 10 menit). Kuota 8–12 komunitas (usulan).'):c.id==='webinar'?infoHTML('Tiket Stage 2 (usulan): hadir ≥ 4 dari 6 pertemuan di levelmu dan setor Misi 14 hari.'):''}${nextLesson(c)?`<button class="btn primary" id="contBtn" style="align-self:flex-start">${ico('play')} ${p.d?'Lanjutkan':'Mulai'}: ${esc(nextLesson(c).t)}</button>`:''}</div></div>
  ${body}`;
  $('#back').onclick=()=>{S.k={course:null,lesson:null};render()};
  const cb=$('#contBtn');if(cb)cb.onclick=()=>{S.k.lesson=nextLesson(c).go;render();$('#main').scrollTop=0};
@@ -1427,7 +1455,7 @@ function openQuiz(code,mode){
   $('#qres').innerHTML=`<b>Skor ${sc}/${qs.length}</b>${gain}`;e.submitter.textContent='Kerjakan ulang';$('#qf').onsubmit=ev=>{ev.preventDefault();closeModal();openQuiz(code,mode)};render()};
 }
 function openAddRec(){
- if(S.mode==='live'&&!S.canEdit)return;
+ if(!isAdmin())return;
  const opts=[...MODULES,...CLINICS,...INTI].map(s=>`<option value="${s.c}">${s.c} · ${esc(s.t)}</option>`).join('');
  const row=i=>`<div class="card stack" style="padding:12px;box-shadow:none" data-row><div class="row between"><b class="small">Bagian ${i+1}</b><button type="button" class="btn sm" data-del>Hapus</button></div><label>Judul bagian<input type="text" data-f="t" required maxlength="120" placeholder="Pembicara utama: kerangka & pengalaman"></label><div class="row" style="flex-wrap:nowrap"><label style="flex:1">Mulai (mm:ss)<input type="text" data-f="start" required placeholder="00:10" pattern="\\d{1,2}(:\\d{2}){1,2}"></label><label style="flex:1">Selesai<input type="text" data-f="end" required placeholder="00:35" pattern="\\d{1,2}(:\\d{2}){1,2}"></label></div><label>Ringkasan teks (untuk yang tidak bisa memutar video)<textarea data-f="note" maxlength="1500"></textarea></label>${S.assets||S.mode!=='live'?'<label>Klip video bagian (opsional, maks. 20 MB)<input type="file" accept="video/mp4,video/webm" data-f="clip"></label>':''}</div>`;
  modal(`<form class="stack" id="rf"><div class="row between"><h2>Tambah rekaman Zoom</h2><button type="button" class="btn sm" data-close>Batal</button></div>
@@ -1459,7 +1487,7 @@ const gTime=(d,t)=>{const [y,m,dd]=d.split('-').map(Number);const [h,mi]=t.split
 const z=dt=>dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 function calLinks(e){
  let s,en,allDay=!e.s;
- if(allDay){s=e.d.replace(/-/g,'');const x=pd(e.d2||e.d);x.setDate(x.getDate()+1);en=x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')}
+ if(allDay){s=e.d.replace(/-/g,'');const x=pd(e.d);x.setDate(x.getDate()+1);en=x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')}
  else{const a=gTime(e.d,e.s),b=e.e?gTime(e.d,e.e):new Date(a.getTime()+2*3600e3);s=z(a);en=z(b)}
  const det=`${e.t} · ${e.who||''} · YC Networking${!e.e&&e.s?' · jam selesai menyusul':''}`;
  const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.t)}&dates=${s}/${en}&details=${encodeURIComponent(det)}&location=${encodeURIComponent(e.place)}${allDay?'':'&ctz=Asia/Jakarta'}`;
@@ -1468,17 +1496,17 @@ function calLinks(e){
  return {g,o};
 }
 function evRow(e){
- const r=myRsvp()[e.c],dt=daysTo(e.d),past=dt<0,x=pd(e.d),ids=goingIds(e.c);
- return `<article class="card evcard ${past?'past':''}"><div class="ev"><div class="date"><b>${x.getDate()}</b><span>${BULAN[x.getMonth()]} ${String(x.getFullYear()).slice(2)}</span></div><div style="min-width:0" class="stack" style="gap:6px">
+ const r=myRsvp()[e.c],dt=daysTo(e.d),past=dt<0,x=e.d?pd(e.d):null,ids=goingIds(e.c);
+ return `<article class="card evcard ${past?'past':''}"><div class="ev"><div class="date ${x?'':'soon'}">${x?`<b>${x.getDate()}</b><span>${BULAN[x.getMonth()]} ${String(x.getFullYear()).slice(2)}</span>`:'<b>Soon</b>'}</div><div style="min-width:0" class="stack" style="gap:6px">
   <div class="row" style="gap:6px"><span class="pill p-${e.st}" data-term="${STT[e.st]}">${esc(STAGE[e.st])}</span>${!past&&dt<=30?`<span class="pill p-warn">${hn(dt)}</span>`:''}${r==='going'?'<span class="pill p-ok">Kamu hadir</span>':''}</div>
-  <h3 style="font-size:1.12rem">${esc(e.t)}</h3><span class="muted small">${esc(HARI[x.getDay()])}${e.d2?'–'+HARI[pd(e.d2).getDay()]:''}${e.s?' · '+e.s+(e.e?'–'+e.e:'')+' WIB':''} · ${esc(e.place)}</span>
+  <h3 style="font-size:1.12rem">${esc(e.t)}</h3><span class="muted small">${x?esc(HARI[x.getDay()]):SOON}${jamOf(e)} · ${esc(e.place)}</span>
   <div class="row between"><div class="row" style="gap:8px">${ids.length?`<div class="avs" aria-hidden="true">${ids.slice(0,3).map(i=>`<span class="av ${avCls(i)}">${esc(initials(nameOf(i)||'A'))}</span>`).join('')}</div>`:''}<span class="small muted">${ids.length?ids.length+' hadir':'Jadilah yang pertama'}</span></div>
    ${past||e.rsvp===false?`<button class="btn sm" data-open="${e.c}">Detail</button>`:`<div class="row" style="gap:8px"><div class="seg" role="group" aria-label="Kehadiran ${esc(e.c)}"><button class="yes" data-rs="${e.c}|going" aria-pressed="${r==='going'}">${ico('check')} Hadir</button><button class="no" data-rs="${e.c}|not" aria-pressed="${r==='not'}">Tidak hadir</button></div><button class="btn sm" data-open="${e.c}">Detail ›</button></div>`}</div>
  </div></div></article>`;
 }
 function vAcara(v){
  const t=S.acara.tab,st=S.acara.st;
- let list=EVENTS.filter(e=>t==='upcoming'?daysTo(e.d2||e.d)>=0:t==='past'?daysTo(e.d2||e.d)<0:myRsvp()[e.c]==='going');
+ let list=EVENTS.filter(e=>t==='upcoming'?daysTo(e.d)>=0:t==='past'?daysTo(e.d)<0:myRsvp()[e.c]==='going');
  if(st!=='all')list=list.filter(e=>e.st===st);if(t==='past')list=list.slice().reverse();
  v.innerHTML=head('agenda','r','Events','Acara','Daftar dengan tombol Hadir, dapatkan tautan Zoom, tambahkan ke kalender, lalu pelajari rekamannya di Kelas.')+
  `<div class="flow" aria-label="Alur ikut sesi"><div class="on"><b>1 · Daftar</b><span>Tekan Hadir di kartu acara</span></div><div class="on"><b>2 · Tautan Zoom</b><span>Muncul di detail acara + kalender</span></div><div class="on"><b>3 · Rekaman</b><span>Terbit di Kelas, dipecah per bagian</span></div></div>
@@ -1494,30 +1522,30 @@ async function setRsvp(c,s){
  const e=Object.assign({},myRsvp());e[c]=e[c]===s?undefined:s;Object.keys(e).forEach(k=>e[k]===undefined&&delete e[k]);
  if(S.mode==='live'){try{await S.db.doc('rsvp/'+S.myId).set({e,at:Date.now()})}catch(x){toast('Belum bisa menyimpan. Minta panitia memberi akses “bisa berinteraksi”.');return}}
  else{local.rsvp.e=e;render()}
- if(e[c]==='going'){S.prog.remind[c]=true;saveProg();syncBoard();if(evOf(c)){toast('Kamu terdaftar 🎟️ Link Zoom & pengingat ada di detail acara.');openEvent(c)}else toast('Kamu ikut! Pengingatnya udah aktif 🔔')}
+ if(e[c]==='going'){S.prog.remind[c]=true;saveProg();syncBoard();if(evOf(c)){toast(evOf(c).d?'Kamu terdaftar 🎟️ Link Zoom & pengingat ada di detail acara.':'Minatmu tercatat 🎟️ Tanggalnya menyusul.');openEvent(c)}else toast('Kamu ikut! Pengingatnya udah aktif 🔔')}
 }
 function openEvent(c){
- const e=evOf(c);if(!e)return;const r=myRsvp()[c],past=daysTo(e.d2||e.d)<0,m=S.meta[c]||{},L=calLinks(e),ids=goingIds(c);
+ const e=evOf(c);if(!e)return;const r=myRsvp()[c],past=daysTo(e.d)<0,m=S.meta[c]||{},L=e.d?calLinks(e):null,ids=goingIds(c);
  const recs=S.recordings.filter(x=>x.session===c);const zoomOk=/^https:\/\//i.test(m.zoom||'');
  const step=(n,t,on,body)=>`<div class="${on?'on':''}"><b>${n} · ${t}</b><span>${body}</span></div>`;
  modal(`<div class="stack"><div class="row between"><span class="pill p-${e.st}" data-term="${STT[e.st]}">${esc(STAGE[e.st])}</span><button class="btn sm" data-close>Tutup</button></div>
- <h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${e.d2?' – '+esc(fmtD(e.d2)):''}${e.s?' · '+e.s+(e.e?'–'+e.e:'')+' WIB':''} · ${esc(e.place)}</span>
+ <h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${jamOf(e)} · ${esc(e.place)}</span>
  <span class="small">${esc(e.who||'')}</span>
- <div class="flow">${step(1,'Daftar',r==='going',r==='going'?'Kamu terdaftar hadir':'Tekan Hadir')}${step(2,'Tautan Zoom',r==='going'&&zoomOk,e.place!=='Zoom'?'Acara offline':r==='going'?(zoomOk?'Siap dipakai':'Dipasang panitia sebelum acara'):'Muncul setelah daftar')}${step(3,'Rekaman',recs.length>0,recs.length?'Tersedia di Kelas':c==='LS'||c==='FGD'?'Tidak diunggah ke kelas':'Terbit di Kelas setelah sesi')}</div>
+ <div class="flow">${step(1,'Daftar',r==='going',r==='going'?'Kamu terdaftar hadir':'Tekan Hadir')}${step(2,'Tautan Zoom',r==='going'&&zoomOk,!isZoom(e)?'Acara offline':r==='going'?(zoomOk?'Siap dipakai':'Dipasang panitia sebelum acara'):'Muncul setelah daftar')}${step(3,'Rekaman',recs.length>0,recs.length?'Tersedia di Kelas':c==='LS'||c==='FGD'?'Tidak diunggah ke kelas':'Terbit di Kelas setelah sesi')}</div>
  ${past||e.rsvp===false?`<div class="notice">${e.rsvp===false?'Acara ini khusus undangan.':'Acara ini sudah berlangsung.'}${recs.length?' Rekamannya ada di Kelas.':''}</div>`:`<div class="stack" style="gap:6px"><b>Kamu akan hadir?</b><div class="seg lg" role="group" aria-label="Kehadiran"><button class="yes" data-rs="${c}|going" aria-pressed="${r==='going'}">${ico('check')} Hadir</button><button class="no" data-rs="${c}|not" aria-pressed="${r==='not'}">Tidak hadir</button></div></div>`}
- ${r==='going'&&e.place==='Zoom'?`<div class="card stack" style="box-shadow:none;background:var(--surface-2)"><b>Tautan Zoom</b>${zoomOk?`<a class="btn primary" href="${esc(m.zoom)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('ext')} Buka Zoom</a><span class="small muted" style="word-break:break-all">${esc(m.zoom)}</span><button class="btn sm" id="cpZoom" style="align-self:flex-start">Salin tautan</button>`:'<span class="small muted">Panitia belum memasang tautan. Tautan muncul di sini otomatis; cek lagi H-1.</span>'}</div>`:''}
- ${!past?`<div class="stack" style="gap:8px"><b>Pengingat</b><div class="row"><a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a><button class="btn sm ${S.prog.remind[c]?'going':''}" id="remBtn">${ico('bell')} ${S.prog.remind[c]?'Pengingat di aplikasi aktif':'Ingatkan saya di aplikasi'}</button></div><span class="small muted">Pengingat aplikasi tampil di lonceng dan panel “Pengingatmu” mulai H-7. Notifikasi ponsel memakai kalender yang kamu pilih.${!e.e&&e.s?' Jam selesai sesi ini belum ditetapkan; kalender memakai perkiraan 2 jam.':''}</span></div>`:''}
+ ${r==='going'&&isZoom(e)?`<div class="card stack" style="box-shadow:none;background:var(--surface-2)"><b>Tautan Zoom</b>${zoomOk?`<a class="btn primary" href="${esc(m.zoom)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('ext')} Buka Zoom</a><span class="small muted" style="word-break:break-all">${esc(m.zoom)}</span><button class="btn sm" id="cpZoom" style="align-self:flex-start">Salin tautan</button>`:'<span class="small muted">Panitia belum memasang tautan. Tautan muncul di sini otomatis; cek lagi H-1.</span>'}</div>`:''}
+ ${!past&&!L?`<span class="small muted">Tanggalnya belum dirilis. Tekan Hadir kalau berminat, tanggal dan pengingatnya muncul di sini setelah dirilis.</span>`:''}
+ ${!past&&L?`<div class="stack" style="gap:8px"><b>Pengingat</b><div class="row"><a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a><button class="btn sm ${S.prog.remind[c]?'going':''}" id="remBtn">${ico('bell')} ${S.prog.remind[c]?'Pengingat di aplikasi aktif':'Ingatkan saya di aplikasi'}</button></div><span class="small muted">Pengingat aplikasi tampil di lonceng dan panel “Pengingatmu” mulai H-7. Notifikasi ponsel memakai kalender yang kamu pilih.${!e.e&&e.s?' Jam selesai sesi ini belum ditetapkan; kalender memakai perkiraan 2 jam.':''}</span></div>`:''}
  <div class="row" style="gap:8px">${ids.length?`<div class="avs">${ids.slice(0,5).map(i=>`<span class="av ${avCls(i)}">${esc(initials(nameOf(i)||'A'))}</span>`).join('')}</div>`:''}<span class="small muted">${ids.length} orang hadir</span></div>
- ${(S.canEdit||S.mode!=='live')&&e.place==='Zoom'?`<form class="card stack" id="zf" style="box-shadow:none"><b>Panitia: tautan Zoom acara ini</b><label class="sr" for="zUrl">Tautan Zoom</label><input type="url" id="zUrl" value="${esc(m.zoom||'')}" placeholder="https://us06web.zoom.us/j/…"><span class="small muted">Hanya terlihat oleh yang menekan Hadir. Untuk keamanan, aktifkan passcode atau registrasi di Zoom.</span><button class="btn sm primary" style="align-self:flex-start">Simpan tautan</button></form>`:''}
+ ${isAdmin()?`<button class="btn sm" id="evAtur" style="align-self:flex-start">${ico('gear')} Atur acara ini</button>`:''}
  </div>`);
  document.querySelectorAll('#modal [data-rs]').forEach(b=>b.onclick=()=>{const [cc,s]=b.dataset.rs.split('|');closeModal();setRsvp(cc,s).then(()=>{if(s!=='going')openEvent(cc)})});
  const rb=$('#remBtn');if(rb)rb.onclick=()=>{S.prog.remind[c]=!S.prog.remind[c];saveProg();openEvent(c)};
  const cz=$('#cpZoom');if(cz)cz.onclick=()=>{navigator.clipboard.writeText(m.zoom).then(()=>toast('Tautan disalin')).catch(()=>toast('Pilih dan salin tautan di atas'))};
- const zf=$('#zf');if(zf)zf.onsubmit=async ev=>{ev.preventDefault();const u=$('#zUrl').value.trim();if(u&&!/^https:\/\/([a-z0-9-]+\.)*zoom\.(us|com)\//i.test(u)){toast('Gunakan tautan dari zoom.us');return}
-  if(S.mode==='live'){try{await metaSave(c,{zoom:u})}catch(x){toast('Gagal menyimpan');return}}else{S.meta[c]={...(S.meta[c]||{}),zoom:u}}toast('Tautan Zoom tersimpan');openEvent(c)};
+ const at=$('#evAtur');if(at)at.onclick=()=>openAtur(c);
 }
 function openReminders(){const up=upcomingGoing(14);
- modal(`<div class="stack"><div class="row between"><h2>Pengingatmu</h2><button class="btn sm" data-close>Tutup</button></div>${up.length?up.map(e=>`<button class="card row between" data-open="${e.c}" style="text-align:left;cursor:pointer"><span><b>${esc(e.t)}</b><br><span class="small muted">${esc(fmtD(e.d))}${e.s?' · '+e.s+' WIB':''}</span></span><span class="pill p-warn">${hn(daysTo(e.d))}</span></button>`).join(''):'<p class="muted">Belum ada acara yang kamu hadiri dalam 14 hari ke depan.</p>'}<a class="btn" href="#acara" data-close>Lihat semua acara</a></div>`);
+ modal(`<div class="stack"><div class="row between"><h2>Pengingatmu</h2><button class="btn sm" data-close>Tutup</button></div>${up.length?up.map(e=>`<button class="card row between" data-open="${e.c}" style="text-align:left;cursor:pointer"><span><b>${esc(e.t)}</b><br><span class="small muted">${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="pill p-warn">${hn(daysTo(e.d))}</span></button>`).join(''):'<p class="muted">Belum ada acara yang kamu hadiri dalam 14 hari ke depan.</p>'}<a class="btn" href="#acara" data-close>Lihat semua acara</a></div>`);
  document.querySelectorAll('#modal [data-open]').forEach(b=>b.onclick=()=>openEvent(b.dataset.open));}
 
 /* ================= RUANG (CHAT) ================= */
@@ -1526,7 +1554,7 @@ function vRuang(v){
  v.innerHTML=head('chat','','Komunitas','Obrolan','Ngobrol lintas komunitas per topik. Satu pesan satu gagasan, saling menghormati, dan jangan membagikan data pribadi anggota.')+
  `<div class="chat"><div class="chans" role="tablist" aria-label="Pilih topik obrolan">${CHANNELS.map(x=>`<button class="chan-chip" role="tab" data-chan="${x.id}" aria-selected="${x.id===c.id}" aria-pressed="${x.id===c.id}"><span aria-hidden="true">${x.e||''}</span> ${esc(x.n)}</button>`).join('')}</div>
  <div class="pane"><header><b>${c.e||''} ${esc(c.n)}</b><span class="muted small">${esc(c.d)}</span></header>
- <div class="msgs" id="msgs" aria-live="polite">${msgs.length?chatHTML(msgs):`<div class="empty"><b>Belum ada pesan di ${esc(c.n)}</b>Sapa dulu: nama, komunitas, dan kota asal.</div>`}</div>
+ <div class="msgs" id="msgs" aria-live="polite">${msgs.length?chatHTML(msgs,c.id):`<div class="empty"><b>Belum ada pesan di ${esc(c.n)}</b>Sapa dulu: nama, komunitas, dan kota asal.</div>`}</div>
  <form class="compose" id="cf"><label class="sr" for="chatIn">Pesan</label><input type="text" id="chatIn" placeholder="Tulis pesan di ${esc(c.n)}…" maxlength="1000" autocomplete="off"><button class="btn primary" aria-label="Kirim pesan">Kirim</button></form></div></div>`;
  v.querySelectorAll('[data-chan]').forEach(b=>b.onclick=()=>switchChan(b.dataset.chan));
  $('#cf').onsubmit=e=>{e.preventDefault();sendMsg()};const m=$('#msgs');m.scrollTop=m.scrollHeight;
@@ -1536,7 +1564,7 @@ function hariLabel(t){const d=new Date(t),k=new Date();const sm=(a,b)=>a.toDateS
  if(sm(d,k))return 'Hari ini';const y=new Date(k.getTime()-864e5);if(sm(d,y))return 'Kemarin';
  return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}
 /* Gelembung berurutan ke bawah: pemisah hari, pesan beruntun dari orang yang sama digabung */
-function chatHTML(msgs){let out='',hariT='',byT='',tT=0;
+function chatHTML(msgs,ch){let out='',hariT='',byT='',tT=0;
  msgs.forEach((m,i)=>{
   const h=hariLabel(m.at);
   if(h!==hariT){out+=`<div class="daysep"><span>${esc(h)}</span></div>`;hariT=h;byT='';}
@@ -1547,7 +1575,7 @@ function chatHTML(msgs){let out='',hariT='',byT='',tT=0;
    (sambung?'<div class="av-spacer" aria-hidden="true"></div>':`<div class="av ${avCls(m.by)}" aria-hidden="true">${esc(initials(m.kom||nm))}</div>`)+
    `<div class="bub">`+
    (sambung?'':`<span class="who">${esc(mine?'Kamu':(nm||'Anggota'))}${m.kom?' · '+esc(m.kom):''}</span>`)+
-   `<p>${esc(m.text)}<time datetime="${new Date(m.at).toISOString()}">${jamHHMM(m.at)}</time></p></div></div>`;
+   `<p>${esc(m.text)}<time datetime="${new Date(m.at).toISOString()}">${jamHHMM(m.at)}</time></p>${ch&&m.id&&(mine||isUtama())?`<button class="delx" data-delmsg="${esc(ch)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`;
  });
  return out}
 function msgHTML(m){return chatHTML([m])}
@@ -1566,7 +1594,7 @@ function vKomunitas(v){
 
 /* ================= PEMBICARA (SPEAKERS) ================= */
 function vPembicara(v){
- const admin=S.canEdit||S.mode!=='live';
+ const admin=isAdmin();
  const list=admin&&S.spkAll?S.spkAll:S.spkPub.map(x=>Object.assign({},x,{status:'umum'}));
  const order=[...MODULES,...CLINICS,...INTI].map(s=>s.c);
  const by={};list.forEach(s=>{(by[s.session]=by[s.session]||[]).push(s)});
@@ -1623,12 +1651,12 @@ function resultHTML(a){
 /* ================= GLOSARIUM (definisi istilah; sumber: Playbook ORBIT 3 Stage 2027, deck Listening Session, deck Platform ORBIT) ================= */
 const GLOSS=[
  // [id, istilah, kategori, definisi, pola teks yang otomatis bisa diketuk]
- ['pra','Persiapan','Program','Rangkaian sebelum program dimulai: Listening Session bersama 5 anchor (25 Oktober 2026), FGD (22 November 2026), dan pre-launch “Udah Berjuang, Kok Belum Naik Level?” (29 Desember 2026).',['pre-launch','Pre-launch']],
+ ['pra','Persiapan','Program','Rangkaian sebelum program dimulai: Listening Session, FGD, dan pre-launch.',['pre-launch','Pre-launch']],
  ['akademi','Upgrading Community','Program','Nama program belajarnya. Isinya 3 stage: belajar (Stage 1), Coaching (Stage 2), dan Networking (Stage 3). Di aplikasi, menu ini berisi 18 modul Stage 1.',['Upgrading Community']],
- ['s1','Stage 1 · Belajar','Program','Tahap pertama untuk semua komunitas: 18 pertemuan dalam tiga level, yaitu Mikro (Senin), Menengah (Selasa), dan Makro (Rabu). Tiap level 6 pertemuan, sebulan sekali, Januari–Juni 2027 lewat Zoom. Open room 19.00, acara 19.30–21.30 WIB.',['Stage 1']],
- ['s2','Stage 2 · Coaching','Program','Pendampingan kelompok kecil untuk komunitas yang rutin hadir di Stage 1: 3 sesi (6 Juli, 3 Agustus, 7 September 2027) untuk menggarap rencana aksi 90 hari. Syarat dan harga diputuskan 31 Maret 2027 (usulan: hadir minimal 4 dari 6 pertemuan).',['Stage 2']],
- ['s3','Stage 3 · Networking','Program','Tahap bertemu dan bekerja sama antarkomunitas: 3 sesi (20 Juli, 24 Agustus, 21 September 2027). Komunitas dari kota dan minat berbeda menyusun proyek bersama dan dikenalkan ke mitra. Syarat diputuskan 31 Maret 2027.',['Stage 3']],
- ['boot','Launching Komunitas Naik Kelas','Program','Sabtu malam, 26 Juni 2027, 19.30–21.30 WIB (open room 19.00). Hibrida: panggung di kota tuan rumah (usulan Bandung), Zoom, dan YouTube Live. Isinya rapor naik level, YCN Awards 2027, dan pembukaan Stage 2 & 3.',['Launching','Komunitas Naik Kelas']],
+ ['s1','Stage 1 · Belajar','Program','Tahap pertama untuk semua komunitas: 18 pertemuan lewat Zoom dalam tiga level, yaitu Mikro, Menengah, dan Makro. Tiap level 6 pertemuan. Tanggalnya diumumkan di menu Acara.',['Stage 1']],
+ ['s2','Stage 2 · Coaching','Program','Pendampingan kelompok kecil untuk komunitas yang rutin hadir di Stage 1: 3 sesi untuk menggarap rencana aksi 90 hari. Syarat masih usulan (hadir minimal 4 dari 6 pertemuan) dan diumumkan panitia.',['Stage 2']],
+ ['s3','Stage 3 · Networking','Program','Tahap bertemu dan bekerja sama antarkomunitas: 3 sesi. Komunitas dari kota dan minat berbeda menyusun proyek bersama dan dikenalkan ke mitra. Syaratnya diumumkan panitia.',['Stage 3']],
+ ['boot','Launching Komunitas Naik Kelas','Program','Malam puncak setelah Stage 1, bisa diikuti langsung atau lewat Zoom dan YouTube Live. Isinya rapor naik level, YCN Awards, dan pembukaan Stage 2 & 3. Tanggal dan tempatnya menyusul.',['Launching','Komunitas Naik Kelas']],
  ['cek','Asesmen','Belajar','10 pertanyaan tentang kondisi komunitasmu, skor 1–3 per pertanyaan (total 10–30). Hasilnya menentukan level dan modul awal. Diulang tiap 6 bulan.',['asesmen','Asesmen']],
  ['klaster','Level: Mikro, Menengah, Makro','Belajar','Kelompok hasil asesmen: Mikro 10–16 (merintis), Menengah 17–24 (bertumbuh), Makro 25–30 (mapan). Bila skor kemandirian finansial atau tata kelola = 1, level paling tinggi Menengah.',['Mikro','Menengah','Makro']],
  ['webinar','Pertemuan','Belajar','Satu malam belajar lewat Zoom, paling lama 2,5 jam termasuk open room: check-in 10 menit, materi inti 30, bedah kasus 20, workshop 35, umpan balik 15, lalu komitmen dan kuis 10. Satu pertemuan membahas satu modul.',[]],
@@ -1672,7 +1700,7 @@ const GIDX=Object.fromEntries(GLOSS.map(g=>[g[0],g]));
 const GPAT=GLOSS.flatMap(g=>g[4].map(x=>[x,g[0]])).sort((a,b)=>b[0].length-a[0].length);
 const GMAP=Object.fromEntries(GPAT);
 const GRE=new RegExp('(^|[^\\p{L}\\p{N}])('+GPAT.map(x=>x[0].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','u');
-const GSKIP='a,button,label,legend,textarea,input,select,option,h1,h2,h3,.eyebrow,.big,script,style,svg,.term,[data-term],.q,.opts,.msgs,.post:not(.pin) .txt,.mono,.code,.pill,#gpop,.compose,.chans,.seg,.gl-list,.mtop,.no-gloss,.ladder,.cover';
+const GSKIP='summary,a,button,label,legend,textarea,input,select,option,h1,h2,h3,.eyebrow,.big,script,style,svg,.term,[data-term],.q,.opts,.msgs,.post:not(.pin) .txt,.mono,.code,.pill,#gpop,.compose,.chans,.seg,.gl-list,.mtop,.no-gloss,.ladder,.cover';
 ORIENT[0].body+=' Komunitas baru sebaiknya mulai dari Upgrading Community level Mikro (#1–#6), lalu lanjut ke Rekaman Kelas. Kata yang bergaris titik bisa diketuk untuk melihat artinya, dan semua istilah terkumpul di Kamus istilah.';
 function glossify(root){
  if(!root)return;const seen=new Set();
@@ -1707,23 +1735,23 @@ document.addEventListener('keydown',e=>{const t=e.target&&e.target.closest&&e.ta
 document.getElementById('main').addEventListener('scroll',()=>{if(innerWidth>860)closePop()},{passive:true});
 
 function vGlosarium(v){
- v.innerHTML=head('book','n','Bantuan','Kamus istilah','Arti istilah yang sering muncul di YC Networking. Di halaman lain, kata yang bergaris titik bisa diketuk untuk melihat artinya tanpa pindah halaman.')+
+ v.innerHTML=head('book','n','Bantuan','Kamus istilah','Arti istilah yang sering muncul di YC Networking. Ketuk istilahnya untuk membaca artinya. Di halaman lain, kata yang bergaris titik juga bisa diketuk.')+
  `<label class="sr" for="glq">Cari istilah</label><input type="search" id="glq" placeholder="Cari istilah, mis. level, H+2, atau lembar kerja" value="${esc(S.gq||'')}" autocomplete="off">
  <div class="chips" role="group" aria-label="Kategori istilah"><button class="chip" data-gc="" aria-pressed="${!S.gcat}">Semua · ${GLOSS.length}</button>${GCATS.map(c=>`<button class="chip" data-gc="${esc(c)}" aria-pressed="${S.gcat===c}">${esc(c)}</button>`).join('')}</div>
  <div id="glList" class="stack gl-list" aria-live="polite"></div>
  <div class="notice small">Ada istilah yang belum ada di sini? Tanyakan di <a href="#ruang">Obrolan</a>, topik <b>Tanya Panitia</b>.</div>`;
  const draw=()=>{const q=(S.gq||'').toLowerCase().trim();
   const list=GLOSS.filter(g=>(!S.gcat||g[2]===S.gcat)&&(!q||(g[1]+' '+g[3]+' '+g[4].join(' ')).toLowerCase().includes(q)));
-  $('#glList').innerHTML=list.length?GCATS.map(c=>{const it=list.filter(g=>g[2]===c);return it.length?`<section class="stack" style="gap:10px" aria-label="${esc(c)}"><span class="eyebrow">${esc(c)}</span><div class="grid2">${it.map(g=>`<article class="card gcard" id="gl-${g[0]}"><b>${esc(g[1])}</b><p>${esc(g[3])}</p></article>`).join('')}</div></section>`:''}).join(''):`<div class="card empty"><b>Istilah tidak ditemukan</b>Coba kata lain atau pilih kategori Semua.</div>`};
+  $('#glList').innerHTML=list.length?GCATS.map(c=>{const it=list.filter(g=>g[2]===c);return it.length?`<section class="stack" style="gap:10px" aria-label="${esc(c)}"><span class="eyebrow">${esc(c)}</span><div class="glist">${it.map(g=>`<details class="gcard" id="gl-${g[0]}" ${q&&list.length<4?'open':''}><summary><b>${esc(g[1])}</b></summary><p>${esc(g[3])}</p></details>`).join('')}</div></section>`:''}).join(''):`<div class="card empty"><b>Istilah tidak ditemukan</b>Coba kata lain atau pilih kategori Semua.</div>`};
  draw();
  $('#glq').oninput=e=>{S.gq=e.target.value;draw()};
  v.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>{S.gcat=b.dataset.gc||'';render()});
- if(S.glFocus){const id=S.glFocus;S.glFocus=null;S.gcat='';setTimeout(()=>{const el=document.getElementById('gl-'+id);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}},60)}
+ if(S.glFocus){const id=S.glFocus;S.glFocus=null;S.gcat='';setTimeout(()=>{const el=document.getElementById('gl-'+id);if(el){el.open=true;el.scrollIntoView({block:'center'});el.classList.add('flash')}},60)}
 }
 
 /* ================= PANDUAN SINGKAT & MULAI DI SINI ================= */
 const TOUR=[
- ['Selamat datang di YC Networking','Satu tempat belajar dan berkenalan untuk komunitas pemuda sepanjang 2027. Panduan ini 5 langkah, kurang dari semenit. Gas!','home'],
+ ['Selamat datang di YC Networking','Satu tempat belajar dan berkenalan untuk komunitas pemuda. Panduan ini 5 langkah, kurang dari semenit. Gas!','home'],
  ['Upgrading Community: selesaikan modul, naik peringkat','Komunitas mulai dari Upgrading Community: 18 modul untuk 3 level, tiap modul punya video 2–3 menit, bacaan, lembar kerja, dan kuis. Konfirmasi paham, lulus kuis, pertemuan tercatat tuntas. Tiap langkah dapet XP buat naik peringkat 🏅','cap'],
  ['Komunitas & Acara','Cari komunitas dan kreator lain di menu Komunitas, gabung atau ikuti, lalu ajak kolaborasi. Di Acara, tekan <b>Hadir</b>; bikin acara sendiri atau ikut acara program; link Zoom dan rekamannya nyambung ke Rekaman Kelas.','kom'],
  ['Kata bergaris titik bisa diketuk','Istilah seperti <span class="term" data-term="klaster">level</span> atau <span class="term" data-term="h">H+2</span> punya arti singkat. Ketuk untuk membaca, atau buka Kamus istilah kapan saja.','book'],
@@ -1736,14 +1764,14 @@ function openTour(i){ls.set('tour',1);const [t,d,ic]=TOUR[i];
  const pv=m.querySelector('[data-tp]');if(pv)pv.onclick=()=>openTour(i-1);
 }
 function ladderHTML(){
- const nextOf=arr=>arr.map(m=>evOf(m.c)).filter(Boolean).find(e=>daysTo(e.d2||e.d)>=0);
+ const nextOf=arr=>arr.map(m=>evOf(m.c)).filter(Boolean).find(e=>daysTo(e.d)>=0);
  const st=[
-  {k:'s1',n:'Stage 1',t:'Upgrading Community',d:'18 pertemuan · Jan–Jun 2027',x:'Tiga level: Mikro (Senin), Menengah (Selasa), Makro (Rabu). Tiap level 6 pertemuan, sebulan sekali lewat Zoom, 19.30–21.30 WIB.',arr:MODULES},
-  {k:'s2',n:'Stage 2',t:'Coaching',d:'3 sesi · Jul–Sep 2027',x:'Coaching kelompok kecil per level untuk komunitas yang rutin hadir dan loyal: menggarap rencana aksi 90 hari.',arr:CLINICS},
-  {k:'s3',n:'Stage 3',t:'Networking',d:'3 sesi · Jul–Sep 2027',x:'Mempertemukan komunitas lintas kota dan minat, membentuk proyek kolaborasi, dan membuka akses ke mitra.',arr:INTI}];
- return `<section class="stack" aria-label="Tiga tahap program"><div class="row between"><div><span class="eyebrow">Perjalanan 2027</span><h2 style="margin-top:2px">3 tahap, satu per satu</h2></div><a class="btn sm" href="#acara">Semua acara ›</a></div>
- <div class="jalur">${st.map(x=>{const nx=nextOf(x.arr);return `<article class="card stack jl-${x.k}"><span class="pill p-${x.k}" style="align-self:flex-start">${x.n}</span><h3 style="margin:0">${x.t}</h3><b class="small">${x.d}</b><p class="small muted" style="margin:0">${x.x}</p>${x.k==='s1'?`<div class="row" style="gap:6px">${JALUR.map(j=>`<span class="pill p-pre">${j.e} ${j.n} · 6</span>`).join('')}</div>`:''}${nx?`<button class="btn sm" data-open="${nx.c}">Berikutnya: ${esc(fmtD(nx.d))}</button>`:'<span class="small muted">Jadwal selesai</span>'}</article>`}).join('')}</div>
- <p class="small muted" style="margin:0">Stage 2 dan Stage 3 untuk komunitas yang terpilih setelah Stage 1. Jadwal adalah usulan sampai disepakati panitia.</p></section>`;
+  {k:'s1',n:'Stage 1',t:'Upgrading Community',d:'18 pertemuan',x:'Tiga level: Mikro, Menengah, dan Makro. Tiap level 6 pertemuan lewat Zoom.',arr:MODULES},
+  {k:'s2',n:'Stage 2',t:'Coaching',d:'3 sesi',x:'Coaching kelompok kecil per level untuk komunitas yang rutin hadir dan loyal: menggarap rencana aksi 90 hari.',arr:CLINICS},
+  {k:'s3',n:'Stage 3',t:'Networking',d:'3 sesi',x:'Mempertemukan komunitas lintas kota dan minat, membentuk proyek kolaborasi, dan membuka akses ke mitra.',arr:INTI}];
+ return `<section class="stack" aria-label="Tiga tahap program"><div class="row between"><div><span class="eyebrow">Perjalanan program</span><h2 style="margin-top:2px">3 tahap, satu per satu</h2></div><a class="btn sm" href="#acara">Semua acara ›</a></div>
+ <div class="jalur">${st.map(x=>{const nx=nextOf(x.arr);return `<article class="card stack jl-${x.k}"><span class="pill p-${x.k}" style="align-self:flex-start">${x.n}</span><h3 style="margin:0">${x.t}</h3><b class="small">${x.d}</b>${infoHTML(x.x)}${x.k==='s1'?`<div class="row" style="gap:6px">${JALUR.map(j=>`<span class="pill p-pre">${j.e} ${j.n} · 6</span>`).join('')}</div>`:''}${nx?`<button class="btn sm" data-open="${nx.c}">${nx.d?'Berikutnya: '+esc(fmtD(nx.d)):SOON}</button>`:'<span class="small muted">Jadwal selesai</span>'}</article>`}).join('')}</div>
+ </section>`;
 }
 function nextLesson(c){
  if(c.id==='orientasi'){const i=ORIENT.findIndex((_,j)=>!S.prog.done['ori:'+j]);return i<0?null:{t:ORIENT[i].t,go:{ori:i}}}
@@ -2638,32 +2666,32 @@ function wirePoster(id,init){S._pst=S._pst||{};S._pst[id]=okPoster(init)?init:''
  f.onchange=async()=>{if(!f.files[0])return;try{S._pst[id]=await posterToData(f.files[0]);draw()}catch(e){f.value='';toast(String(e))}};draw()}
 const posterOf=id=>okPoster((S._pst||{})[id])?S._pst[id]:'';
 function allEvents(){
- const orbit=EVENTS.map(e=>({...e,id:e.c,src:'orbit',orgName:'Panitia YC Networking',mode:e.place==='Zoom'?'Online':'Offline',aud:e.rsvp===false?'Undangan':'Umum',tpl:e.st==='boot'?'sunset':e.st==='s2'?'teal':'orbit'}));
+ const orbit=EVENTS.map(e=>({...e,id:e.c,src:'orbit',orgName:'Panitia YC Networking',mode:/^zoom$/i.test((e.place||'').trim())?'Online':isZoom(e)?'Hybrid':'Offline',aud:e.rsvp===false?'Undangan':'Umum',tpl:e.st==='boot'?'sunset':e.st==='s2'?'teal':'orbit'}));
  const sam=SAMPLE_EV.map(e=>({...e,src:'kom',contoh:1}));
  const usr=S.cevents.map(e=>({...e,id:'u-'+e.id,doc:e.id,src:'kom'}));
- return [...orbit,...sam,...usr].sort((a,b)=>a.d.localeCompare(b.d));
+ return [...orbit,...sam,...usr].sort(urutTgl);
 }
 function wrapT(t,n){const w=t.split(' '),out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n){if(cur)out.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)out.push(cur);return out.slice(0,4)}
-function posterSVG(e){if(okPoster(e.poster))return `<img class="posterimg" src="${e.poster}" alt="Poster ${esc(e.t)}" loading="lazy">`;const [bg,ac,ink,ring]=TPL[e.tpl]||TPL.orbit,x=pd(e.d),lines=wrapT(e.t.replace(/^Pertemuan (\d+) · /,'P$1 · '),15);
- const dd=x.getDate()+(e.d2?'–'+pd(e.d2).getDate():''),mm=BULAN[x.getMonth()].toUpperCase()+' '+x.getFullYear();
+function posterSVG(e){if(okPoster(e.poster))return `<img class="posterimg" src="${e.poster}" alt="Poster ${esc(e.t)}" loading="lazy">`;const [bg,ac,ink,ring]=TPL[e.tpl]||TPL.orbit,x=e.d?pd(e.d):null,lines=wrapT(e.t.replace(/^Pertemuan (\d+) · /,'P$1 · '),15);
+ const dd=x?x.getDate():'Soon',mm=x?BULAN[x.getMonth()].toUpperCase()+' '+x.getFullYear():'COMING SOON';
  return `<svg viewBox="0 0 400 500" role="img" aria-label="Poster ${esc(e.t)}" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="${bg}"/>
  <circle cx="330" cy="90" r="150" fill="none" stroke="${ring}" stroke-width="2" opacity=".55"/><circle cx="330" cy="90" r="95" fill="none" stroke="${ring}" stroke-width="2" opacity=".55"/><circle cx="330" cy="90" r="34" fill="${ac}"/><circle cx="205" cy="62" r="9" fill="${ink}" opacity=".9"/>
  <text x="28" y="44" font-family="Carlito,Calibri,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="${ink}" opacity=".85">${esc((e.orgName||'').toUpperCase().slice(0,30))}</text>
  ${lines.map((l,i)=>`<text x="28" y="${250+i*44-(lines.length-1)*22}" font-family="Caladea,Cambria,Georgia,serif" font-size="38" font-weight="700" fill="${ink}">${esc(l)}</text>`).join('')}
- <rect x="28" y="378" width="120" height="86" rx="14" fill="${ac}"/><text x="88" y="424" text-anchor="middle" font-family="Caladea,Cambria,serif" font-size="${e.d2?30:38}" font-weight="700" fill="${bg==='#FDF0DA'?'#FFFFFF':bg}">${dd}</text><text x="88" y="450" text-anchor="middle" font-family="Carlito,Calibri,sans-serif" font-size="13" font-weight="700" fill="${bg==='#FDF0DA'?'#FFFFFF':bg}">${mm}</text>
- <text x="166" y="408" font-family="Carlito,Calibri,sans-serif" font-size="17" font-weight="700" fill="${ink}">${esc(e.mode||'')}${e.s?' · '+e.s+' WIB':''}</text><text x="166" y="434" font-family="Carlito,Calibri,sans-serif" font-size="15" fill="${ink}" opacity=".85">${esc((e.place||'').slice(0,28))}</text><text x="166" y="458" font-family="Carlito,Calibri,sans-serif" font-size="15" font-weight="700" fill="${ac}">${esc(nAud(e.aud))}${e.fee?' · '+esc(e.fee):''}</text></svg>`}
-function posterCard(e){const r=myRsvp()[e.id],past=daysTo(e.d2||e.d)<0,x=pd(e.d);
+ <rect x="28" y="378" width="120" height="86" rx="14" fill="${ac}"/><text x="88" y="424" text-anchor="middle" font-family="Caladea,Cambria,serif" font-size="${x?38:30}" font-weight="700" fill="${bg==='#FDF0DA'?'#FFFFFF':bg}">${dd}</text><text x="88" y="450" text-anchor="middle" font-family="Carlito,Calibri,sans-serif" font-size="13" font-weight="700" fill="${bg==='#FDF0DA'?'#FFFFFF':bg}">${mm}</text>
+ <text x="166" y="408" font-family="Carlito,Calibri,sans-serif" font-size="17" font-weight="700" fill="${ink}">${esc(e.mode||'')}${x&&e.s?' · '+e.s+' WIB':''}</text><text x="166" y="434" font-family="Carlito,Calibri,sans-serif" font-size="15" fill="${ink}" opacity=".85">${esc((e.place||'').slice(0,28))}</text><text x="166" y="458" font-family="Carlito,Calibri,sans-serif" font-size="15" font-weight="700" fill="${ac}">${esc(nAud(e.aud))}${e.fee?' · '+esc(e.fee):''}</text></svg>`}
+function posterCard(e){const r=myRsvp()[e.id],past=daysTo(e.d)<0,x=e.d?pd(e.d):null;
  return `<button class="pcard ${past?'past':''}" data-ev="${esc(e.id)}" aria-label="${esc(e.t)}, ${esc(fmtD(e.d))}, ${esc(e.mode||'')}, ${esc(nAud(e.aud))}"><div class="poster">${posterSVG(e)}${e.contoh?'<span class="pill p-warn ctag">Contoh</span>':''}</div>
- <div class="pmeta"><div class="row" style="gap:6px"><span class="pill ${past?'p-pre':'p-s1'}">${past?'Selesai':'Akan datang'}</span>${r==='going'?'<span class="pill p-ok">✓ Kamu hadir</span>':''}</div><b>${esc(e.t)}</b><span class="small muted">${x.getDate()} ${BULAN[x.getMonth()]} ${x.getFullYear()} · ${esc(e.mode||'')} · ${esc(nAud(e.aud))}</span><span class="small org">${esc(e.orgName||'')}</span></div></button>`}
-function openAnyEvent(id){if(evOf(id))return openEvent(id);const e=allEvents().find(x=>x.id===id);if(!e)return;const r=myRsvp()[id],past=daysTo(e.d2||e.d)<0,ids=goingIds(id);
+ <div class="pmeta"><div class="row" style="gap:6px"><span class="pill ${past?'p-pre':'p-s1'}">${past?'Selesai':x?'Akan datang':SOON}</span>${r==='going'?'<span class="pill p-ok">✓ Kamu hadir</span>':''}</div><b>${esc(e.t)}</b><span class="small muted">${x?`${x.getDate()} ${BULAN[x.getMonth()]} ${x.getFullYear()} · `:''}${esc(e.mode||'')} · ${esc(nAud(e.aud))}</span><span class="small org">${esc(e.orgName||'')}</span></div></button>`}
+function openAnyEvent(id){if(evOf(id))return openEvent(id);const e=allEvents().find(x=>x.id===id);if(!e)return;const r=myRsvp()[id],past=daysTo(e.d)<0,ids=goingIds(id);
  const L=calLinks({...e,place:e.place||e.mode});
- modal(`<div class="stack"><div class="row between"><span class="pill p-s1">${esc(e.mode)} · ${esc(e.aud)}</span><button class="btn sm" data-close>Tutup</button></div><div class="ev-modal"><div class="poster">${posterSVG(e)}</div><div class="stack" style="gap:8px">${e.contoh?'<span class="pill p-warn" style="align-self:flex-start">Acara contoh (fiktif)</span>':''}<h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${e.s?' · '+e.s+(e.e?'–'+e.e:'')+' WIB':''} · ${esc(e.place||'')}</span><span class="small">Oleh <button class="linkbtn" data-circ="${esc(e.org||'')}">${esc(e.orgName||'')}</button> · ${esc(e.fee||'Gratis')}</span><p style="margin:0">${esc(e.desc||'')}</p>
+ modal(`<div class="stack"><div class="row between"><span class="pill p-s1">${esc(e.mode)} · ${esc(e.aud)}</span><button class="btn sm" data-close>Tutup</button></div><div class="ev-modal"><div class="poster">${posterSVG(e)}</div><div class="stack" style="gap:8px">${e.contoh?'<span class="pill p-warn" style="align-self:flex-start">Acara contoh (fiktif)</span>':''}<h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${jamOf(e)} · ${esc(e.place||'')}</span><span class="small">Oleh <button class="linkbtn" data-circ="${esc(e.org||'')}">${esc(e.orgName||'')}</button> · ${esc(e.fee||'Gratis')}</span><p style="margin:0">${esc(e.desc||'')}</p>
  ${past?'<div class="notice">Acara ini sudah lewat.</div>':`<b>Kamu hadir?</b><div class="seg lg" role="group" aria-label="Kehadiran"><button class="yes" data-rs="${esc(id)}|going" aria-pressed="${r==='going'}">${ico('check')} Hadir</button><button class="no" data-rs="${esc(id)}|not" aria-pressed="${r==='not'}">Tidak hadir</button></div><div class="row"><a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a></div>`}
  <span class="small muted">${ids.length} orang hadir${/^Khusus /.test(nAud(e.aud))?' · '+nAud(e.aud)+', mohon dihormati ya':''}</span>
- ${e.doc&&(e.by===S.myId||S.canEdit||S.mode!=='live')?'<button class="btn sm" id="delEv" style="align-self:flex-start">Hapus acara</button>':''}</div></div></div>`);
+ ${e.doc&&(milikku(e.by)||isUtama())?'<button class="btn sm" id="delEv" style="align-self:flex-start">Hapus acara</button>':''}</div></div></div>`);
  document.querySelectorAll('#modal [data-rs]').forEach(b=>b.onclick=()=>{const [cc,s]=b.dataset.rs.split('|');setRsvp(cc,s).then(()=>openAnyEvent(cc))});
  document.querySelectorAll('#modal [data-circ]').forEach(b=>b.onclick=()=>{closeModal();S.ci=S.ci||{tab:'komunitas',bid:'',q:''};S.ci.open=b.dataset.circ;location.hash='circle';render()});
- const de=$('#delEv');if(de)de.onclick=async()=>{if(S.mode==='live'){try{await S.db.doc('cevents/'+e.doc).delete()}catch(x){toast('Gagal menghapus');return}}else{S.cevents=S.cevents.filter(x=>x.id!==e.doc);local.cevents=S.cevents}closeModal();render();toast('Acara dihapus')};
+ const de=$('#delEv');if(de)de.onclick=()=>yakin('Hapus acara ini?',e.t+' akan hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus acara',()=>hapusDoc('cevents',e.doc),'Acara dihapus');
 }
 function openEventForm(){const mine=allCircles().filter(c=>!c.contoh&&!c.anchor);
  modal(`<form class="stack" id="ef"><div class="row between"><h2>Bikin acara komunitas</h2><button type="button" class="btn sm" data-close>Batal</button></div>
@@ -2681,17 +2709,23 @@ function openEventForm(){const mine=allCircles().filter(c=>!c.contoh&&!c.anchor)
   const doc={t:$('#eT').value.trim(),orgName:on,org:c?c.id:'',d:$('#eD').value,s:$('#eS').value,mode:$('#eM').value,place:$('#eP').value.trim(),aud:$('#eA').value,fee:$('#eF').value.trim()||'Gratis',desc:$('#eX').value.trim(),tpl:ev.target.tpl.value,poster:posterOf('ePost'),by:S.myId||'me',at:Date.now()};
   try{await save('cevents',doc);closeModal();render();toast(doc.poster?'Acara terbit dengan postermu 🎉':'Acara terbit dengan poster otomatis 🎉')}catch(x){}};
 }
+/* acara program yang belum bertanggal: satu bagian per tahap, dibuka bila perlu */
+function soonHTML(list){if(!list.length)return '';
+ const g=[...new Set(list.map(e=>e.st))].map(st=>[st,list.filter(e=>e.st===st)]);
+ return `<section class="stack soonbox" aria-label="Coming soon"><h2>${SOON}</h2>${g.map(([st,l])=>l.length===1?`<button class="mat" data-ev="${esc(l[0].id)}"><b>${esc(l[0].t)}</b><span aria-hidden="true">›</span></button>`:`<details class="card runbox"><summary><b>${esc(STAGE[st])}</b><span class="small muted">${l.length} acara</span></summary><div class="matlist">${l.map(e=>`<button class="mat" data-ev="${esc(e.id)}"><b>${esc(e.t)}</b><span aria-hidden="true">›</span></button>`).join('')}</div></details>`).join('')}</section>`}
 function vEvent(v){
  S.ev=S.ev||{src:'all',mode:'all',aud:'all',when:'up',view:'poster'};const F=S.ev,r=myRsvp();
- let list=allEvents().filter(e=>(F.src==='all'||e.src===F.src)&&(F.mode==='all'||e.mode===F.mode)&&(F.aud==='all'||nAud(e.aud)===F.aud)&&(F.when==='up'?daysTo(e.d2||e.d)>=0:F.when==='mine'?r[e.id]==='going':daysTo(e.d2||e.d)<0));
+ let list=allEvents().filter(e=>(F.src==='all'||e.src===F.src)&&(F.mode==='all'||e.mode===F.mode)&&(F.aud==='all'||nAud(e.aud)===F.aud)&&(F.when==='up'?daysTo(e.d)>=0:F.when==='mine'?r[e.id]==='going':daysTo(e.d)<0));
  if(F.when==='past')list=list.reverse();
- const mine=allEvents().filter(e=>r[e.id]==='going'&&daysTo(e.d2||e.d)>=0);
+ const ada=list.filter(e=>e.d||F.when==='mine'),soon=list.filter(e=>!ada.includes(e));
+ const mine=allEvents().filter(e=>r[e.id]==='going'&&daysTo(e.d)>=0);
  const sel=(id,lbl,opts,val)=>`<label class="sr" for="${id}">${lbl}</label><select id="${id}" style="width:auto">${opts.map(([k,l])=>`<option value="${k}" ${val===k?'selected':''}>${l}</option>`).join('')}</select>`;
  v.innerHTML=head('agenda','r','Acara','Acara','Semua acara program plus acara dari komunitas di YC Networking. Tekan Hadir biar dapet pengingat. Khusus acara program, link Zoom dan rekamannya nyambung ke Rekaman Kelas.')+
  `<section class="card stack evme"><div class="row between"><b>🎟️ Acara kamu</b><span class="small muted">${mine.length} acara akan datang</span></div>${mine.length?`<div class="hscroll">${mine.map(e=>`<button class="evchip" data-ev="${esc(e.id)}"><b>${esc(e.t)}</b><span class="small muted">${esc(fmtD(e.d))}</span></button>`).join('')}</div>`:'<span class="small muted">Belum ada. Pilih acara di bawah lalu tekan Hadir 👇</span>'}</section>
  <div class="row between"><div class="chips" role="group" aria-label="Waktu">${[['up','Akan datang'],['mine','Yang aku hadiri'],['past','Sudah lewat']].map(([k,l])=>`<button class="chip" data-when="${k}" aria-pressed="${F.when===k}">${l}</button>`).join('')}</div><button class="btn primary" id="newEv">+ Bikin acara</button></div>
  <div class="row">${sel('fSrc','Sumber',[['all','Semua sumber'],['orbit','Program'],['kom','Dari komunitas']],F.src)}${sel('fMode','Format',[['all','Online & offline'],['Online','Online'],['Offline','Offline'],['Hybrid','Hybrid']],F.mode)}${sel('fAud','Audiens',[['all','Semua audiens'],['Umum','Umum'],['Khusus putri','Khusus putri'],['Khusus putra','Khusus putra']],F.aud)}<div class="seg" role="group" aria-label="Tampilan"><button data-view="poster" aria-pressed="${F.view==='poster'}" class="${F.view==='poster'?'yes':''}">Poster</button><button data-view="list" aria-pressed="${F.view==='list'}" class="${F.view==='list'?'yes':''}">Daftar</button></div></div>
- ${list.length?(F.view==='poster'?`<div class="pgrid">${list.map(posterCard).join('')}</div>`:`<div class="stack">${list.map(e=>e.src==='orbit'?evRow(evOf(e.id)):`<button class="card evli" data-ev="${esc(e.id)}"><span class="evd"><b>${pd(e.d).getDate()}</b><span>${BULAN[pd(e.d).getMonth()]}</span></span><span style="min-width:0"><b>${esc(e.t)}</b><span class="small muted">${esc(e.orgName)} · ${esc(e.mode)} · ${esc(e.aud)}</span></span>${e.contoh?'<span class="pill p-warn">Contoh</span>':''}</button>`).join('')}</div>`):`<div class="card empty"><b>Belum ada acara yang cocok</b>Coba ganti filter.</div>`}`;
+ ${soonHTML(soon)}
+ ${ada.length?(F.view==='poster'?`<div class="pgrid">${ada.map(posterCard).join('')}</div>`:`<div class="stack">${ada.map(e=>e.src==='orbit'?evRow(evOf(e.id)):`<button class="card evli" data-ev="${esc(e.id)}"><span class="evd"><b>${pd(e.d).getDate()}</b><span>${BULAN[pd(e.d).getMonth()]}</span></span><span style="min-width:0"><b>${esc(e.t)}</b><span class="small muted">${esc(e.orgName)} · ${esc(e.mode)} · ${esc(e.aud)}</span></span>${e.contoh?'<span class="pill p-warn">Contoh</span>':''}</button>`).join('')}</div>`):soon.length?'':`<div class="card empty"><b>Belum ada acara yang cocok</b>Coba ganti filter.</div>`}`;
  v.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>{F.when=b.dataset.when;render()});
  v.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{F.view=b.dataset.view;render()});
  [['fSrc','src'],['fMode','mode'],['fAud','aud']].forEach(([id,k])=>{$('#'+id).onchange=e=>{F[k]=e.target.value;render()}});
@@ -2722,20 +2756,21 @@ function vMateri(v){
  <div class="seg lvseg" role="tablist" aria-label="Pilih level">${JLV.map(x=>`<button role="tab" aria-selected="${cur===x.id}" data-mlv="${x.id}" style="--c1:${x.col[0]}">${x.emo} ${x.t}</button>`).join('')}</div>
  <section class="matlist" aria-label="Kumpulan materi ${L.t}">${ms.map(m=>{const T=tFindMod(m),n=T.ep.length,k=tahapEpDone(T),d=tahapDone(T);
   return `<button class="mat ${d?'done':''}" data-mat="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.emo}</span><b>${esc(MODUL[m].t)}</b>${d?'<small>Tuntas</small>':k?`<small>${k}/${n}</small>`:''}<span aria-hidden="true">›</span></button>`}).join('')}</section>
- <p class="small muted" style="margin:0">Judul materi masih sementara dan bisa berubah.</p>
- <div class="row"><button class="btn" id="matInfo">Tentang level ${L.t}</button>${myLevel()?'':'<a class="btn" href="#asesmen" id="matAsm">Belum tahu levelmu? Ikuti asesmen</a>'}</div>`;
+ ${ms.some(m=>!judulBaru(m))?'<p class="small muted" style="margin:0">Judul materi masih sementara.</p>':''}
+ <div class="row"><button class="btn" id="matInfo">Tentang level ${L.t}</button>${myLevel()?'':'<a class="btn" href="#asesmen" id="matAsm">Belum tahu levelmu? Ikuti asesmen</a>'}${isAdmin()?`<button class="btn" id="matAtur">${ico('gear')} Ubah judul</button>`:''}</div>`;
  v.querySelectorAll('[data-mlv]').forEach(b=>b.onclick=()=>{S.akLv=b.dataset.mlv;render()});
  v.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>{S.ak={t:b.dataset.mat,ep:null,quiz:false,mod:null};render();$('#main').scrollTop=0});
  $('#matInfo').onclick=()=>{S.jj={open:null,lv:cur};location.hash='jenjang'};
+ const mu=$('#matAtur');if(mu)mu.onclick=()=>{S.kl={tab:'atur',buka:'s1-'+cur};location.hash='kelola'};
  const a=$('#matAsm');if(a)a.onclick=()=>{S.asm='kom'};
 }
 /* ---------- Stage 2 dan Stage 3 ---------- */
 const STG={coaching:{n:'Stage 2',t:'Coaching',st:'s2',d:'Pendampingan kelompok kecil per level untuk menggarap rencana aksi 90 hari.',who:'Untuk komunitas yang rutin hadir di Stage 1 dan terpilih.'},
  networking:{n:'Stage 3',t:'Networking',st:'s3',d:'Mempertemukan komunitas lintas kota dan minat, membentuk proyek kolaborasi, dan membuka akses ke mitra.',who:'Untuk komunitas yang terpilih setelah Stage 1.'}};
 function vStg(v){const G2=STG[route()],ev=EVENTS.filter(e=>e.st===G2.st);
- v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">${G2.n}</span><h1>${G2.t}</h1><p>${G2.d}</p></div></header>
+ v.innerHTML=`<header class="phead"><span class="ph-ic n">${ico('cap')}</span><div><span class="eyebrow">${G2.n}</span><h1>${G2.t}</h1><p>${G2.d} ${G2.who}</p></div></header>
  <section class="matlist" aria-label="Jadwal ${G2.t}">${ev.map((e,i)=>`<button class="mat" data-open="${e.c}"><span class="mat-e" aria-hidden="true">${i+1}</span><b>${esc(e.t.split(' · ').slice(1).join(' · '))}</b><small>${esc(fmtD(e.d))}</small><span aria-hidden="true">›</span></button>`).join('')}</section>
- <p class="small muted" style="margin:0">${G2.who} Judul dan jadwal masih sementara.</p>`;
+`;
  v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEvent(b.dataset.open));
 }
 function startHTML(){
@@ -2804,6 +2839,7 @@ function switchChan(id){S.chan=id;if(S.mode==='live')subChat();render()}
 function subChat(){if(chatUnsub)chatUnsub();const ch=S.chan;chatUnsub=S.db.collection('chat/'+ch+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[ch]=docs(s);resolveNames(S.msgs[ch].map(m=>m.by));if(route()==='ruang')render()},()=>{})}
 async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,kom:S.prog.kom,by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
 function goLocal(){if(S.mode==='live')return;S.mode='local';S.myId=null;
+ if(!S.cfgDb&&S.role){S.meta=ls.get('meta',{});terapkanAtur()}
  ['posts','communities','recordings','cevents'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
  if(!S._lpInt){S._lpInt=setInterval(persistLocal,4000);addEventListener('pagehide',persistLocal);document.addEventListener('visibilitychange',persistLocal)}
  render()}
@@ -2811,10 +2847,14 @@ async function boot(){
  render();
  const fb=setTimeout(goLocal,10000);
  try{
-  if(!(window.claude&&window.claude.use)){clearTimeout(fb);goLocal();return}
+  if(!(window.claude&&window.claude.use)){clearTimeout(fb);if(location.protocol==='file:')S.role=2;goLocal();return}   // berkas di komputer sendiri = pengelola utama
   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
   clearTimeout(fb);S.user=user;
-  if(user){try{S.myId=await user.id();S.canEdit=user.canEdit()}catch(e){}}
+  if(user){try{S.role=await user.isOwner()?2:await user.canEdit()?1:0;S.myId=await user.id()}catch(e){}}
+  // tanggal, judul, dan pembicara terbaca juga oleh pengunjung yang belum bisa menyimpan
+  if(db){db.collection('eventsMeta').onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d);terapkanAtur();render()},()=>{});
+   db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{})}
+  S.cfgDb=!!db;
   if(!db||!S.myId){goLocal();return}
   S.db=db;S.mode='live';
   try{S.assets=await window.claude.use('assets')}catch(e){}
@@ -2826,14 +2866,12 @@ async function boot(){
   db.collection('communities').orderBy('at','desc').limit(200).onSnapshot(s=>{S.communities=docs(s);render()},()=>{});
   db.collection('recordings').orderBy('at','asc').limit(300).onSnapshot(s=>{S.recordings=docs(s);render()},()=>{});
   db.collection('rsvp').limit(1000).onSnapshot(s=>{S.rsvpAll=docs(s);resolveNames(S.rsvpAll.map(d=>d.id));render()},()=>{});
-  db.collection('eventsMeta').onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d)},()=>{});
-  db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{});
   db.collection('episodes').onSnapshot(s=>{S.epv={};docs(s).forEach(d=>S.epv[d.id]=d);if(route()==='akademi')render()},()=>{});
   db.collection('board').limit(500).onSnapshot(s=>{S.board=docs(s);if(route()==='profil')drawBoard()},()=>{});
   db.collection('follows').limit(1000).onSnapshot(s=>{S.follows=docs(s);render()},()=>{});
   db.collection('cevents').orderBy('at','desc').limit(200).onSnapshot(s=>{S.cevents=docs(s);render()},()=>{});
   syncBoard();
-  if(S.canEdit)db.collection('speakers').onSnapshot(s=>{S.spkAll=docs(s);if(route()==='pembicara')render()},()=>{});
+  if(S.role>=1)db.collection('speakers').onSnapshot(s=>{S.spkAll=docs(s);if(route()==='pembicara')render()},()=>{});
   subChat();resolveNames([S.myId]);render();
  }catch(e){clearTimeout(fb);goLocal()}
 }
@@ -2862,7 +2900,7 @@ const JLV=[
   fokus:'Punya wajah yang jelas, tim inti yang solid, program pertama yang rapi, dan anggota yang betah.',
   risiko:['Tidak jelas “kenapa” komunitas ini ada','Terlalu cepat ingin besar','Pendiri kelelahan karena semua dikerjakan sendiri'],
   sirah:'Bangun dulu lingkar kecil yang kokoh sebelum mengajak banyak orang.',
-  dur:'6 pertemuan · Januari–Juni 2027',dasar:'Diturunkan dari 7 Community Development Modules (Modul #4 dan #5 digabung).',
+  dur:'6 pertemuan lewat Zoom',dasar:'Diturunkan dari 7 Community Development Modules (Modul #4 dan #5 digabung).',
   teori:['FB','WEN','MC','TUC'],
   pain:[['Mempertahankan partisipasi adalah tantangan terbesar: 63,3% pengelola komunitas menyebutnya.','HB26'],['Waktu dan sumber daya paling sering jadi kendala, disusul keaktifan dan mencari pembicara serta tempat.','CODE24'],['Anak muda batal ikut karena tidak ada waktu (51,4%), kurang informasi (34,1%), dan tidak tahu cara bergabung (22,4%). Data Jepang.','ISVD'],['Di tahap awal, pengelola harus menyapa anggota satu per satu sampai aktivitas mulai datang dari anggota sendiri.','FB']],
   gain:[['Gen Z ikut karena ingin berdampak (93%), terhubung (85%), dan bertumbuh (79%). Data American Red Cross 2025.','ISVD'],['Rasa memiliki terbentuk dari batas keanggotaan yang jelas, simbol bersama, dan rasa aman.','MC'],['Target tahap ini adalah critical mass: lebih dari 50% aktivitas datang dari anggota.','FB']]},
@@ -2871,7 +2909,7 @@ const JLV=[
   fokus:'Struktur yang jalan tanpa founder, kader yang tumbuh, program berdampak, dan keuangan yang sehat.',
   risiko:['Pendiri sulit melepas (founder syndrome)','Segelintir orang memikul semua kerja','Konflik internal karena peran tidak jelas'],
   sirah:'Pasangkan yang kuat dan yang butuh supaya semua ikut bertumbuh.',
-  dur:'6 pertemuan · Januari–Juni 2027',dasar:'Diturunkan dari riset tahap establishment/growth dan masalah komunitas yang sedang membesar.',
+  dur:'6 pertemuan lewat Zoom',dasar:'Diturunkan dari riset tahap establishment/growth dan masalah komunitas yang sedang membesar.',
   teori:['FB','TUC','VFI','STV','WEN'],
   pain:[['Membesarkan komunitas jadi tantangan 45,6% pengelola, sementara 38,1% mengelolanya paruh waktu atau berbagi tugas.','HB26'],['40% pengelola paling frustrasi karena sulit menjaga jumlah anggota yang terlibat secara konsisten.','BEVY23'],['Relawan muda berhenti karena tidak ada onboarding, tidak ada umpan balik, budaya hierarkis, dan tidak dilibatkan dalam keputusan.','ISVD'],['Kekuatan di satu tahap sering jadi masalah di tahap berikutnya, misalnya pendiri yang serba bisa jadi penghambat.','STV']],
   gain:[['Acara (76,9%), saling bantu antaranggota (40,8%), dan forum diskusi (37,4%) adalah pendorong partisipasi yang paling bermakna.','HB26'],['Relawan yang mendapat penghargaan lebih kecil kemungkinannya berhenti.','BSA'],['Tahap establishment selesai ketika ±90% aktivitas digerakkan anggota, bukan pengurus inti.','FB']]},
@@ -2880,7 +2918,7 @@ const JLV=[
   fokus:'Tata kelola yang dipercaya, regenerasi pemimpin, kemandirian dana, chapter antarkota, dan dampak yang terbukti.',
   risiko:['Nyaman lalu stagnan, birokrasi lambat','Faksi atau perebutan kepemimpinan','Melenceng dari misi karena mengejar donor'],
   sirah:'Buat kesepakatan tertulis lintas kelompok dan jangkau lebih luas.',
-  dur:'6 pertemuan · Januari–Juni 2027',dasar:'Diturunkan dari riset tahap maturity/mitosis, siklus hidup organisasi nirlaba, dan collective impact.',
+  dur:'6 pertemuan lewat Zoom',dasar:'Diturunkan dari riset tahap maturity/mitosis, siklus hidup organisasi nirlaba, dan collective impact.',
   teori:['CMM','STV','FB','CI'],
   pain:[['Membuktikan nilai (ROI/dampak) masih tantangan nomor satu, dengan tim yang makin ramping dan anggaran tertekan.','CMX25'],['34,7% pengelola kekurangan sumber daya dan kapasitas, sementara satu admin kini melayani dua kali lebih banyak anggota.','HB26'],['Komunitas matang bisa stagnan: anggota yang keluar tidak tergantikan, dan konten makin bergantung pada segelintir orang.','FB'],['Kolaborasi lintas lembaga paling sering gagal di pengukuran bersama.','CI']],
   gain:[['89,1% pengelola memperkirakan komunitas makin penting dalam 12–24 bulan ke depan.','HB26'],['Organisasi yang matang menyesuaikan budaya dan struktur agar bisa bekerja sebagai jejaring.','CMM'],['Mitosis memecah komunitas besar menjadi kelompok yang lebih kecil, lalu masing-masing tumbuh dari awal dengan dukungan.','FB']]}];
@@ -3213,6 +3251,8 @@ function switcherHTML(){const s=spOf(curSp());return `<button class="spsw" id="s
 function setNav(){NAVG.length=0;
  if(curSp()==='orbit')NAVG.push(['',['beranda']],['Belajar',['akademi','kelas','pelita']],['Komunitas',['acara','jelajah','ruang']],['Kamu',['profil','asesmen']],['Bantuan',['mulai','glosarium','pembicara']]);
  else NAVG.push(['',['beranda','k']],['Komunitas',['acara','jelajah']],['Kamu',['profil','asesmen','riwayat']],['Bantuan',['mulai','glosarium']])}
+/* menu Kelola hanya untuk pengelola */
+const _setNavK=setNav;setNav=function(){_setNavK();if(isAdmin())NAVG.push(['Pengelola',['kelola']])};
 /* halaman turunan ikut menandai menu induknya */
 const NAVP={coaching:'beranda',networking:'beranda',circle:'jelajah',jenjang:'akademi',riwayat:'asesmen'};
 const _renderNav=renderNav;
@@ -3243,7 +3283,7 @@ function threadHTML(p,showSp=true){const s=spOf(p.sp)||SPX[0],likes=p.likes||[],
  return `<article class="card thread" id="t-${esc(p.id)}"><div class="av ${avCls(p.by)}">${esc(initials(p.kom||nm))}</div><div class="body">
  <div class="meta"><b style="color:var(--ink)">${esc(nm)}</b>${p.kom&&p.kom!==s.n?' · '+esc(p.kom):''} · ${esc(ago(p.at))}${showSp?` · <button class="spchip" data-gosp="${esc(s.id)}">${esc(s.emo)} ${esc(s.n)}</button>`:''}${p.space&&p.space!=='umum'&&SPACES[p.space]?` <span class="pill p-pre">${esc(SPACES[p.space])}</span>`:''}${p.contoh?' <span class="pill p-warn">Contoh</span>':''}</div>
  <p class="txt">${esc(p.text)}</p>
- <div class="tacts"><button class="tact ${liked?'on':''}" data-tlike="${esc(p.id)}" aria-pressed="${liked}">${ico('heart')} ${likes.length||''}<span class="sr"> suka</span></button><button class="tact" data-trep="${esc(p.id)}" aria-expanded="${open}">${ico('reply')} ${rp.length||''}<span class="sr"> balasan</span></button></div>
+ <div class="tacts"><button class="tact ${liked?'on':''}" data-tlike="${esc(p.id)}" aria-pressed="${liked}">${ico('heart')} ${likes.length||''}<span class="sr"> suka</span></button><button class="tact" data-trep="${esc(p.id)}" aria-expanded="${open}">${ico('reply')} ${rp.length||''}<span class="sr"> balasan</span></button>${!p.contoh&&(milikku(p.by)||isUtama())?`<button class="tact" data-delpost="${esc(p.id)}">Hapus</button>`:''}</div>
  ${open?`<div class="replies">${rp.map(r=>`<div class="rp"><span class="av sm ${avCls(r.by)}">${esc(initials(r.nm||nameOf(r.by)||'A'))}</span><div><span class="small"><b>${esc(r.nm||nameOf(r.by)||'Anggota')}</b> · ${esc(ago(r.at))}</span><p>${esc(r.text)}</p></div></div>`).join('')||'<span class="small muted">Belum ada balasan. Jadi yang pertama!</span>'}
  ${p.contoh?'<span class="small muted">Ini kabar contoh, tidak bisa dibalas.</span>':`<form class="rpf" data-rpf="${esc(p.id)}"><label class="sr" for="rp-${esc(p.id)}">Tulis balasan</label><input id="rp-${esc(p.id)}" maxlength="400" placeholder="Tulis balasan yang sopan…" required><button class="btn sm primary">Balas</button></form>`}</div>`:''}
  </div></article>`}
@@ -3283,7 +3323,7 @@ function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='b
  else if(tab==='feed'){const ps=allPosts().filter(p=>p.sp===id);body=(mem?composerHTML(id,'kc'):`<div class="notice row between"><span>Gabung untuk ikut menulis di sini.</span><button class="btn sm primary" data-join="${esc(id)}">Gabung</button></div>`)+`<div class="stack" style="gap:10px">${ps.map(p=>threadHTML(p,false)).join('')||'<div class="empty"><b>Belum ada kabar</b><span>Sapa anggota lain dengan kabar pertama.</span></div>'}</div>`}
  else if(tab==='diskusi'){const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);subSpChat(key);const ms=(S.mode==='live'?(S.msgs[key]||[]).slice().reverse():(local7.smsgs[key]||[]));
   body=`<div class="chips" role="group" aria-label="Topik diskusi">${s.ch.map(c=>`<button class="chip" data-kch="${esc(c)}" aria-pressed="${c===ch}"># ${esc(c)}</button>`).join('')}</div>
-  <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(nameOf(m.by)||'Anggota')}</b> · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p></div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
+  <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(nameOf(m.by)||'Anggota')}</b> · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p>${m.id&&(milikku(m.by)||isUtama())?`<button class="delx" data-delmsg="${esc(key)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
   ${mem?`<form class="row" id="kChat" style="flex-wrap:nowrap"><label class="sr" for="kIn">Pesan</label><input id="kIn" maxlength="500" placeholder="Pesan ke #${esc(ch)}" required style="flex:1"><button class="btn primary">Kirim</button></form>`:'<span class="small muted">Gabung untuk ikut mengobrol.</span>'}</div>`}
  else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&own&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun. Data pribadi lain tidak ditampilkan.</span></div>`}
  else if(tab==='event'){const evs=allEvents().filter(e=>e.sp===id||e.org==='sp:'+id||(s.contoh&&e.orgName===s.n));
@@ -3300,7 +3340,7 @@ function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='b
  v.querySelectorAll('[data-gosp2]').forEach(b=>b.onclick=e=>{e.preventDefault();setCur('orbit');location.hash='akademi'});
  wireComposer('kc',id);wireThreads(v);
  const kc=$('#kChat');if(kc)kc.onsubmit=async e=>{e.preventDefault();const i=$('#kIn'),t=i.value.trim();if(!t)return;i.value='';const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);
-  if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,kom:S.prog.kom,by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({text:t,by:'me',at:Date.now()});render()}};
+  if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,kom:S.prog.kom,by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({id:'L'+Date.now(),text:t,by:'me',at:Date.now()});render()}};
  const ke=$('#kEdit');if(ke)ke.onclick=()=>openSpaceForm(mySpaceList().find(x=>x.id===id));
  const kl=$('#kLeave');if(kl)kl.onclick=()=>leaveSp(id);
  const kv=$('#kEv');if(kv)kv.onclick=()=>openSpEventForm(s);
@@ -3324,11 +3364,11 @@ function openSpEventForm(s){
 /* ---------- KELAS: slide PPT + rangkuman notes per sesi ---------- */
 function metaOf(c){return S.meta[c]||{}}
 async function metaSave(c,patch){const cur={...metaOf(c)};delete cur.id;const nx={...cur,...patch,at:Date.now()};
- if(S.mode==='live'){await S.db.doc('eventsMeta/'+c).set(nx)}S.meta[c]={...nx,id:c}}
+ if(S.mode==='live')await S.db.doc('eventsMeta/'+c).set(nx);S.meta[c]={...nx,id:c};if(S.mode!=='live')ls.set('meta',S.meta);terapkanAtur()}
 function sessExtraHTML(c){const m=metaOf(c),hasS=/^(https:\/\/|\/_blob\/)/.test(m.slides||''),hasN=!!(m.notes||'').trim();
  return `<div class="sx">${hasS?`<a class="btn sm" href="${esc(m.slides)}" target="_blank" rel="noopener">${ico('slide')} Slide PPT</a>`:`<button class="btn sm" disabled title="Slide terbit bersama rekaman">${ico('slide')} Slide (menyusul)</button>`}
  ${hasN?`<button class="btn sm" data-notes="${esc(c)}">${ico('note')} Rangkuman sesi</button>`:`<button class="btn sm" disabled title="Rangkuman terbit H+2">${ico('note')} Rangkuman (H+2)</button>`}
- ${(S.canEdit||S.mode!=='live')?`<button class="btn sm ghost" data-edsn="${esc(c)}">✎ Panitia: slide & rangkuman</button>`:''}</div>`}
+ ${isAdmin()?`<button class="btn sm ghost" data-edsn="${esc(c)}">✎ Slide & rangkuman</button>`:''}</div>`}
 function wireSessExtra(v){
  v.querySelectorAll('section.sess').forEach(sec=>{if(sec.querySelector('.sx'))return;const c=(sec.getAttribute('aria-label')||'').trim();const f=sec.querySelector('footer');if(f&&c)f.insertAdjacentHTML('beforebegin',sessExtraHTML(c))});
  v.querySelectorAll('[data-notes]').forEach(b=>b.onclick=()=>openNotes(b.dataset.notes));
@@ -3617,11 +3657,11 @@ const SESS_SAMPLE={
 - Komitmen 7 hari: isi Scorecard bersama pengurus dan sepakati 3 prioritas di rapat.
 ## Tindak lanjut
 - Kuis akhir 5 soal sudah terbuka di Rekaman Kelas.
-- Sesi berikutnya: M2 · Fundraising Berlapis & Proposal Tepat Sasaran, Senin 1 Februari 2027.`},
+- Sesi berikutnya: M2 · Fundraising Berlapis & Proposal Tepat Sasaran, tanggal menyusul.`},
  FGD:{contoh:1,slides:B('a170fd908521287da8b75209d26bb078'),notesBy:'Contoh notulensi (fiktif)',
   imgs:['ddf89cd6bfb3c905b83a897c0a5a8941','0bebfcba3cc4805cfa5fb12c129e8f43','d5fc75464438ccb1e09975297945b08d','9613f10bd7b2af9dd3cd43bd43a6bb3d','0dfd2d8348b0afe1962af3520e7a3c48','e959cce978d86f824ce08fcffae33eff'].map(B),
   notes:`## Ringkasan singkat
-- Forum ini untuk mendengar suara komunitas sebelum Stage 1 dibuka Januari 2027, bukan untuk rekrutmen atau penggalangan dana.
+- Forum ini untuk mendengar suara komunitas sebelum Stage 1 dibuka, bukan untuk rekrutmen atau penggalangan dana.
 - Dua komunitas pemantik, Better Youth dan Shaf Original, berbagi awal mula, titik terberat, rahasia bertahan, dan pesan untuk komunitas baru.
 - FGD di 4 ruang (basis online, basis offline, cinta & karier, tematik) membahas tantangan, kebutuhan, kontribusi, dan ide kolaborasi.
 ## Sesi sharing: poin yang paling banyak dicatat peserta
@@ -3638,15 +3678,15 @@ const SESS_SAMPLE={
 ## Tindak lanjut
 - Laporan 4 halaman dan database komunitas: H+3.
 - Daftar ide kolaborasi dan penggeraknya: H+7.
-- Undangan kumpul komunitas Desember dan pra-daftar program 2027.`}};
+- Undangan kumpul komunitas dan pra-daftar program.`}};
 const _metaOf7=metaOf;
 metaOf=function(c){const m=_metaOf7(c);if(m.slides||(m.notes||'').trim())return m;const s=SESS_SAMPLE[c];return s?{...m,...s}:m};
-metaSave=async function(c,patch){const cur={...(S.meta[c]||{})};delete cur.id;const nx={...cur,...patch,at:Date.now()};if(S.mode==='live'){await S.db.doc('eventsMeta/'+c).set(nx)}S.meta[c]={...nx,id:c}};
+metaSave=async function(c,patch){const cur={...(S.meta[c]||{})};delete cur.id;const nx={...cur,...patch,at:Date.now()};if(S.mode==='live')await S.db.doc('eventsMeta/'+c).set(nx);S.meta[c]={...nx,id:c};if(S.mode!=='live')ls.set('meta',S.meta);terapkanAtur()};
 const hasSlides=m=>/^(https:\/\/|\/_blob\/|materi\/)/.test(m.slides||'');
 sessExtraHTML=function(c){const m=metaOf(c),hasS=hasSlides(m),hasN=!!(m.notes||'').trim(),ct=m.contoh?' <span class="pill p-warn">Contoh</span>':'';
  return `<div class="sx">${hasS?(m.imgs?`<button class="btn sm" data-slides="${esc(c)}">${ico('slide')} Slide PPT${ct}</button>`:`<a class="btn sm" href="${esc(m.slides)}" target="_blank" rel="noopener">${ico('slide')} Slide PPT</a>`):`<button class="btn sm" disabled title="Slide terbit bersama rekaman">${ico('slide')} Slide (menyusul)</button>`}
  ${hasN?`<button class="btn sm" data-notes="${esc(c)}">${ico('note')} Rangkuman sesi${ct}</button>`:`<button class="btn sm" disabled title="Rangkuman terbit H+2">${ico('note')} Rangkuman (H+2)</button>`}
- ${(S.canEdit||S.mode!=='live')?`<button class="btn sm ghost" data-edsn="${esc(c)}">✎ Panitia: slide & rangkuman</button>`:''}</div>`};
+ ${isAdmin()?`<button class="btn sm ghost" data-edsn="${esc(c)}">✎ Slide & rangkuman</button>`:''}</div>`};
 const _wireSess8=wireSessExtra;
 wireSessExtra=function(v){_wireSess8(v);v.querySelectorAll('[data-slides]').forEach(b=>b.onclick=()=>openSlides(b.dataset.slides))};
 function sessTitle(c){const s=typeof sessOf==='function'&&sessOf(c),e=evOf(c);return s?s.t:e?e.t:c}
@@ -3709,7 +3749,7 @@ function vJelajah(v){const view=S.jv,mine=mySpaceList()[0];
 }
 function jFeed(b){const tab=S.jt,j=myJoined();let posts=allPosts().filter(postVisible);if(tab==='saya')posts=posts.filter(p=>j.includes(p.sp));
  if(S.jtp)posts=posts.filter(p=>p.space===S.jtp);
- b.innerHTML=`<details class="card runbox"><summary><b>📌 Info panitia</b></summary><div class="stack" style="margin-top:12px"><p style="margin:0">Pre-launch “Udah Berjuang, Kok Belum Naik Level?” Selasa, 29 Desember 2026 lewat Zoom. Upgrading Community mulai 4 Januari 2027: 18 pertemuan, Mikro tiap Senin, Menengah Selasa, Makro Rabu, sebulan sekali, 19.30–21.30 WIB (open room 19.00). Mulai dari asesmen biar tahu levelmu.</p><p style="margin:0">Launching “Komunitas Naik Kelas” Sabtu, 26 Juni 2027 (hibrida). Setelah itu Juli–September 2027 ada Stage 2 Coaching dan Stage 3 Networking, masing-masing 3 sesi tiap Selasa. Syarat masuk masih usulan, diputuskan 31 Maret 2027.</p><span class="small muted">Jadwal adalah usulan sampai disepakati panitia.</span></div></details>
+ b.innerHTML=`<details class="card runbox"><summary><b>📌 Info panitia</b></summary><div class="stack" style="margin-top:12px"><p style="margin:0">Mulai dari asesmen untuk tahu level komunitasmu, lalu pelajari materinya di Upgrading Community. Tanggal pre-launch, pertemuan, dan launching diumumkan di menu <a href="#acara">Acara</a>.</p></div></details>
  ${composerHTML(null,'jc')}
   <div class="row between"><div class="chips" role="group" aria-label="Saring kabar">${[['semua','✨ Semua'],['saya','🏠 Komunitasku']].map(([k,l])=>`<button class="chip" data-jt="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
   <label class="small">Topik <select id="jTp"><option value="">Semua topik</option>${Object.entries(SPACES).map(([k,l])=>`<option value="${k}" ${S.jtp===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
@@ -3767,7 +3807,7 @@ vJenjang=function(v){const lv=myLevel(),rec=recStage(),wk=weakStages(),a=S.prog.
  ${lipat('🚀 Hasil yang dikejar',L.gain.map(([t,k])=>`<div class="pgi"><p>${esc(t)}</p>${srcChip(k)}</div>`).join(''))}
  ${lipat('🎯 Misi dan bukti praktik',`<section class="jpath" aria-label="6 pertemuan level ${L.t}">${items.map((s,i)=>{const c=(G().jl||{})[s.id]||[],d=stageDone(s.id),r=rec&&rec.id===s.id,pc=Math.round(c.filter(Boolean).length/s.lulus.length*100);
   return `<button class="jp ${d?'done':''} ${r?'rec':''} ${i%2?'r':'l'}" data-js="${s.id}" style="--c1:${L.col[0]}"><span class="jpn">${d?'✓':s.emo}</span><span class="jpt"><small>Pertemuan ${s.n}</small><b>${esc(s.t)}</b><i class="jpbar"><i style="width:${pc}%"></i></i><em>${d?'Praktik terbukti 🎉':r?'Mulai dari sini 👈':pc?pc+'% praktik':'Belum mulai'}</em></span></button>`}).join('')}</section>`,'jbukti')}
- ${lipat('⏱️ Jadwal dan susunan acara',`<span class="small">${esc(L.dur)}, sebulan sekali tiap ${{mikro:'Senin',menengah:'Selasa',makro:'Rabu'}[cur]}.</span><ol class="run">${JRUN.map(([t,a,d])=>`<li><span class="rt">${t}</span><div><b>${a}</b><span class="small">${d}</span></div></li>`).join('')}</ol><span class="small muted">Dilanjutkan Misi 14 hari di komunitasmu.</span>`)}
+ ${lipat('⏱️ Jadwal dan susunan acara',`<span class="small">${esc(L.dur)}. ${(ds=>ds.length?'Tanggal: '+ds.map(e=>esc(fmtD(e.d))).join('; ')+'.':'Tanggal: '+SOON+'.')(EVENTS.filter(e=>e.st==='s1'&&e.d&&sessOf(e.c).j===L.t))}</span><ol class="run">${JRUN.map(([t,a,d])=>`<li><span class="rt">${t}</span><div><b>${a}</b><span class="small">${d}</span></div></li>`).join('')}</ol><span class="small muted">Dilanjutkan Misi 14 hari di komunitasmu.</span>`)}
  ${lipat('📈 Cara naik level',`<ol class="small" style="margin:0;padding-left:20px"><li>Isi asesmen untuk tahu levelmu.</li><li>Ikuti 6 pertemuan berurutan.</li><li>Kerjakan Misi 14 hari sampai ada hasilnya.</li><li>Centang bukti praktik kalau sudah benar-benar jalan (+${XPR.stage} XP).</li><li>Ulangi asesmen tiap 6 bulan. Area yang lemah boleh dipelajari dari level lain.</li></ol>`)}
  ${lipat('📚 Sumber riset dan teori',`<div class="teori">${L.teori.map(srcChip).join('')}</div><div class="row">${JPDF.url?`<a class="btn sm" href="${esc(JPDF.url)}" target="_blank" rel="noopener">${ico('book')} PDF kurikulum lengkap</a>`:''}<button class="btn sm" id="jSrc">Semua sumber</button></div>`)}`;
  $('#jMat').onclick=()=>{S.akLv=cur;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'};
@@ -4416,7 +4456,7 @@ function capMode(on){CAP_ON=on;document.body.classList.toggle('nocap',on);let w=
  document.addEventListener('click',e=>{if(CAP_ON&&e.target.closest&&e.target.closest('#capShield'))capShield(false)});})();
 /* ---------- tampilan kelas ---------- */
 function akarRing(p,sz){return ring(p,sz,'#F2A93B')}
-function vAkar(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&S.canEdit;
+function vAkar(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&isAdmin();
  const ep=cur&&cur.ep[0],vid=cur&&epDone(ep.id),qp=cur&&quizPassed(cur);
  v.innerHTML=`<header class="phead"><span class="ph-ic o">🪴</span><div><span class="eyebrow">Kelas dasar pengurus</span><h1>Kelas Fondasi</h1><p>Kelas dasar nilai dan karakter untuk pengurus. 100 materi berurutan; kurikulum lengkapnya terbuka setelah kamu menuntaskan semuanya.</p></div></header>
  <section class="aknow"><div class="jnow-r">${akarRing(dn/100,96)}<span>${dn}<small>/100</small></span></div><div style="flex:1;min-width:0">
@@ -4431,7 +4471,7 @@ function vAkar(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
   ${dn?`<div class="card list">${AKAR.filter(tahapDone).slice().reverse().slice(0,S.akAll?100:8).map(T=>{const q=g.quiz[T.id]||{};return `<button class="lesson" data-akr="${T.id}"><span class="th done">${ico('check')}</span><span style="min-width:0"><b>Materi ${T.n} · ${esc(T.t)}</b><span class="small muted">${esc(T.tag)} · kuis terbaik ${q.best??'–'}/5${g.akn[T.n]?' · ada catatan':''}</span></span><span class="small muted">Ulang ›</span></button>`}).join('')}</div>${dn>8&&!S.akAll?'<button class="btn sm" id="akMore" style="align-self:flex-start">Tampilkan semua</button>':''}`
   :'<div class="empty"><b>Belum ada materi yang tuntas</b><span>Mulai dari Materi 1. Pelan-pelan saja, yang penting berurutan dan konsisten.</span></div>'}</section>
  ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)} <span class="muted">(${esc(T.ref)})</span></li>`).join('')}</ol></details>`).join('')}</section>`:''}
- ${S.canEdit&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau panitia':'👁 Pratinjau kurikulum (khusus panitia)'}</button>`:''}`;
+ ${isAdmin()&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`:''}`;
  const play=$('#akPlay');if(play)play.onclick=()=>{S.ak={t:cur.id,ep:0,quiz:false,mod:null};location.hash='akademi';render()};
  const qz=$('#akQuiz');if(qz)qz.onclick=()=>{S.ak={t:cur.id,ep:null,quiz:true,mod:null};location.hash='akademi';render()};
  const nt=$('#akNote');if(nt)nt.oninput=()=>{clearTimeout(S._akT);S._akT=setTimeout(()=>{g.akn[cur.n]=nt.value;saveProg();const s=$('#aknS');if(s)s.textContent='Tersimpan'},500)};
@@ -4567,7 +4607,7 @@ AKAR.forEach((T,i)=>{const [rf,am]=AKAR_X[i],e=T.ep[0],kw=e.poin;
 const PL_NAME='Fondasi',PL_EMO='🪔';
 const plUnitOpen=k=>{const T=AKAR[k*10];return !!T&&tahapOpen(T)};
 /* tampilan kelas: mirip halaman Modul Orbit (progres + peta unit + kartu materi) */
-vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&S.canEdit;
+vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&isAdmin();
  const card=T=>{const d=tahapDone(T),o=tahapOpen(T),q=g.quiz[T.id]||{};
   if(!o&&!prev)return `<button class="cdm pl-lock" data-pm="${T.id}" aria-disabled="true" aria-label="Materi ${T.n}, terkunci"><b>Materi ${T.n}</b><span>🔒 Terkunci</span><em>Terbuka setelah Materi ${T.n-1} tuntas</em></button>`;
   return `<button class="cdm ${d?'done':o?'pl-now':''}" data-pm="${T.id}"><b>Materi ${T.n}${d?' · ✓':o?' · sekarang':''}</b><span>${esc(T.t)}</span><em>${d?'Kuis terbaik '+(q.best??'–')+'/5'+(g.akn[T.n]?' · ✍️ ada catatan':''):'🎬 video · 📖 bacaan · 📝 kuis'}</em></button>`};
@@ -4583,7 +4623,7 @@ vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
   ${op?`<div class="cdmap">${ms.map(card).join('')}</div>`:`<span class="small muted">Terbuka setelah Unit ${k} tuntas. Nama unit dan materinya disembunyikan agar alur berpikirnya tetap berurutan.</span>`}</section>`}).join('')}</section>
  <section class="card stack akrule"><b>Aturan kelas</b><ul class="small" style="margin:0"><li>Materi dibuka satu per satu dan tidak bisa dilompati. Materi yang sudah tuntas bisa diulang kapan saja.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi, membuka alat tangkap layar, atau mencetak, layar berubah gelap. Ketuk layar untuk kembali. Catat dengan tangan atau ketik di catatan pribadi.</li><li>Materi dan rujukannya ditinjau pengajar. Bila ada yang belum jelas, tanyakan kepada pengajar.</li></ul></section>
  ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small pl-cur">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)}<br><span class="muted">Kata kunci: ${T.kw.map(esc).join(' · ')}</span><br><span class="muted">Refleksi: ${esc(T.rf)}</span><br><span class="muted">Praktik: ${esc(T.am)}</span><br><span class="muted">Rujukan: ${esc(T.ref)}</span></li>`).join('')}</ol></details>`).join('')}</section>`:''}
- ${S.canEdit&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau panitia':'👁 Pratinjau kurikulum (khusus panitia)'}</button>`:''}`;
+ ${isAdmin()&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`:''}`;
  v.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const T=akarOf(b.dataset.pm);if(!T)return;if(!tahapOpen(T)&&!prev){toast('Materi '+T.n+' masih terkunci. Tuntaskan Materi '+(T.n-1)+' dulu ya 🔒');return}
   S.ak={t:T.id,ep:null,quiz:false,mod:null};location.hash='akademi';render();const m=$('#main');if(m)m.scrollTop=0});
  const pv=$('#akPrev');if(pv)pv.onclick=()=>{S.akPrev=!S.akPrev;render()}};
@@ -4591,7 +4631,7 @@ vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.a
 const _akx14=akademiExtra;
 akademiExtra=function(v){const T=tFind((S.ak||{}).t);
  if(!(T&&T.lv==='akar')){_akx14(v);const p=v.querySelector('.akpromo');if(p){p.setAttribute('href','#pelita');const i=p.querySelector('.akp-i');if(i)i.textContent=PL_EMO}return}
- if(!tahapOpen(T)&&!(S.akPrev&&S.canEdit)){S.ak={t:null};location.hash='pelita';return}
+ if(!tahapOpen(T)&&!(S.akPrev&&isAdmin())){S.ak={t:null};location.hash='pelita';return}
  _akx(v);const g=G();g.akn=g.akn||{};g.akr=g.akr||{};g.aka=g.aka||{};
  const om=$('#openMod');if(om)om.remove();
  v.querySelectorAll('button').forEach(b=>{if(/Lihat semua modul/.test(b.textContent)){b.textContent='Kembali ke Kelas Fondasi';b.onclick=()=>{S.ak={t:null};location.hash='pelita'}}});
@@ -5353,6 +5393,124 @@ vEpisode=function(v){
 /* daftar materi tampil apa adanya, tanpa promo dan alur tambahan */
 const _akxDaftar=akademiExtra;
 akademiExtra=function(v){if(!v.querySelector('.matlist'))_akxDaftar(v)};
+
+/* ================= INFO: penjelasan disembunyikan, dibuka bila perlu ================= */
+function infoHTML(t){return `<details class="inf"><summary>Info</summary><p>${t}</p></details>`}
+function lipatInfo(v){const p=v.querySelector('.phead p');if(!p||v.querySelector('.infob'))return;const k=location.hash||'#beranda',on=S.infoBuka===k;
+ p.hidden=!on;p.id='ph-info';p.insertAdjacentHTML('beforebegin',`<button class="infob" aria-expanded="${on}" aria-controls="ph-info">Info</button>`);
+ v.querySelector('.infob').onclick=e=>{p.hidden=!p.hidden;S.infoBuka=p.hidden?null:k;e.currentTarget.setAttribute('aria-expanded',!p.hidden)}}
+
+/* ================= KELOLA: tanggal dan judul acara, judul materi ================= */
+/* Isi pengelola tersimpan di eventsMeta/{kode}: tgl, mulai, selesai, tempat, judul (acara), materi (judul materi).
+   Yang kosong kembali ke bawaan; tanggal kosong berarti "Coming soon". */
+const CD18=[...CD_LV.mikro,...CD_LV.menengah,...CD_LV.makro];
+const BAWAAN={ev:Object.fromEntries(EVENTS.map(e=>[e.c,{...e}])),
+ ses:Object.fromEntries([...MODULES,...CLINICS,...INTI].map(m=>[m.c,m.t]))};
+const TJ=MODULES.map((m,i)=>({T:tFindMod(CD18[i]),J:JST[i],M:MODUL[CD18[i]]}));
+TJ.forEach(x=>{x.ep=x.T.ep.map(e=>[e.t,e.hook]);x.why=x.T.why});
+const judulBaru=cd=>!!(S.meta['M'+(CD18.indexOf(cd)+1)]||{}).materi;
+const tglOk=t=>/^\d{4}-\d{2}-\d{2}$/.test(t||'')&&!isNaN(pd(t));
+const jamOk=t=>/^\d{2}:\d{2}$/.test(t||'');
+const teksOk=(t,n)=>typeof t==='string'?t.trim().slice(0,n):'';
+const jam=(isi,awal)=>isi==='-'?'':jamOk(isi)?isi:awal;   // '-' = sengaja dikosongkan
+function terapkanAtur(){
+ EVENTS.forEach(e=>{const b=BAWAAN.ev[e.c],m=S.meta[e.c]||{},j=teksOk(m.judul,120),ses=sessOf(e.c),mt=teksOk(m.materi,120);
+  e.d=tglOk(m.tgl)?m.tgl:b.d;e.s=jam(m.mulai,b.s);e.e=jam(m.selesai,b.e);e.place=teksOk(m.tempat,80)||b.place;
+  e.t=b.t;if(j)e.t=e.st==='s1'?'Pertemuan '+ses.pk+' · '+ses.j+' · '+j:e.st==='s2'?'Coaching '+e.c+' · '+j:e.st==='s3'?'Networking '+e.c+' · '+j:j;
+  if(!ses)return;ses.d=e.d;
+  if(e.st!=='s1'){ses.t=j||BAWAAN.ses[e.c];return}
+  const i=MODULES.indexOf(ses),x=TJ[i],lama=BAWAAN.ses[e.c],t=mt||lama,kc=y=>y.charAt(0).toLowerCase()+y.slice(1),ganti=y=>String(y||'').split(lama).join(t).split(kc(lama)).join(kc(t));
+  ses.t=t;x.T.t=t;x.J.t=t;x.M.t=t;x.T.why=ganti(x.why);x.T.ep.forEach((p,k)=>{p.t=ganti(x.ep[k][0]);p.hook=ganti(x.ep[k][1])})});
+ EVENTS.sort(urutTgl)}
+const pesanGagal=x=>x&&x.code==='permission_denied'?'Akun ini tidak punya izin untuk itu':'Gagal menyimpan, coba lagi';
+/* konfirmasi sebelum menghapus atau mengatur ulang */
+function yakin(judul,isi,tombol,fn,selesai){
+ modal(`<div class="stack"><h2>${esc(judul)}</h2><p style="margin:0">${esc(isi)}</p><div class="row between"><button class="btn" data-close>Batal</button><button class="btn bahaya" id="ykOk">${esc(tombol)}</button></div></div>`);
+ $('#ykOk').onclick=async e=>{e.currentTarget.disabled=true;try{await fn()}catch(x){closeModal();toast(pesanGagal(x));render();return}closeModal();render();toast(selesai)}}
+async function hapusDoc(coll,id){
+ if(S.mode==='live'){await S.db.doc(coll+'/'+id).delete();return}
+ const buang=a=>(a||[]).filter(x=>x.id!==id);
+ if(coll.startsWith('chat/')){const ch=coll.split('/')[1];if(S.msgs[ch])S.msgs[ch]=local.msgs[ch]=buang(S.msgs[ch]);if(local7.smsgs[ch])local7.smsgs[ch]=buang(local7.smsgs[ch])}
+ else if(coll==='speakers')S.spkAll=buang(S.spkAll);
+ else{S[coll]=buang(S[coll]);local[coll]=S[coll];if(coll==='posts')local7.sposts=buang(local7.sposts)}
+ persistLocal()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-delmsg],[data-delpost]');if(!b)return;
+ if(b.dataset.delpost)yakin('Hapus kabar ini?','Kabar dan balasannya hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus kabar',()=>hapusDoc('posts',b.dataset.delpost),'Kabar dihapus');
+ else{const [ch,id]=b.dataset.delmsg.split('|');yakin('Hapus pesan ini?','Pesan hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus pesan',()=>hapusDoc('chat/'+ch+'/msgs',id),'Pesan dihapus')}});
+
+function openAtur(c){const e=evOf(c),m=S.meta[c]||{},ses=sessOf(c),s1=e&&e.st==='s1';if(!e||!isAdmin())return;
+ const jd=teksOk(m.judul,120)||(s1?ses.jd:ses?BAWAAN.ses[c]:BAWAAN.ev[c].t);
+ modal(`<form class="stack" id="atF"><div class="row between"><h2>${esc(s1?`Pertemuan ${ses.pk} · ${ses.j}`:STAGE[e.st])}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label>Tanggal<input type="date" id="atD" min="2025-01-01" max="2100-12-31" value="${esc(e.d)}"></label>
+ <span class="small muted">Kosongkan kalau belum mau dirilis. Peserta melihat “${SOON}”.</span>
+ <div class="grid2"><label>Jam mulai (WIB)<input type="time" id="atS" value="${esc(e.s||'')}"></label><label>Jam selesai<input type="time" id="atE" value="${esc(e.e||'')}"></label></div>
+ <label>Judul acara<input type="text" id="atJ" required maxlength="120" value="${esc(jd)}"></label>
+ ${s1?`<label>Judul materi<input type="text" id="atM" required maxlength="120" value="${esc(ses.t)}"></label>`:''}
+ <label>Tempat<input type="text" id="atP" maxlength="80" value="${esc(e.place)}"></label>
+ <label>Tautan Zoom<input type="url" id="atZ" value="${esc(m.zoom||'')}" placeholder="https://us06web.zoom.us/j/…"></label>
+ <span id="atX" class="pill p-warn" role="alert" hidden></span>
+ <button class="btn primary">Simpan</button></form>`);
+ $('#atF').onsubmit=async ev=>{ev.preventDefault();const v=id=>$(id)?$(id).value.trim():'',b=BAWAAN.ev[c],salah=t=>{const x=$('#atX');x.hidden=false;x.textContent=t};
+  const z=v('#atZ'),d=v('#atD');
+  if(!v('#atJ')||(s1&&!v('#atM')))return salah('Judul tidak boleh kosong.');
+  if(d&&!tglOk(d))return salah('Tanggal belum lengkap.');
+  if(v('#atE')&&v('#atS')&&v('#atE')<=v('#atS'))return salah('Jam selesai harus setelah jam mulai.');
+  if(z&&!/^https:\/\/([a-z0-9-]+\.)*zoom\.(us|com)\//i.test(z))return salah('Gunakan tautan dari zoom.us.');
+  const jB=s1?ses.jd:ses?BAWAAN.ses[c]:b.t,p={tgl:d,mulai:v('#atS')||'-',selesai:v('#atE')||'-',tempat:v('#atP')===b.place?'':v('#atP'),judul:v('#atJ')===jB?'':v('#atJ'),zoom:z};
+  if(s1)p.materi=v('#atM')===BAWAAN.ses[c]?'':v('#atM');
+  ev.submitter&&(ev.submitter.disabled=true);
+  try{await metaSave(c,p)}catch(x){ev.submitter&&(ev.submitter.disabled=false);salah(pesanGagal(x));return}
+  closeModal();render();toast(d?'Tersimpan. Tanggalnya sudah tampil ke peserta.':'Tersimpan. Peserta melihat “'+SOON+'”.')}}
+
+const KLG=[['pre','Pre-launch',e=>e.c==='PRE'],...JLV.map(L=>['s1-'+L.id,'Stage 1 · '+L.t,e=>e.st==='s1'&&sessOf(e.c).j===L.t]),['boot','Launching',e=>e.st==='boot'],['s2','Stage 2 · Coaching',e=>e.st==='s2'],['s3','Stage 3 · Networking',e=>e.st==='s3']];
+function vKelola(v){
+ const K=S.kl=S.kl||{tab:'atur',buka:''};
+ if(!isAdmin()){v.innerHTML=head('gear','n','Pengelola','Kelola','')+'<div class="card empty"><b>Halaman ini khusus pengelola</b>Minta pengelola utama mengundangmu sebagai admin.</div>';return}
+ if(K.tab==='hapus'&&!isUtama())K.tab='atur';
+ const tabs=[['atur','Tanggal & judul'],...(isUtama()?[['hapus','Hapus & reset']]:[]),['akun','Akun']];
+ v.innerHTML=head('gear','n',PERAN[peran()],'Kelola','Tempat pengelola mengisi tanggal acara dan mengubah judul. Perubahan langsung tampil di semua halaman.')+
+ `<div class="seg" role="tablist" aria-label="Bagian Kelola">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${K.tab===k}" data-klt="${k}">${l}</button>`).join('')}</div><div class="stack" id="klB"></div>`;
+ v.querySelectorAll('[data-klt]').forEach(b=>b.onclick=()=>{K.tab=b.dataset.klt;render()});
+ ({atur:klAtur,hapus:klHapus,akun:klAkun})[K.tab]($('#klB'));
+ v.querySelectorAll('details[data-klg]').forEach(d=>d.ontoggle=()=>{if(d.open)K.buka=d.dataset.klg;else if(K.buka===d.dataset.klg)K.buka=''});
+}
+function klAtur(b){
+ b.innerHTML=KLG.map(([k,l,f])=>{const ev=EVENTS.filter(f).sort((x,y)=>x.o-y.o),n=ev.filter(e=>e.d).length;
+  return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('');
+ b.querySelectorAll('[data-atur]').forEach(x=>x.onclick=()=>openAtur(x.dataset.atur))}
+/* hanya pengelola utama */
+async function resetMeta(kunci){for(const c of Object.keys(S.meta)){if(kunci.some(k=>S.meta[c][k]))await metaSave(c,Object.fromEntries(kunci.map(k=>[k,''])))}}
+async function resetHadir(){if(S.mode==='live'){for(const d of S.rsvpAll)await S.db.doc('rsvp/'+d.id).delete()}else{local.rsvp.e={};persistLocal()}}
+async function hapusSpace(by,id){if(S.mode!=='live'){local7.spaces=local7.spaces.filter(x=>x.id!==id);ls.set('v7spaces',local7.spaces);return}
+ if(by===S.myId)return saveMySpaces(mySpaceList().filter(x=>x.id!==id));
+ const d=S.spaces.find(x=>x.id===by);if(d)await S.db.doc('spaces/'+by).set({list:(d.list||[]).filter(x=>x.id!==id),at:Date.now()})}
+function klHapus(b){
+ const pt=(t,n=70)=>{t=String(t||'');return t.length>n?t.slice(0,n)+'…':t},nm=x=>nameOf(x)||'Anggota';
+ const G2=[
+  ['kabar','Kabar',allPosts().filter(p=>!p.contoh).map(p=>[pt(p.text),nm(p.by)+' · '+ago(p.at),()=>hapusDoc('posts',p.id)])],
+  ['acara','Acara dari komunitas',S.cevents.map(e=>[e.t,(e.orgName||'')+' · '+fmtD(e.d),()=>hapusDoc('cevents',e.id)])],
+  ['kom','Komunitas dan kreator',[...userSpaces().map(x=>[x.n,'Komunitas · '+nm(x.by),()=>hapusSpace(x.by,x.id)]),...S.communities.map(x=>[x.name,(x.type==='kreator'?'Kreator':'Komunitas')+' · '+nm(x.by),()=>hapusDoc('communities',x.id)])]],
+  ['rekaman','Rekaman kelas',S.recordings.map(x=>[x.title,x.session,()=>hapusDoc('recordings',x.id)])],
+  ['bicara','Pembicara',(S.spkAll||[]).map(x=>[x.name,x.session,async()=>{if(S.mode==='live')await S.db.doc('speakersPublic/'+x.id).delete();await hapusDoc('speakers',x.id)}])]];
+ const aksi={};
+ b.innerHTML=G2.map(([k,l,it])=>`<details class="card runbox" data-klg="h-${k}" ${S.kl.buka==='h-'+k?'open':''}><summary><b>${l}</b><span class="small muted">${it.length}</span></summary><div class="lip">${it.map((x,i)=>{aksi[k+i]=x;return `<div class="kl-row"><span><b>${esc(x[0])}</b><span class="small muted">${esc(x[1])}</span></span><button class="btn sm bahaya" data-hp="${k+i}" aria-label="Hapus ${esc(x[0])}">Hapus</button></div>`}).join('')||'<p class="small muted">Belum ada isinya.</p>'}</div></details>`).join('')+
+ `<section class="card stack"><h2>Reset</h2>
+  <div class="kl-row"><span><b>Semua tanggal</b><span class="small muted">Kembali jadi ${SOON}</span></span><button class="btn sm bahaya" id="rsT">Reset</button></div>
+  <div class="kl-row"><span><b>Semua judul</b><span class="small muted">Kembali ke judul awal</span></span><button class="btn sm bahaya" id="rsJ">Reset</button></div>
+  <div class="kl-row"><span><b>Daftar hadir</b><span class="small muted">Kosongkan pilihan Hadir semua orang</span></span><button class="btn sm bahaya" id="rsH">Reset</button></div></section>`;
+ b.querySelectorAll('[data-hp]').forEach(x=>x.onclick=()=>{const a=aksi[x.dataset.hp];yakin('Hapus “'+pt(a[0],50)+'”?','Data ini hilang untuk semua orang dan tidak bisa dikembalikan.','Hapus',a[2],'Sudah dihapus')});
+ $('#rsT').onclick=()=>yakin('Reset semua tanggal?','Semua acara YC Networking kembali jadi '+SOON+'. Tanggal yang sudah diisi hilang.','Reset tanggal',()=>resetMeta(['tgl','mulai','selesai']),'Semua tanggal kembali jadi '+SOON);
+ $('#rsJ').onclick=()=>yakin('Reset semua judul?','Judul acara dan materi kembali ke judul awal.','Reset judul',()=>resetMeta(['judul','materi']),'Semua judul kembali ke awal');
+ $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
+function klAkun(b){const A=[
+  [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
+ b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
+ b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}
+const _renderK=render;
+render=function(){_renderK();const v=$('#view');lipatInfo(v);
+ if(S.lihat!=null){const mt=v.querySelector(':scope>.mtop');mt.insertAdjacentHTML('afterend',`<div class="notice lihatbar"><span>Tampilan sebagai <b>${PERAN[S.lihat]}</b></span><button class="btn sm" id="lihatX">Kembali ke akunku</button></div>`);$('#lihatX').onclick=()=>{S.lihat=null;render()}}};
 
 window.addEventListener('hashchange',()=>{closePop();closeModal();render();$('#main').scrollTop=0;const v=$('#view');if(v)v.focus({preventScroll:true})});
 boot();
