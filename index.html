@@ -814,9 +814,10 @@ a.card:hover,button.card:hover,.ccard:not([style*="default"]):hover{border-color
 .date.soon b{font-size:1.05rem}
 .kl-row{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}
 .kl-row:last-child{border-bottom:0}.kl-row>span:first-child{flex:1;min-width:0}.kl-row b{display:block;overflow-wrap:anywhere}button.kl-row{cursor:pointer}
-.kl-row .btn{flex:none}
+.kl-row .btn,.kl-row>.spav{flex:none!important}
 .btn.bahaya{background:var(--red-soft,#FBE4DD);color:var(--red-text);border-color:currentColor}
 .delx{border:0;background:none;color:var(--red-text);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:4px 0;min-height:28px}
+.lihatbar.demo{flex-wrap:nowrap!important}.lihatbar.demo .small{display:block}.lihatbar.demo .btn{flex:none}
 .lihatbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .runbox summary::after{content:'▾';margin-left:auto}.runbox[open] summary::after{content:'▴'}
 .run{list-style:none;margin:12px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -1221,7 +1222,13 @@ const hn=d=>d===0?'Hari ini':d===1?'Besok':'H-'+d;
 function ago(ts){if(!ts)return'';const s=(Date.now()-ts)/1000;if(s<60)return'baru saja';if(s<3600)return Math.floor(s/60)+' mnt';if(s<86400)return Math.floor(s/3600)+' jam';const x=new Date(ts);return x.getDate()+' '+BULAN[x.getMonth()]}
 const initials=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function avCls(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return ['','g','k'][Math.abs(h)%3]}
-const ls={get(k,d){try{const v=localStorage.getItem('ycn:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ycn:'+k,JSON.stringify(v))}catch(e){}}};
+/* Pratinjau per akun (demo/): window.YCN_DEMO = {role, isi}. Tanpa itu, semua baris DEMO di bawah tidak berpengaruh. */
+const DEMO=window.YCN_DEMO||null,LSK='ycn:'+(DEMO?'demo'+DEMO.role+':':'');
+const ls={get(k,d){let v=null;try{v=localStorage.getItem(LSK+k)}catch(e){}
+  try{if(v)return JSON.parse(v)}catch(e){return d}
+  return DEMO&&k in DEMO.isi?JSON.parse(JSON.stringify(DEMO.isi[k])):d},
+ set(k,v){if(ls.beku)return;try{localStorage.setItem(LSK+k,JSON.stringify(v))}catch(e){}}};
+function ulangContoh(){ls.beku=true;try{Object.keys(localStorage).filter(k=>k.startsWith(LSK)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
 const toSec=t=>{const p=String(t||'').trim().split(':').map(Number);if(p.some(isNaN)||!p.length)return 0;return p.reduce((a,b)=>a*60+b,0)};
 const fmtSec=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const sessOf=c=>[...MODULES,...CLINICS,...INTI].find(x=>x.c===c);
@@ -1263,7 +1270,7 @@ const peran=()=>S.lihat==null?S.role:Math.min(S.role,S.lihat);
 const isAdmin=()=>peran()>=1,isUtama=()=>peran()>=2;
 const milikku=by=>S.mode==='live'?by===S.myId:by==='me';
 const local=Object.assign({posts:[],communities:[],recordings:[],msgs:{},rsvp:{e:{}},follows:[],cevents:[],materi:[]},ls.get('local',{}));
-function persistLocal(){if(S.mode!=='live')ls.set('local',local)}
+function persistLocal(){if(S.mode==='live')return;ls.set('local',local);if(DEMO)ls.set('spk',S.spkAll)}
 const A11Y=Object.assign({fs:16,hc:0,sp:0,rm:0,th:'auto'},ls.get('a11y',{}));
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
 /* 'auto' ikut setelan perangkat; 'light'/'dark' mengunci pilihan pengguna */
@@ -1279,7 +1286,7 @@ mqDark.addEventListener('change',()=>{if(A11Y.th!=='light'&&A11Y.th!=='dark')app
 /* ================= SHELL ================= */
 function route(){let h=(location.hash||'').slice(1);if(h==='komunitas'||(h==='circle'&&!(S.ci&&S.ci.open)))h='jelajah';return ROUTES.some(r=>r[0]===h)?h:'beranda'}
 function myRsvp(){if(S.mode!=='live')return local.rsvp.e;const d=S.rsvpAll.find(x=>x.id===S.myId);return (d&&d.e)||{}}
-function goingIds(c){const all=S.mode==='live'?S.rsvpAll:[{id:'me',e:local.rsvp.e}];return all.filter(d=>d.e&&d.e[c]==='going').map(d=>d.id)}
+function goingIds(c){const all=S.mode==='live'?S.rsvpAll:[{id:'me',e:local.rsvp.e},...(local.hadir||[])];return all.filter(d=>d.e&&d.e[c]==='going').map(d=>d.id)}
 function upcomingGoing(days){const r=myRsvp();return EVENTS.filter(e=>r[e.c]==='going'&&daysTo(e.d)>=0&&daysTo(e.d)<=days)}
 const NAVG=[['',['beranda']],['Belajar',['akademi','kelas']],['Jejaring',['acara','circle','ruang']],['Kamu',['profil','asesmen']],['Info',['pembicara','glosarium','mulai']]];
 const AUD_LAMA={'Akhwat only':'Khusus putri','Ikhwan only':'Khusus putra','Ikhwan Only':'Khusus putra','Akhwat Only':'Khusus putri'};
@@ -2900,11 +2907,12 @@ function switchChan(id){S.chan=id;if(S.mode==='live')subChat();render()}
 function subChat(){if(chatUnsub)chatUnsub();const ch=S.chan;chatUnsub=S.db.collection('chat/'+ch+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[ch]=docs(s);resolveNames(S.msgs[ch].map(m=>m.by));if(route()==='ruang')render()},()=>{})}
 async function sendMsg(){const i=$('#chatIn'),t=i.value.trim();if(!t){toast('Tulis pesannya dulu ya ✍️');i.focus();return}i.value='';try{await save('chat/'+S.chan+'/msgs',{text:t,kom:S.prog.kom,by:S.myId||'me',at:Date.now()});if(S.mode!=='live')render();const n=$('#chatIn');if(n)n.focus()}catch(e){i.value=t}}
 function goLocal(){if(S.mode==='live')return;S.mode='local';S.myId=null;
- if(!S.cfgDb&&S.role){S.meta=ls.get('meta',{});S.materi=local.materi;terapkanAtur()}
+ if(!DEMO&&!S.cfgDb&&S.role){S.meta=ls.get('meta',{});S.materi=local.materi;terapkanAtur()}
  ['posts','communities','recordings','cevents'].forEach(k=>{if(local[k]&&local[k].length)S[k]=local[k]});S.msgs=Object.assign(S.msgs||{},local.msgs);
  if(!S._lpInt){S._lpInt=setInterval(persistLocal,4000);addEventListener('pagehide',persistLocal);document.addEventListener('visibilitychange',persistLocal)}
  render()}
 async function boot(){
+ if(DEMO){S.role=DEMO.role;S.names={...DEMO.nama};S.spkAll=ls.get('spk',null);S.spkPub=(S.spkAll||[]).filter(x=>x.status==='umum');S.materi=local.materi;S.meta=ls.get('meta',{});terapkanAtur();goLocal();return}
  render();
  const fb=setTimeout(goLocal,10000);
  try{
@@ -3255,7 +3263,7 @@ const SAMPLE_POSTS=[
  {id:'sp3',sp:'muda-digital',by:'x-av2',nm:'Dimas (contoh)',kom:'Muda Digital',text:'Hasil asesmen kami: Menengah 19/30. Paling lemah di kemandirian finansial. Ada komunitas yang mau sharing soal unit usaha? 💡',at:Date.now()-50*3600e3,likes:['a','b'],replies:[],contoh:1}];
 const local7={spaces:ls.get('v7spaces',[]),joined:ls.get('v7joined',['orbit']),sposts:[],smsgs:{}};
 Object.assign(S,{spaces:[],memAll:[],kt:'feed',kch:'umum',jt:'semua',asm:'ring',jj:{open:null},rv:null,rvf:'all',fbAll:[]});
-function userSpaces(){if(S.mode==='live')return S.spaces.flatMap(d=>(d.list||[]).map(x=>({...x,by:d.id})));return local7.spaces.map(x=>({...x,by:'me'}))}
+function userSpaces(){if(S.mode==='live')return S.spaces.flatMap(d=>(d.list||[]).map(x=>({...x,by:d.id})));return local7.spaces.map(x=>({...x,by:x.by||'me'}))}
 function allSpaces(){return [...SPX,...userSpaces()]}
 function spOf(id){return allSpaces().find(s=>s.id===id)}
 function myJoined(){if(S.mode==='live'){const d=S.memAll.find(x=>x.id===S.myId);return ['orbit',...((d&&d.sp)||[]).filter(x=>x!=='orbit')]}return local7.joined}
@@ -3268,11 +3276,19 @@ async function setJoined(list){list=[...new Set(list.filter(x=>x!=='orbit'))];
  if(S.mode==='live'){try{await S.db.doc('members/'+S.myId).set({sp:list,at:Date.now()})}catch(e){toast('Belum bisa bergabung. Minta panitia memberi akses “bisa berinteraksi”.');return false}}else{local7.joined=['orbit',...list];ls.set('v7joined',local7.joined)}return true}
 async function joinSp(id){if(await setJoined([...myJoined(),id])){toast('Kamu bergabung dengan '+(spOf(id)||{}).n);render()}}
 async function leaveSp(id){if(await setJoined(myJoined().filter(x=>x!==id))){if(curSp()===id)ls.set('cur','orbit');toast('Kamu keluar dari komunitas');render()}}
-async function saveMySpaces(list){if(S.mode==='live'){try{await S.db.doc('spaces/'+S.myId).set({list,at:Date.now()})}catch(e){toast('Gagal menyimpan komunitas');throw e}}else{local7.spaces=list;ls.set('v7spaces',list)}}
+async function saveMySpaces(list){if(S.mode==='live'){try{await S.db.doc('spaces/'+S.myId).set({list,at:Date.now()})}catch(e){toast('Gagal menyimpan komunitas');throw e}}else{local7.spaces=[...local7.spaces.filter(x=>x.by&&x.by!=='me'),...list];ls.set('v7spaces',local7.spaces)}}
 const mySpaceList=()=>userSpaces().filter(isOwnerSp).map(({by,...x})=>x);
+/* Admin dan pengelola utama bisa mengatur semua komunitas; perubahan tetap disimpan di daftar milik pemiliknya. */
+const bisaAtur=s=>!!s&&!s.contoh&&!s.official&&(isOwnerSp(s)||isAdmin());
+const bisaHapus=s=>isOwnerSp(s)||(bisaAtur(s)&&isUtama());
+const daftarSp=by=>userSpaces().filter(x=>x.by===by).map(({by,...x})=>x);
+function ruangSp(id){const s=userSpaces().find(x=>x.id===id);return bisaAtur(s)?daftarSp(s.by):[]}
+async function simpanSp(id,list){const s=userSpaces().find(x=>x.id===id);if(!s||isOwnerSp(s))return saveMySpaces(list);
+ if(S.mode==='live'){try{await S.db.doc('spaces/'+s.by).set({list,at:Date.now()})}catch(e){toast('Gagal menyimpan komunitas');throw e}return}
+ local7.spaces=[...local7.spaces.filter(x=>(x.by||'me')!==s.by),...list.map(x=>({...x,by:s.by}))];ls.set('v7spaces',local7.spaces)}
 const SPCOL=['#141A3F','#3A4590','#0A7D79','#2E7D4F','#C94424','#6C3FA0','#A8361B','#086B68'];
 function spAv(s,sz){return `<span class="spav" style="--c:${esc(s.col||'#3A4590')};${sz?`width:${sz}px;height:${sz}px;font-size:${sz*.5}px`:''}" aria-hidden="true">${esc(s.emo||'👥')}</span>`}
-function openSpaceForm(edit,nama){const s=edit||{n:nama||'',emo:'🌟',col:SPCOL[1],cat:'',d:'',pub:1,ch:['umum','diskusi','pengumuman']};
+function openSpaceForm(edit,nama){const milik=!edit||mySpaceList().some(x=>x.id===edit.id),s=edit||{n:nama||'',emo:'🌟',col:SPCOL[1],cat:'',d:'',pub:1,ch:['umum','diskusi','pengumuman']};
  modal(`<form class="stack" id="spf"><div class="row between"><h2>${edit?'Atur komunitas':'Tambah komunitas'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
  ${edit?'':'<p class="muted small" style="margin:0">Cukup sekali daftar. Komunitasmu langsung punya profil, kabar, diskusi, acara, dan ruang belajar sendiri. Yang wajib hanya nama, sisanya bisa dilengkapi nanti.</p>'}
  <label>Nama komunitas<input type="text" id="spN" required maxlength="40" value="${esc(s.n)}" placeholder="mis. Rumah Baca Senja"></label>
@@ -3289,18 +3305,19 @@ function openSpaceForm(edit,nama){const s=edit||{n:nama||'',emo:'🌟',col:SPCOL
  <label>Topik diskusi (pisahkan dengan koma)<input type="text" id="spH" value="${esc((s.ch||[]).join(', '))}"></label>
  <fieldset class="q"><legend>Siapa yang bisa melihat kabar?</legend><div class="opts col"><label><input type="radio" name="spV" value="1" ${s.pub?'checked':''}>Publik: kabar ikut tampil di menu Komunitas</label><label><input type="radio" name="spV" value="0" ${s.pub?'':'checked'}>Khusus anggota: kabar hanya di ruang komunitas</label></div></fieldset>
  <span class="small muted">Jangan menaruh data pribadi anggota (nomor HP, alamat) di kabar atau deskripsi.</span>
- <div class="row between">${edit?'<button type="button" class="btn sm" id="spDel">Hapus ruang</button>':'<span></span>'}<button class="btn primary">${edit?'Simpan':'Daftarkan'}</button></div></form>`);
+ <div class="row between">${edit&&(milik||isUtama())?'<button type="button" class="btn sm" id="spDel">Hapus ruang</button>':'<span></span>'}<button class="btn primary">${edit?'Simpan':'Daftarkan'}</button></div></form>`);
  wirePoster('spPost',s.poster);wireBid();
  $('#spf').onsubmit=async e=>{e.preventDefault();const n=$('#spN').value.trim();if(!n)return;
   if(allSpaces().some(x=>x.id!==(edit||{}).id&&nmKey(x.n)===nmKey(n))){toast('“'+n+'” sudah terdaftar. Cari di menu Komunitas lalu tekan Gabung');$('#spN').focus();return}
   const id=edit?edit.id:(n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'kom')+'-'+Math.random().toString(36).slice(2,6);
   const ch=$('#spH').value.split(',').map(x=>x.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'')).filter(Boolean).slice(0,8);
-  const item={...(edit?mySpaceList().find(x=>x.id===id):{}),id,n,emo:$('#spE').value.trim()||'👥',col:(document.querySelector('[name=spCol]:checked')||{}).value||SPCOL[1],cat:$('#spC').value.trim(),bid:readBid(),basis:$('#spB').value,since:$('#spS').value,size:$('#spZ').value,kuat:komaList('#spKu'),butuh:komaList('#spBu'),logo:(S._logoTmp!=null?S._logoTmp:(s.logo||'')),poster:posterOf('spPost'),kota:$('#spK').value.trim(),prov:$('#spPv').value.trim(),d:$('#spD').value.trim(),ch:ch.length?ch:['umum'],pub:document.querySelector('[name=spV]:checked').value==='1',at:edit?edit.at:Date.now()};
-  const list=mySpaceList().filter(x=>x.id!==id);list.push(item);
-  try{await saveMySpaces(list)}catch(x){return}
+  const semua=edit?ruangSp(id):mySpaceList(),item={...(semua.find(x=>x.id===id)||{}),id,n,emo:$('#spE').value.trim()||'👥',col:(document.querySelector('[name=spCol]:checked')||{}).value||SPCOL[1],cat:$('#spC').value.trim(),bid:readBid(),basis:$('#spB').value,since:$('#spS').value,size:$('#spZ').value,kuat:komaList('#spKu'),butuh:komaList('#spBu'),logo:(S._logoTmp!=null?S._logoTmp:(s.logo||'')),poster:posterOf('spPost'),kota:$('#spK').value.trim(),prov:$('#spPv').value.trim(),d:$('#spD').value.trim(),ch:ch.length?ch:['umum'],pub:document.querySelector('[name=spV]:checked').value==='1',at:edit?edit.at:Date.now()};
+  const list=edit?semua.map(x=>x.id===id?item:x):[...semua,item];
+  try{await (edit?simpanSp(id,list):saveMySpaces(list))}catch(x){return}
+  if(!milik){closeModal();render();toast('Komunitas diperbarui');return}
   if(!edit)await setJoined([...myJoined(),id]);if(!S.prog.kom||(edit&&nmKey(S.prog.kom)===nmKey(edit.n))){S.prog.kom=n;saveProg()}
   closeModal();toast(edit?'Komunitas diperbarui':n+' sudah terdaftar 🎉');if(!edit)S.newSp=id;setCur(id)};
- const dl=$('#spDel');if(dl)dl.onclick=async()=>{dl.textContent='Yakin hapus? Ketuk lagi';dl.onclick=async()=>{await saveMySpaces(mySpaceList().filter(x=>x.id!==edit.id));await setJoined(myJoined().filter(x=>x!==edit.id));closeModal();ls.set('cur','orbit');location.hash='jelajah';render();toast('Ruang komunitas dihapus')}};
+ const dl=$('#spDel');if(dl)dl.onclick=async()=>{dl.textContent='Yakin hapus? Ketuk lagi';dl.onclick=async()=>{if(!milik){const s=userSpaces().find(x=>x.id===edit.id);try{if(s)await hapusSpace(s.by,s.id)}catch(x){toast('Gagal menghapus');return}closeModal();if(route()==='k')location.hash='jelajah';render();toast('Komunitas dihapus');return}await saveMySpaces(mySpaceList().filter(x=>x.id!==edit.id));await setJoined(myJoined().filter(x=>x!==edit.id));closeModal();ls.set('cur','orbit');location.hash='jelajah';render();toast('Ruang komunitas dihapus')}};
 }
 function switcherHTML(){const s=spOf(curSp());return `<button class="spsw" id="spSwBtn" aria-label="Komunitas aktif: ${esc(s.n)}. Ganti komunitas">${spAv(s,28)}<span><small>Komunitas aktif</small><b>${esc(s.n)}</b></span>${ico('swap')}</button>`}
 
@@ -3373,22 +3390,22 @@ function spChatId(sp,ch){return 'sp--'+sp+'--'+ch}
 function subSpChat(key){if(S.mode!=='live'||spChatKey===key)return;if(spChatUnsub)spChatUnsub();spChatKey=key;
  spChatUnsub=S.db.collection('chat/'+key+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[key]=docs(s);resolveNames(S.msgs[key].map(m=>m.by));if(route()==='k')render()},()=>{})}
 function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='beranda';return vBeranda(v)}
- const mem=isMember(id),own=isOwnerSp(s),tab=S.kt,n=spMembers(id)||[];
+ const mem=isMember(id),own=bisaAtur(s),tab=S.kt,n=spMembers(id)||[];
  const tabs=[['feed','Kabar'],['diskusi','Diskusi'],['event','Acara'],['materi','Belajar'],['cek','Asesmen'],['asesmen','Survei & kuis'],['feedback','Masukan'],['anggota','Anggota'],['tentang','Tentang']];
  let body='';
- if(!mem&&!s.pub&&tab!=='tentang')body=`<div class="empty"><b>Komunitas khusus anggota</b><span>Gabung dulu untuk melihat kabar dan diskusinya.</span><button class="btn primary" data-join="${esc(id)}">Gabung</button></div>`;
+ if(!mem&&!own&&!s.pub&&tab!=='tentang')body=`<div class="empty"><b>Komunitas khusus anggota</b><span>Gabung dulu untuk melihat kabar dan diskusinya.</span><button class="btn primary" data-join="${esc(id)}">Gabung</button></div>`;
  else if(tab==='feed'){const ps=allPosts().filter(p=>p.sp===id);body=(mem?composerHTML(id,'kc'):`<div class="notice row between"><span>Gabung untuk ikut menulis di sini.</span><button class="btn sm primary" data-join="${esc(id)}">Gabung</button></div>`)+`<div class="stack" style="gap:10px">${ps.map(p=>threadHTML(p,false)).join('')||'<div class="empty"><b>Belum ada kabar</b><span>Sapa anggota lain dengan kabar pertama.</span></div>'}</div>`}
  else if(tab==='diskusi'){const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);subSpChat(key);const ms=(S.mode==='live'?(S.msgs[key]||[]).slice().reverse():(local7.smsgs[key]||[]));
   body=`<div class="chips" role="group" aria-label="Topik diskusi">${s.ch.map(c=>`<button class="chip" data-kch="${esc(c)}" aria-pressed="${c===ch}"># ${esc(c)}</button>`).join('')}</div>
   <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(nameOf(m.by)||'Anggota')}</b> · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p>${m.id&&(milikku(m.by)||isUtama())?`<button class="delx" data-delmsg="${esc(key)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
   ${mem?`<form class="row" id="kChat" style="flex-wrap:nowrap"><label class="sr" for="kIn">Pesan</label><input id="kIn" maxlength="500" placeholder="Pesan ke #${esc(ch)}" required style="flex:1"><button class="btn primary">Kirim</button></form>`:'<span class="small muted">Gabung untuk ikut mengobrol.</span>'}</div>`}
- else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&own&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun. Data pribadi lain tidak ditampilkan.</span></div>`}
+ else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&isOwnerSp(s)&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun. Data pribadi lain tidak ditampilkan.</span></div>`}
  else if(tab==='event'){const evs=allEvents().filter(e=>e.sp===id||e.org==='sp:'+id||(s.contoh&&e.orgName===s.n));
   body=`${mem?`<button class="btn primary" id="kEv" style="align-self:flex-start">${ico('plus')} Bikin acara komunitas</button>`:''}<div class="pgrid">${evs.map(posterCard).join('')||'<div class="empty"><b>Belum ada acara</b><span>Acara komunitas ini akan tampil di sini dan di menu Acara.</span></div>'}</div>`}
  else if(tab==='materi')body=srbBelajarHTML(s,own,mem);
  else if(['cek','asesmen','feedback'].includes(tab))body=spExtraHTML(tab,s,own,mem);
  else body=`<div class="card stack">${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}<p style="margin:0">${esc(s.d||'Belum ada deskripsi.')}</p><span class="small muted">${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'} · topik ${s.ch.map(c=>'#'+esc(c)).join(' ')}</span>${s.contoh?'<span class="pill p-warn" style="align-self:flex-start">Ruang contoh (fiktif)</span>':''}
-  <div class="row">${own?'<button class="btn" id="kEdit">Atur komunitas</button>':''}${mem&&!own&&!s.official?`<button class="btn" id="kLeave">Keluar dari komunitas</button>`:''}${!mem?`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`:''}</div></div>`;
+  <div class="row">${own?'<button class="btn" id="kEdit">Atur komunitas</button>':''}${mem&&!isOwnerSp(s)&&!s.official?`<button class="btn" id="kLeave">Keluar dari komunitas</button>`:''}${!mem?`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`:''}</div></div>`;
  v.innerHTML=`<section class="spbanner" style="--c:${esc(s.col)}">${spAv(s,64)}<div style="min-width:0"><span class="eyebrow" style="color:#F2A93B">${s.contoh?'Contoh komunitas':'Komunitas di YC Networking'}</span><h1>${esc(s.n)}</h1><span class="small" style="color:#E3E6F5">${s.lv?JLV.find(l=>l.id===s.lv).emo+' '+JLV.find(l=>l.id===s.lv).t+' · ':''}${esc(s.kota||'')}${s.kota?' · ':''}${esc(s.cat||'Komunitas')} · ${n.length} anggota · ${s.pub?'Publik':'Khusus anggota'}</span></div>${mem?'<span class="pill p-ok">Anggota</span>':`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`}</section>
  <div class="chips sptabs" role="tablist" aria-label="Bagian komunitas">${tabs.map(([k,l])=>`<button class="chip" role="tab" data-kt="${k}" aria-selected="${tab===k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>${body}`;
  v.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kt=b.dataset.kt;render()});
@@ -3398,13 +3415,13 @@ function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='b
  wireComposer('kc',id);wireThreads(v);
  const kc=$('#kChat');if(kc)kc.onsubmit=async e=>{e.preventDefault();const i=$('#kIn'),t=i.value.trim();if(!t)return;i.value='';const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);
   if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,kom:S.prog.kom,by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({id:'L'+Date.now(),text:t,by:'me',at:Date.now()});render()}};
- const ke=$('#kEdit');if(ke)ke.onclick=()=>openSpaceForm(mySpaceList().find(x=>x.id===id));
+ const ke=$('#kEdit');if(ke)ke.onclick=()=>openSpaceForm(ruangSp(id).find(x=>x.id===id));
  const kl=$('#kLeave');if(kl)kl.onclick=()=>leaveSp(id);
  const kv=$('#kEv');if(kv)kv.onclick=()=>openSpEventForm(s);
  v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));
- const km=$('#kMat');if(km)km.onsubmit=async e=>{e.preventDefault();const it=mySpaceList().find(x=>x.id===id);const u=$('#mU').value.trim();if(u&&!/^https:\/\//.test(u)){toast('Tautan harus diawali https://');return}
-  it.mat=[...(it.mat||[]),{t:$('#mT').value.trim(),url:u,note:$('#mN').value.trim()}];await saveMySpaces(mySpaceList().map(x=>x.id===id?it:x));toast('Materi ditambahkan');render()};
- v.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=async()=>{const it=mySpaceList().find(x=>x.id===id);it.mat=(it.mat||[]).filter((_,i)=>i!==+b.dataset.mdel);await saveMySpaces(mySpaceList().map(x=>x.id===id?it:x));render()});
+ const km=$('#kMat');if(km)km.onsubmit=async e=>{e.preventDefault();const it=ruangSp(id).find(x=>x.id===id);const u=$('#mU').value.trim();if(u&&!/^https:\/\//.test(u)){toast('Tautan harus diawali https://');return}
+  it.mat=[...(it.mat||[]),{t:$('#mT').value.trim(),url:u,note:$('#mN').value.trim()}];await simpanSp(id,ruangSp(id).map(x=>x.id===id?it:x));toast('Materi ditambahkan');render()};
+ v.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=async()=>{const it=ruangSp(id).find(x=>x.id===id);it.mat=(it.mat||[]).filter((_,i)=>i!==+b.dataset.mdel);await simpanSp(id,ruangSp(id).map(x=>x.id===id?it:x));render()});
  const mm=$('#kMsgs');if(mm)mm.scrollTop=mm.scrollHeight;
  wireSpExtra(v,tab,s,own,mem);wireBelajar(v,s,own,mem,tab);
 }
@@ -4227,7 +4244,7 @@ function spdAll(){if(S.mode==='live')return (S.spd||[]);return [{id:'me',sp:ls.g
 function mySpd(){if(S.mode==='live'){const d=(S.spd||[]).find(x=>x.id===S.myId);return JSON.parse(JSON.stringify((d&&d.sp)||{}))}return ls.get('v13spd',{})}
 async function saveMySpd(sp){if(S.mode==='live'){try{await S.db.doc('spaceData/'+S.myId).set({sp,at:Date.now()})}catch(e){toast('Gagal menyimpan. Minta panitia memberi akses “bisa berinteraksi”.');throw e}}else ls.set('v13spd',sp)}
 function spResp(id){return spdAll().map(d=>({uid:d.id,r:(d.sp||{})[id]})).filter(x=>x.r)}
-async function saveSpace(id,fn){const list=mySpaceList(),it=list.find(x=>x.id===id);if(!it)return;fn(it);await saveMySpaces(list.map(x=>x.id===id?it:x))}
+async function saveSpace(id,fn){const list=ruangSp(id),it=list.find(x=>x.id===id);if(!it)return;fn(it);await simpanSp(id,list.map(x=>x.id===id?it:x))}
 /* ---------- template asesmen ---------- */
 const ASM_TPL={
  engage:{t:'Keaktifan anggota',d:'Seberapa terlibat kamu di komunitas ini? Jawab jujur, skala 1 (sangat tidak setuju) sampai 5 (sangat setuju).',type:'skala',qs:['Aku merasa jadi bagian dari komunitas ini','Aku tahu cara ikut berkontribusi','Pendapatku didengar pengurus','Kegiatan komunitas bermanfaat buatku','Aku mau mengajak teman bergabung'].map(q=>({q}))},
@@ -4250,7 +4267,7 @@ function spExtraHTML(tab,s,own,mem){
   return `<section class="stack"><div class="row between"><div><h2>Survei & kuis</h2><span class="small muted">${own?'Buat survei atau kuis sendiri untuk anggotamu.':'Survei dan kuis dari pengurus komunitas ini.'}</span></div>${own?`<button class="btn primary" id="asNew">${ico('plus')} Buat survei atau kuis</button>`:''}</div>
   ${list.length?`<div class="stack" style="gap:8px">${list.map(a=>{const r=spResp(s.id).filter(x=>x.r.ans&&x.r.ans[a.id]),me=mine[a.id];
    return `<article class="card asi"><div style="min-width:0;flex:1"><span class="eyebrow">${a.type==='kuis'?'📝 Kuis':'📊 Survei skala 1–5'} · ${a.qs.length} soal${a.open===false?' · ditutup':''}</span><h3>${esc(a.t)}</h3>${a.d?`<span class="small muted">${esc(a.d)}</span>`:''}${own?`<span class="small"><b>${r.length}</b> responden</span>`:''}</div>
-    <div class="row" style="gap:6px">${mem&&a.open!==false?`<button class="btn sm ${me?'':'primary'}" data-asdo="${a.id}">${me?'Kerjakan ulang':'Kerjakan'}</button>`:''}${me?`<span class="pill p-ok">${a.type==='kuis'?me.sc+'/'+a.qs.length:'Terkirim'}</span>`:''}${own?`<button class="btn sm" data-asres="${a.id}">Hasil</button><button class="btn sm" data-astg="${a.id}">${a.open===false?'Buka':'Tutup'}</button><button class="btn sm" data-asdel="${a.id}">Hapus</button>`:''}</div></article>`}).join('')}</div>`
+    <div class="row" style="gap:6px">${mem&&a.open!==false?`<button class="btn sm ${me?'':'primary'}" data-asdo="${a.id}">${me?'Kerjakan ulang':'Kerjakan'}</button>`:''}${me?`<span class="pill p-ok">${a.type==='kuis'?me.sc+'/'+a.qs.length:'Terkirim'}</span>`:''}${own?`<button class="btn sm" data-asres="${a.id}">Hasil</button><button class="btn sm" data-astg="${a.id}">${a.open===false?'Buka':'Tutup'}</button>${bisaHapus(s)?`<button class="btn sm" data-asdel="${a.id}">Hapus</button>`:''}`:''}</div></article>`}).join('')}</div>`
   :`<div class="empty"><b>Belum ada survei atau kuis</b><span>${own?'Mulai dari template: keaktifan anggota, kepuasan acara, atau kuis materi.':'Nanti survei atau kuis dari pengurus muncul di sini.'}</span></div>`}</section>`}
  if(tab==='feedback'){const r=spResp(s.id).flatMap(x=>(x.r.fb||[])),mine=((mySpd()[s.id]||{}).fb||[]);
   const avg=k=>r.length?(r.reduce((a,b)=>a+(+b[k]||0),0)/r.length).toFixed(1):'–',topics=['Umum',...allEvents().filter(e=>e.sp===s.id||e.org==='sp:'+s.id).map(e=>'Acara: '+e.t),...(s.mat||[]).map(m=>'Materi: '+m.t)];
@@ -4975,7 +4992,7 @@ const srbDone=()=>SERAMBI.filter(tahapDone).length;
    (ritme pertemuan ditentukan komunitas, bukan dikunci satu per satu seperti Kelas Fondasi). */
 function srbCfg(s){const c=(s&&s.srb)||{},cfg=s&&(s.official||s.contoh)?24:4;return {on:c.on==null?1:(c.on?1:0),cur:Math.max(1,Math.min(24,c.cur||cfg))}}
 function srbOpen(s,T){return srbCfg(s).on&&T.n<=srbCfg(s).cur}
-async function srbSet(id,patch){const list=mySpaceList(),it=list.find(x=>x.id===id);if(!it)return;it.srb={...srbCfg(it),...patch};await saveMySpaces(list.map(x=>x.id===id?it:x))}
+async function srbSet(id,patch){const list=ruangSp(id),it=list.find(x=>x.id===id);if(!it)return;it.srb={...srbCfg(it),...patch};await simpanSp(id,list.map(x=>x.id===id?it:x))}
 function srbMine(){const s=spOf(curSp());return s&&s.id!=='orbit'?s:null}
 function srbNext(s){return SERAMBI.find(T=>srbOpen(s,T)&&!tahapDone(T))||null}
 
@@ -4985,7 +5002,7 @@ function vSerambi(v){const s=srbMine();
   v.innerHTML=`<header class="phead"><span class="ph-ic o">${SRB_EMO}</span><div><span class="eyebrow">Kelas komunitas</span><h1>${SRB_NAME}</h1><p>Kelas 24 sesi ini dibuka dari ruang komunitas dan dibahas bersama anggotanya.</p></div></header>
   <div class="empty"><b>${pilih.length?'Mau belajar bersama komunitas mana?':'Gabung ke satu komunitas dulu'}</b><span>${pilih.length?'Pilih komunitasmu untuk membuka kelasnya.':'Setelah bergabung, kelas ini muncul di tab Belajar komunitas itu.'}</span><div class="row">${pilih.length?pilih.map(x=>`<button class="btn primary" data-srb="${esc(x.id)}">${esc(x.n)}</button>`).join(''):'<a class="btn primary" href="#jelajah">Cari komunitas</a>'}</div></div>`;
   v.querySelectorAll('[data-srb]').forEach(b=>b.onclick=()=>{ls.set('cur',b.dataset.srb);location.hash='serambi';render()});return}
- const cfg=srbCfg(s),own=isOwnerSp(s),mem=isMember(s.id),dn=srbDone(),cur=srbNext(s),g=G();g.srn=g.srn||{};
+ const cfg=srbCfg(s),own=bisaAtur(s),mem=isMember(s.id),dn=srbDone(),cur=srbNext(s),g=G();g.srn=g.srn||{};
  if(!mem){v.innerHTML=`<header class="phead"><span class="ph-ic o">${SRB_EMO}</span><div><span class="eyebrow">Kelas komunitas</span><h1>${SRB_NAME}</h1><p>24 sesi nilai dan kebersamaan untuk kelompok belajar ${esc(s.n)}.</p></div></header>
   <div class="empty"><b>Khusus anggota komunitas</b><span>Gabung dulu dengan ${esc(s.n)} untuk mengikuti kelas ini bersama anggota lain.</span><button class="btn primary" id="sbJoin">Gabung ${esc(s.n)}</button></div>`;
   $('#sbJoin').onclick=()=>joinSp(s.id);return}
@@ -5005,7 +5022,7 @@ function vSerambi(v){const s=srbMine();
   <li><b>Simak materi dan kerjakan kuisnya</b> sebelum pertemuan, supaya waktu bertemu dipakai berdiskusi.</li>
   <li><b>Bahas bahan diskusi bersama.</b> Tiap sesi punya tiga pertanyaan yang diarahkan ke kondisi nyata komunitas ini.</li>
   <li><b>Sepakati satu praktik bersama</b> di akhir pertemuan, lalu cek pekan berikutnya.</li></ol></details>
- ${own?`<section class="card stack srb-adm"><div class="row between"><b>⚙️ Pengaturan pengajar</b><span class="small muted">Hanya kamu sebagai pemilik yang melihat bagian ini</span></div>
+ ${own?`<section class="card stack srb-adm"><div class="row between"><b>⚙️ Pengaturan pengajar</b><span class="small muted">Hanya pengurus yang melihat bagian ini</span></div>
   <div class="row between"><span class="small">Sesi yang sudah dibuka untuk anggota</span><b class="mono">${cfg.cur} / 24</b></div>
   <div class="prog"><i style="width:${cfg.cur/24*100}%"></i></div>
   <div class="row" style="gap:8px">${cfg.cur<24?`<button class="btn sm primary" id="sbOpen">Buka sesi ${cfg.cur+1} ›</button>`:'<span class="small muted">Semua sesi sudah dibuka.</span>'}${cfg.cur>1?`<button class="btn sm" id="sbClose">Tutup sesi ${cfg.cur}</button>`:''}<button class="btn sm ghost" id="sbOff">Nonaktifkan kelas</button></div>
@@ -5049,7 +5066,7 @@ function srbBelajarHTML(s,own,mem){const cfg=srbCfg(s),dn=srbDone(),cur=srbNext(
     ${it.note?`<p class="small" style="margin:2px 0 0">${esc(it.note)}</p>`:''}
     ${(it.poin||[]).length?`<ul class="small kurp">${it.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
     ${/^https:\/\//.test(it.url||'')?`<a class="small" href="${esc(it.url)}" target="_blank" rel="noopener">Buka materi ↗</a>`:''}
-    <div class="row" style="gap:6px;margin-top:6px">${mem?`<button class="btn sm ${d?'':'primary'}" data-kmd="${esc(it.id)}">${d?'✓ Selesai · batalkan':'Tandai selesai'}</button>`:''}<button class="btn sm" data-fmo="${esc(it.id)}">💬 Diskusi${(typeof fmCount==='function'&&fmCount(s.id,it.id))?' ('+fmCount(s.id,it.id)+')':''}</button>${own?`<button class="btn sm ghost" data-kedit="${esc(it.id)}">✎ Ubah</button><button class="btn sm ghost" data-kup="${esc(it.id)}">↑</button><button class="btn sm ghost" data-kdn="${esc(it.id)}">↓</button><button class="btn sm ghost" data-kdel="${esc(it.id)}">Hapus</button>`:''}</div></div></div>`}).join('')}</div></details>`).join('')
+    <div class="row" style="gap:6px;margin-top:6px">${mem?`<button class="btn sm ${d?'':'primary'}" data-kmd="${esc(it.id)}">${d?'✓ Selesai · batalkan':'Tandai selesai'}</button>`:''}<button class="btn sm" data-fmo="${esc(it.id)}">💬 Diskusi${(typeof fmCount==='function'&&fmCount(s.id,it.id))?' ('+fmCount(s.id,it.id)+')':''}</button>${own?`<button class="btn sm ghost" data-kedit="${esc(it.id)}">✎ Ubah</button><button class="btn sm ghost" data-kup="${esc(it.id)}">↑</button><button class="btn sm ghost" data-kdn="${esc(it.id)}">↓</button>${bisaHapus(s)?`<button class="btn sm ghost" data-kdel="${esc(it.id)}">Hapus</button>`:''}`:''}</div></div></div>`}).join('')}</div></details>`).join('')
    :`<div class="empty"><b>Belum ada materi komunitas</b><span>${own?'Video, bacaan, slide, bahan diskusi, atau tugas. Bisa dikelompokkan per sesi.':'Pengurus belum menambahkan materi.'}</span>${own?'<button class="btn primary" id="kurAdd2">Tambah materi pertama</button>':''}</div>`}
   ${own&&tot?'<button class="btn sm primary" id="kurAdd" style="align-self:flex-start">+ Tambah materi</button>':''}
   ${legacy&&own?`<div class="notice small">Ada ${legacy} materi versi lama. <button class="btn sm" id="kurMig">Pindahkan</button></div>`:''}</section>
@@ -5067,13 +5084,13 @@ function openKurForm(s,edit){const it=edit||{id:'',u:'',t:'',jenis:'bacaan',url:
  <span class="small muted">Jangan menaruh data pribadi anggota, passcode Zoom, atau materi berhak cipta milik orang lain tanpa izin.</span>
  <button class="btn primary">${edit?'Simpan perubahan':'Tambahkan'}</button></form>`);
  $('#kurf').onsubmit=async e=>{e.preventDefault();const u=$('#kuL').value.trim();if(u&&!/^https:\/\//.test(u)){toast('Tautan harus diawali https://');return}
-  const list=mySpaceList(),sp=list.find(x=>x.id===s.id);if(!sp){toast('Hanya pemilik komunitas yang bisa mengubah materi');return}
+  const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp){toast('Hanya pengurus komunitas yang bisa mengubah materi');return}
   const row={id:edit?edit.id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),u:$('#kuU').value.trim(),t:$('#kuT').value.trim(),jenis:$('#kuJ').value,url:u,note:$('#kuN').value.trim(),dur:$('#kuD').value.trim(),poin:$('#kuP').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12)};
   sp.kur=edit?(sp.kur||[]).map(x=>x.id===edit.id?row:x):[...(sp.kur||[]),row];
-  await saveMySpaces(list);closeModal();toast(edit?'Materi diperbarui':'Materi ditambahkan');render()}}
+  await simpanSp(s.id,list);closeModal();toast(edit?'Materi diperbarui':'Materi ditambahkan');render()}}
 
-async function kurMove(s,id,dir){const list=mySpaceList(),sp=list.find(x=>x.id===s.id);if(!sp)return;const a=sp.kur||[],i=a.findIndex(x=>x.id===id),j=i+dir;
- if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];sp.kur=a;await saveMySpaces(list);render()}
+async function kurMove(s,id,dir){const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;const a=sp.kur||[],i=a.findIndex(x=>x.id===id),j=i+dir;
+ if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];sp.kur=a;await simpanSp(s.id,list);render()}
 
 function wireBelajar(v,s,own,mem,tab){if(tab!=='materi')return;
  const go=$('#srbGo');if(go)go.onclick=()=>{location.hash='serambi'};
@@ -5083,12 +5100,12 @@ function wireBelajar(v,s,own,mem,tab){if(tab!=='materi')return;
  v.querySelectorAll('[data-kup]').forEach(b=>b.onclick=()=>kurMove(s,b.dataset.kup,-1));
  v.querySelectorAll('[data-kdn]').forEach(b=>b.onclick=()=>kurMove(s,b.dataset.kdn,1));
  v.querySelectorAll('[data-kdel]').forEach(b=>b.onclick=async()=>{if(b.textContent[0]!=='Y'){b.textContent='Yakin?';return}
-  const list=mySpaceList(),sp=list.find(x=>x.id===s.id);if(!sp)return;sp.kur=(sp.kur||[]).filter(x=>x.id!==b.dataset.kdel);await saveMySpaces(list);render()});
+  const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;sp.kur=(sp.kur||[]).filter(x=>x.id!==b.dataset.kdel);await simpanSp(s.id,list);render()});
  v.querySelectorAll('[data-kmd]').forEach(b=>b.onclick=()=>{const d=kmDone(s.id),k=b.dataset.kmd;
   if(d[k]){delete d[k];saveProg()}else{const first=Object.keys(d).length<KM_XP_MAX;d[k]=Date.now();if(first)gain(KM_XP,0,'Materi komunitas: '+(kurList(s).find(x=>x.id===k)||{t:''}).t);else saveProg()}render()});
- const mg=$('#kurMig');if(mg)mg.onclick=async()=>{const list=mySpaceList(),sp=list.find(x=>x.id===s.id);if(!sp)return;
+ const mg=$('#kurMig');if(mg)mg.onclick=async()=>{const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;
   sp.kur=[...(sp.kur||[]),...(sp.mat||[]).map((m,i)=>({id:'mg'+Date.now().toString(36)+i,u:'Materi lama',t:m.t||'Tanpa judul',jenis:'bacaan',url:m.url||'',note:m.note||'',dur:'',poin:[]}))];sp.mat=[];
-  await saveMySpaces(list);toast('Materi lama dipindahkan');render()}}
+  await simpanSp(s.id,list);toast('Materi lama dipindahkan');render()}}
 
 /* ---------- integrasi dengan mesin Akademi ---------- */
 const _tahapOpen17=tahapOpen;tahapOpen=function(T){if(T&&T.lv==='serambi')return srbOpen(srbMine(),T);return _tahapOpen17(T)};
@@ -5525,11 +5542,11 @@ function vKelola(v){
  const K=S.kl=S.kl||{tab:'atur',buka:''};
  if(!isAdmin()){v.innerHTML=head('gear','n','Pengelola','Kelola','')+'<div class="card empty"><b>Halaman ini khusus pengelola</b>Minta pengelola utama mengundangmu sebagai admin.</div>';return}
  if(K.tab==='hapus'&&!isUtama())K.tab='atur';
- const tabs=[['atur','Tanggal & judul'],...(isUtama()?[['hapus','Hapus & reset']]:[]),['akun','Akun']];
- v.innerHTML=head('gear','n',PERAN[peran()],'Kelola','Tempat pengelola mengisi tanggal acara dan mengubah judul. Perubahan langsung tampil di semua halaman.')+
+ const tabs=[['atur','Acara'],['kom','Komunitas'],...(isUtama()?[['hapus','Hapus & reset']]:[]),['akun','Akun']];
+ v.innerHTML=head('gear','n',PERAN[peran()],'Kelola','Tempat pengelola mengisi tanggal acara, mengubah judul, dan mengatur komunitas. Perubahan langsung tampil di semua halaman.')+
  `<div class="seg" role="tablist" aria-label="Bagian Kelola">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${K.tab===k}" data-klt="${k}">${l}</button>`).join('')}</div><div class="stack" id="klB"></div>`;
  v.querySelectorAll('[data-klt]').forEach(b=>b.onclick=()=>{K.tab=b.dataset.klt;render()});
- ({atur:klAtur,hapus:klHapus,akun:klAkun})[K.tab]($('#klB'));
+ ({atur:klAtur,kom:klKom,hapus:klHapus,akun:klAkun})[K.tab]($('#klB'));
  v.querySelectorAll('details[data-klg]').forEach(d=>d.ontoggle=()=>{if(d.open)K.buka=d.dataset.klg;else if(K.buka===d.dataset.klg)K.buka=''});
 }
 function klAtur(b){
@@ -5537,9 +5554,19 @@ function klAtur(b){
   return `<details class="card runbox" data-klg="${k}" ${S.kl.buka===k?'open':''}><summary><b>${esc(l)}</b><span class="small muted">${n?`${n} dari ${ev.length} bertanggal`:SOON}</span></summary><div class="lip">${STGK[k]?`<button class="kl-row" data-ubst="${STGK[k]}"><span><b>Tulisan di halaman depan</b><span class="small muted">${esc(labelStage(STG[STGK[k]]).label||'Tidak ditampilkan')}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`:''}${k.startsWith('s1-')?`<button class="kl-row" data-kemat="${k.slice(3)}"><span><b>Tambah atau ubah materi</b><span class="small muted">Di halaman ${esc(l.split(' · ')[1])}</span></span><span aria-hidden="true">›</span></button>`:''}${ev.map(e=>{const s=sessOf(e.c);return `<button class="kl-row" data-atur="${e.c}"><span><b>${esc(s?s.t:e.t)}</b><span class="small muted">${e.st==='s1'?esc(e.t.split(' · ').slice(2).join(' · '))+' · ':''}${esc(fmtD(e.d))}${jamOf(e)}</span></span><span class="small" style="color:var(--accent-text);font-weight:700">Ubah</span></button>`}).join('')}</div></details>`}).join('');
  wireStage(b);b.querySelectorAll('[data-kemat]').forEach(x=>x.onclick=()=>{S.akLv=x.dataset.kemat;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
  b.querySelectorAll('[data-atur]').forEach(x=>x.onclick=()=>openAtur(x.dataset.atur))}
+/* semua komunitas, siapa pun pembuatnya */
+function klKom(b){const sp=userSpaces().sort((x,y)=>x.n.localeCompare(y.n,'id'));
+ b.innerHTML=`<div class="row between"><span class="small muted">${sp.length} komunitas terdaftar</span><button class="btn sm primary" id="klBaru">Tambah komunitas</button></div>
+ ${sp.length>7?'<input type="text" id="klCari" aria-label="Cari komunitas" placeholder="Cari nama atau kota">':''}
+ ${sp.length?`<section class="card">${sp.map(s=>`<div class="kl-row" data-nm="${esc((s.n+' '+(s.kota||'')).toLowerCase())}">${spAv(s,36)}<span style="flex:1;min-width:0"><b>${esc(s.n)}</b><span class="small muted">${esc([s.kota,s.pub?'':'Khusus anggota',isOwnerSp(s)?'Punyamu':'Dibuat '+(nameOf(s.by)||'anggota')].filter(Boolean).join(' · '))}</span></span><span class="row" style="gap:6px;flex:none;flex-wrap:nowrap"><button class="btn sm" data-kbuka="${esc(s.id)}" aria-label="Buka ${esc(s.n)}">Buka</button><button class="btn sm" data-katur="${esc(s.id)}" aria-label="Atur ${esc(s.n)}">Atur</button></span></div>`).join('')}</section>`:'<div class="empty"><b>Belum ada komunitas</b><span>Komunitas yang didaftarkan pengguna akan muncul di sini.</span></div>'}`;
+ if(S.mode==='live')resolveNames(sp.map(s=>s.by));
+ $('#klBaru').onclick=()=>openSpaceForm();
+ const c=$('#klCari');if(c)c.oninput=()=>{const q=c.value.trim().toLowerCase();b.querySelectorAll('[data-nm]').forEach(x=>x.style.display=x.dataset.nm.includes(q)?'':'none')};
+ b.querySelectorAll('[data-kbuka]').forEach(x=>x.onclick=()=>setCur(x.dataset.kbuka));
+ b.querySelectorAll('[data-katur]').forEach(x=>x.onclick=()=>openSpaceForm(ruangSp(x.dataset.katur).find(s=>s.id===x.dataset.katur)))}
 /* hanya pengelola utama */
 async function resetMeta(kunci){for(const c of Object.keys(S.meta)){if(kunci.some(k=>S.meta[c][k]))await metaSave(c,Object.fromEntries(kunci.map(k=>[k,''])))}}
-async function resetHadir(){if(S.mode==='live'){for(const d of S.rsvpAll)await S.db.doc('rsvp/'+d.id).delete()}else{local.rsvp.e={};persistLocal()}}
+async function resetHadir(){if(S.mode==='live'){for(const d of S.rsvpAll)await S.db.doc('rsvp/'+d.id).delete()}else{local.rsvp.e={};local.hadir=[];persistLocal()}}
 async function hapusSpace(by,id){if(S.mode!=='live'){local7.spaces=local7.spaces.filter(x=>x.id!==id);ls.set('v7spaces',local7.spaces);return}
  if(by===S.myId)return saveMySpaces(mySpaceList().filter(x=>x.id!==id));
  const d=S.spaces.find(x=>x.id===by);if(d)await S.db.doc('spaces/'+by).set({list:(d.list||[]).filter(x=>x.id!==id),at:Date.now()})}
@@ -5564,12 +5591,13 @@ function klHapus(b){
  $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
 function klAkun(b){const A=[
   [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
-  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
   [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
- b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
+ b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k&&!DEMO?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
  b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}
 const _renderK=render;
 render=function(){_renderK();const v=$('#view');lipatInfo(v);
+ if(DEMO){const mt=v.querySelector(':scope>.mtop'),t=`<div class="notice lihatbar demo"><span>Pratinjau <b>${PERAN[DEMO.role]}</b><span class="small muted">Datanya contoh, bebas dicoba</span></span><button class="btn sm" id="ulangDt">Ulangi data</button></div>`;mt?mt.insertAdjacentHTML('afterend',t):v.insertAdjacentHTML('afterbegin',t);$('#ulangDt').onclick=ulangContoh}
  if(S.lihat!=null){const mt=v.querySelector(':scope>.mtop');mt.insertAdjacentHTML('afterend',`<div class="notice lihatbar"><span>Tampilan sebagai <b>${PERAN[S.lihat]}</b></span><button class="btn sm" id="lihatX">Kembali ke akunku</button></div>`);$('#lihatX').onclick=()=>{S.lihat=null;render()}}};
 
 window.addEventListener('hashchange',()=>{closePop();closeModal();render();$('#main').scrollTop=0;const v=$('#view');if(v)v.focus({preventScroll:true})});

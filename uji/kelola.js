@@ -6,13 +6,13 @@ const isi=p=>p.evaluate(()=>document.querySelector('#view').textContent+document
 /* tiruan claude.use: db di memori dengan izin per tingkat */
 const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:id?1:0;
  const adm=['eventsMeta','materi','speakers','speakersPublic','recordings','episodes'],sendiri=['rsvp','spaces','spaceData','members','board','follows','feedback'];
- const boleh=p=>{const a=p.split('/');if(a[0]==='data')return a[2]===id;if(adm.includes(a[0]))return lv>=2;if(sendiri.includes(a[0]))return lv>=3||(lv>=1&&a[1]===id);return lv>=1};
+ const boleh=p=>{const a=p.split('/');if(a[0]==='data')return a[2]===id;if(adm.includes(a[0]))return lv>=2;if(sendiri.includes(a[0]))return lv>=(a[0]==='spaces'?2:3)||(lv>=1&&a[1]===id);return lv>=1};
  const tolak=()=>{const e=new Error('x');e.code='permission_denied';throw e};
  const snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).map(k=>({id:k.split('/').pop(),data:()=>D[k]}))});
  const kabar=()=>L.forEach(([c,f])=>f(snap(c)));
  const q=c=>({orderBy:()=>q(c),limit:()=>q(c),onSnapshot:f=>{L.push([c,f]);setTimeout(()=>f(snap(c)),5);return()=>{}},add:async d=>{const k=c+'/n'+Math.random().toString(36).slice(2);if(!boleh(k))tolak();D[k]=d;kabar()}});
  const doc=k=>({get:async()=>({exists:!!D[k],data:()=>D[k]}),set:async d=>{if(!boleh(k))tolak();D[k]=d;kabar()},update:async d=>{if(!boleh(k))tolak();D[k]={...D[k],...d};kabar()},delete:async()=>{if(!boleh(k))tolak();delete D[k];kabar()}});
- window.__D=D;D['posts/p1']={text:'Kabar orang lain',by:'u-lain',at:Date.now(),sp:'orbit',likes:[],replies:[]};D['eventsMeta/PRE']={tgl:'2031-05-06'};
+ window.__D=D;D['spaces/u-lain']={at:1,list:['a','b'].map(x=>({id:'kl-'+x,n:'Komunitas '+x.toUpperCase(),emo:'🌿',col:'#0A7D79',cat:'',d:'',ch:['umum'],pub:x==='b',kur:[{id:'m1',u:'',t:'Materi awal',jenis:'bacaan'}]}))};D['posts/p1']={text:'Kabar orang lain',by:'u-lain',at:Date.now(),sp:'orbit',likes:[],replies:[]};D['eventsMeta/PRE']={tgl:'2031-05-06'};
  const user={id:async()=>id,isOwner:async()=>pem,canEdit:async()=>edit,profiles:async()=>({})};
  window.claude={use:async n=>n==='user'?user:n==='db'?(dbAda?{collection:q,doc}:null):null}};
 (async()=>{
@@ -94,6 +94,14 @@ const tiruan=({pem,edit,id,dbAda=true})=>{const D={},L=[];const lv=pem?3:edit?2:
   if(h[0]){await p.evaluate(()=>openAtur('C1'));await p.fill('#atD','2031-01-02');await p.click('#atF button.primary');await p.waitForTimeout(150);T(n+': simpan bersama',await p.evaluate(()=>__D['eventsMeta/C1'].tgl==='2031-01-02'&&evOf('C1').d==='2031-01-02'))}
   if(h[1]){await p.evaluate(()=>{S.jv='feed'});await go(p,'jelajah');await p.click('[data-delpost=p1]');await p.click('#ykOk');await p.waitForTimeout(150);T('kabar terhapus',await p.evaluate(()=>!__D['posts/p1']));
    await go(p,'kelola');await p.evaluate(()=>{S.kl.tab='hapus';render()});await p.click('#rsT');await p.click('#ykOk');await p.waitForTimeout(200);T('reset tanggal bersama',await p.evaluate(()=>EVENTS.filter(e=>e.d).length===2))}
+  /* semua komunitas bisa diatur admin; hapus hanya pengelola utama; tersimpan di dokumen pemiliknya */
+  await go(p,'kelola');await p.evaluate(()=>{S.kl={tab:'kom',buka:''};render()});T(n+': daftar komunitas',await p.locator('[data-katur]').count()===(h[0]?2:0));
+  if(h[0]){await p.click('[data-katur=kl-a]');T(n+': tombol hapus komunitas',await p.locator('#spDel').count()===(h[1]?1:0));await p.fill('#spN','Nama dari admin');await p.click('#spf button.primary');await p.waitForTimeout(150);
+   T(n+': ubah komunitas orang',await p.evaluate(()=>{const l=__D['spaces/u-lain'].list;return l.length===2&&l[0].n==='Nama dari admin'&&!('by' in l[0])&&l[0].kur.length===1&&!Object.keys(__D).some(k=>/^(spaces|members)\/(?!u-lain)/.test(k))&&location.hash==='#kelola'&&S.prog.kom===''}))}
+  await p.evaluate(()=>{S.kt='tentang';ls.set('cur','kl-a')});await go(p,'k');T(n+': tombol atur di komunitas',await p.locator('#kEdit').count()===(h[0]?1:0));
+  await p.evaluate(()=>{S.kt='materi';render()});if(await p.evaluate(()=>!!spOf('kl-a')))T(n+': ruang tertutup',/Komunitas khusus anggota/.test(await isi(p))===!h[0]);
+  if(h[0]){T(n+': hapus materi komunitas',await p.locator('[data-kdel]').count()===(h[1]?1:0));await p.click('#kurAdd');await p.fill('#kuT','Materi admin');await p.click('#kurf button.primary');await p.waitForTimeout(150);T(n+': tambah materi komunitas',await p.evaluate(()=>__D['spaces/u-lain'].list[0].kur.length===2))}
+  if(h[1]){await p.evaluate(()=>{S.kt='tentang';render()});await p.click('#kEdit');await p.click('#spDel');await p.click('#spDel');await p.waitForTimeout(200);T('hapus komunitas orang',await p.evaluate(()=>__D['spaces/u-lain'].list.length===1&&__D['spaces/u-lain'].list[0].id==='kl-b'))}
   if(n==='pengguna'){const g=await p.evaluate(async()=>{try{await metaSave('M1',{tgl:'2031-01-01'});return 'lolos'}catch(e){return e.code}});T('server menolak pengguna',g==='permission_denied'&&await p.evaluate(()=>evOf('M1').d===''))}
   T(n+': tanpa error',!errs.length,errs);await b.close()}
  console.log('LULUS',ok,'GAGAL',no);process.exit(no?1:0)})();

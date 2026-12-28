@@ -9,6 +9,12 @@ Aplikasi komunitas pemuda: belajar bertahap (Upgrading Community, Rekaman Kelas,
 ## Menjalankan
 Buka `index.html` di browser. Di luar Claude, aplikasi berjalan dalam **mode lokal**: data tersimpan di localStorage perangkat itu saja. Saat dibuka sebagai artifact Claude (dengan kapabilitas `db`, `user`, `assets`), data tersimpan di database artifact.
 
+## Tiga pratinjau per akun
+`node demo/bangun.js <folder>` membuat `admin/`, `utama/`, dan `pengguna/index.html` dari `index.html` yang sama. Perannya dikunci, isinya data contoh fiktif (`demo/contoh.js`), dan tersimpan di perangkat itu saja, jadi hapus dan reset aman dicoba. `index.html` sendiri tidak memuat data contoh ini. Uji: `node uji/akun.js`.
+
+## Kelola komunitas (v26.4)
+Kelola > Komunitas berisi semua komunitas. Admin dan pengelola utama bisa mengubah profil, materi, dan survei komunitas mana pun; perubahan disimpan di dokumen `spaces/{pemilik}`. Tombol hapus hanya untuk pemilik komunitas dan pengelola utama. Catatan: aturan db memberi admin izin tulis ke dokumen `spaces` (`aturan-db.json`), jadi larangan hapus komunitas untuk admin dijaga oleh tampilan, bukan oleh server.
+
 ## Perubahan v26.4 (istilah mudah, tanpa dobel)
 - Satu nama untuk satu hal: Jenjang/Klaster/Jalur → **Level**, Cek Kesehatan → **Asesmen**, Kelas Live → **Rekaman Kelas**, Circle/Jelajah → **Komunitas**, Ruang (chat) → **Obrolan**, Event → **Acara**, Rank → **Peringkat**, LP → **Koin**, Feed → **Kabar**, Glosarium → **Kamus istilah**.
 - Bahasa umum: label dan sapaan bernuansa dakwah diganti. Isi materi Kelas Fondasi dan Kelas Kelompok Belajar tidak diubah.

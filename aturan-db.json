@@ -46,7 +46,7 @@
    {
     "path": "spaces",
     "read": "view",
-    "write": "owner"
+    "write": "admin"
    },
    {
     "path": "spaces/{self}",
