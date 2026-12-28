@@ -17,13 +17,13 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  T('menu tanpa tujuan ganda',new Set(nav.map(x=>x[0])).size===nav.length&&new Set(nav.map(x=>x[1])).size===nav.length,nav);
  T('topbar tidak mengulang menu',await p.evaluate(()=>![...document.querySelectorAll('.mtop a[href],.mtop [data-tour]')].length));
  T('dibuka langsung ke beranda',await p.evaluate(()=>route()==='beranda'));
- T('beranda hanya 3 Stage dan 3 level',await p.evaluate(()=>{const t=[...document.querySelectorAll('#view .fst h2,#view .orb b')].map(x=>x.innerText).join();return t==='Orbit,Orbit Awal,Orbit Tumbuh,Orbit Inti,Coaching,Networking'&&!document.querySelector('#view p')&&document.querySelector('#view').innerText.length<260}));
- for(const [l,i] of [['mikro',0],['menengah',1],['makro',2]]){await go(p,'beranda');await p.click(`[data-flv=${l}]`);await p.waitForTimeout(250);T('kumpulan materi '+l,await p.evaluate(i=>document.querySelectorAll('.mat').length===6&&document.querySelector('#view h1').innerText==='Materi '+JLV[i].t&&/sementara/.test(document.querySelector('#view').innerText),i))}
+ T('beranda: 3 Stage, 3 level, komunitas, kreator',await p.evaluate(()=>{const t=[...document.querySelectorAll('#view .fst h2,#view .orb b,#view .baris h2')].map(x=>x.innerText.replace(/[^A-Za-z ]/g,'').trim()).join();return t==='Orbit,Orbit Awal,Orbit Tumbuh,Orbit Inti,Coaching,Networking,Komunitas,Kreator'&&document.querySelectorAll('#view .mk').length>8&&document.querySelector('#view').innerText.length<900}));
+ for(const [l,i] of [['mikro',0],['menengah',1],['makro',2]]){await go(p,'beranda');await p.click(`[data-flv=${l}]`);await p.waitForTimeout(250);T('kumpulan materi '+l,await p.evaluate(i=>document.querySelectorAll('.matlist[aria-label^=Kumpulan] .mat').length===6&&document.querySelector('#view h1').innerText==='Materi '+JLV[i].t&&/dapat berubah sewaktu-waktu/.test(document.querySelector('#view .catatan:last-child').innerText)&&!!document.querySelector('.fondasi[href="#pelita"]')&&!!document.querySelector('.mat[href="#kelas"]'),i))}
  await p.click('[data-mat]');await p.waitForTimeout(250);T('materi terbuka',await p.evaluate(()=>!!document.querySelector('.tahap-hero')));await p.click('#back');await p.waitForTimeout(200);T('kembali ke level yang sama',(await p.evaluate(()=>document.querySelector('#view h1').innerText))==='Materi Orbit Inti');
  await p.click('#matInfo');await p.waitForTimeout(250);T('penjelasan level terlipat',await p.evaluate(()=>document.querySelector('#view h1').innerText==='Tentang level Orbit Inti'&&document.querySelectorAll('#view details').length>=7&&!document.querySelector('#view details[open]')));
  await p.click('#nvB');await p.waitForTimeout(250);T('tombol Kembali menjaga level',(await p.evaluate(()=>document.querySelector('#view h1').innerText))==='Materi Orbit Inti');
  for(const h of ['coaching','networking']){await go(p,'beranda');await p.click(`#view a[href="#${h}"]`);await p.waitForTimeout(250);T('Stage '+h,await p.evaluate(()=>document.querySelectorAll('.mat').length===3));await p.click('.mat');T('jadwal terbuka '+h,await p.evaluate(()=>/Coming soon/.test(document.querySelector('#modal').innerText)));await p.keyboard.press('Escape')}
- await go(p,'mulai');T('panduan memuat langkah awal, peta, tahap',await p.evaluate(()=>!!document.querySelector('.start')&&document.querySelectorAll('.onode').length>5&&/Coming soon/.test(document.querySelector('#view').innerText)));
+ await go(p,'mulai');T('panduan memuat langkah awal, peta, tahap',await p.evaluate(()=>!!document.querySelector('.start')&&document.querySelectorAll('.onode').length>5&&/Coming soon/.test(document.querySelector('#view').textContent)));
  await go(p,'beranda');
  T('beranda tanpa kolom tulis',await p.evaluate(()=>!document.querySelector('#view textarea')));
  // tautan lama
@@ -40,7 +40,7 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  T('muncul sekali di direktori',(await p.evaluate(()=>[...document.querySelectorAll('.kcard .kname')].map(x=>x.innerText))).length===1);
  T('nama aman dari HTML',await p.evaluate(()=>!document.querySelector('.kname b')));
  await p.click('.kcard .kname');await p.click('#siProf');await p.waitForTimeout(300);
- const pr=await view(p);T('profil lengkap',/Relawan/.test(pr)&&/Pendanaan/.test(pr)&&/Garut/.test(pr)&&/Lingkungan/.test(pr),pr.slice(0,400));
+ const pr=await p.evaluate(()=>document.querySelector('#view').textContent);T('profil lengkap',/Relawan/.test(pr)&&/Pendanaan/.test(pr)&&/Garut/.test(pr)&&/Lingkungan/.test(pr),pr.slice(0,400));
  T('menu Komunitas tetap aktif di profil',await p.evaluate(()=>[...document.querySelectorAll('#nav a[aria-current]')].map(a=>a.getAttribute('href')).join()==='#jelajah'));
  await p.click('#back');await p.waitForTimeout(250);T('kembali ke Komunitas',(await p.evaluate(()=>location.hash))==='#jelajah');
  // nama sama ditolak
@@ -49,10 +49,10 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  // anchor gabung ruang contoh, tidak dobel
  const names=await p.evaluate(()=>komDir().map(x=>x.n.toLowerCase()));T('direktori tanpa nama ganda',new Set(names).size===names.length,names.filter((x,i)=>names.indexOf(x)!==i));
  T('semua komunitas lama tetap ada',await p.evaluate(()=>[...SPX,...CIRCLES.filter(c=>c.type==='komunitas')].every(x=>komDir().some(k=>k.n===x.n))));
- T('semua kreator tetap ada',await p.evaluate(()=>{S.jv='kre';render();return document.querySelectorAll('.ccard2').length===CIRCLES.filter(c=>c.type==='kreator').length}));
+ T('semua kreator tetap ada',await p.evaluate(()=>{S.jv='kre';render();return document.querySelectorAll('.kr').length===CIRCLES.filter(c=>c.type==='kreator').length}));
  // ikuti kreator + ajak kolaborasi → kabar
- await p.click('.ccard2 [data-follow]');await p.waitForTimeout(150);T('ikuti kreator',await p.evaluate(()=>followIds().length===1));
- await p.click('.ccard2 [data-circ]');await p.waitForTimeout(250);await p.click('#kolab');await p.fill('#kT','ZZKOLAB');await p.click('#kf2 button.primary');await p.waitForTimeout(300);
+ await p.click('.kr [data-follow]');await p.waitForTimeout(150);T('ikuti kreator',await p.evaluate(()=>followIds().length===1));
+ await p.click('.kr [data-circ]');await p.waitForTimeout(250);await p.click('#kolab');await p.fill('#kT','ZZKOLAB');await p.click('#kf2 button.primary');await p.waitForTimeout(300);
  await p.evaluate(()=>{S.jv='feed';location.hash='jelajah'});await p.waitForTimeout(300);T('ajakan muncul di Kabar',/ZZKOLAB/.test(await view(p)));
  // tulis kabar dengan topik, saring
  await p.fill('#jc-t','ZZKABAR');await p.selectOption('#jc-s','orbit');await p.selectOption('#jc-p','stage-1');await p.click('#jc button.primary');await p.waitForTimeout(250);
@@ -60,8 +60,8 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  // gabung komunitas contoh → acaranya ada di halaman Acara
  await p.evaluate(async()=>{await joinSp('teman-mengaji')});await go(p,'acara');T('acara komunitas sendiri tampil',/Teman Belajar/.test(await view(p)));
  await p.evaluate(()=>setCur('teman-mengaji'));await p.waitForTimeout(250);
- for(const k of ['feed','diskusi','event','materi','cek','asesmen','feedback','anggota','tentang']){await p.evaluate(k=>{S.kt=k;render()},k);const m=(await view(p)).replace(/Lanjut sesi.*/g,'').match(LAMA);T('ruang tab '+k,!m,m&&m[0])}
- T('label tab unik',await p.evaluate(()=>{S.kt='feed';render();document.querySelector('#ktMore').click();const l=[...document.querySelectorAll('[data-kt3],#modal [data-ktg] b')].map(x=>x.innerText);closeModal();return new Set(l).size===l.length&&l.length===9}));
+ for(const k of ['home','feed','diskusi','event','materi','cek','asesmen','feedback','anggota','tentang']){await p.evaluate(k=>{S.kt=k;render()},k);const m=(await view(p)).replace(/Lanjut sesi.*/g,'').match(LAMA);T('ruang tab '+k,!m,m&&m[0])}
+ T('label tab unik',await p.evaluate(()=>{S.kt='feed';render();document.querySelector('#ktMore').click();const l=[...document.querySelectorAll('[data-kt3],#modal [data-ktg] b')].map(x=>x.innerText);closeModal();return new Set(l).size===l.length&&l.length===10}));
  await p.evaluate(()=>setCur('orbit'));
  // acara, asesmen, belajar
  await go(p,'acara');await p.click('#newEv');await p.fill('#eT','ZZACARA');await p.fill('#eO','Uji Muda <b>X</b>');await p.fill('#eD','2027-03-15');await p.click('#ef button.primary');await p.waitForTimeout(300);
@@ -87,7 +87,7 @@ const toast=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return t
  await p.evaluate(()=>{S.jv='feed';render()});T('data lama: kabar',/KABARLAMA/.test(await view(p)));
  await p.evaluate(()=>{S.chan='circle'});await go(p,'ruang');T('data lama: obrolan',/PESANLAMA/.test(await view(p)));
  await p.evaluate(()=>{const k=allCircles().find(c=>c.n==='Komunitas Lama');S.ci={open:k.id};location.hash='circle';render()});await p.waitForTimeout(250);T('data lama: buka profil',/Komunitas Lama/.test(await view(p)));
- await p.click('#moreBtn');T('menu HP lengkap',await p.evaluate(()=>['beranda','akademi','kelas','pelita','acara','jelajah','ruang','profil','asesmen','mulai','glosarium','pembicara'].every(h=>document.querySelectorAll('#modal a[href="#'+h+'"]').length===1)));
+ await p.click('#moreBtn');T('menu HP lengkap, tanpa isi bilah bawah',await p.evaluate(()=>['ruang','profil','asesmen','mulai','glosarium','pembicara'].every(h=>document.querySelectorAll('#modal a[href="#'+h+'"]').length===1)&&['beranda','akademi','kelas','pelita','acara','jelajah'].every(h=>!document.querySelector('#modal a[href="#'+h+'"]'))&&['beranda','akademi','acara','jelajah'].every(h=>!!document.querySelector('#bottom a[href="#'+h+'"]'))));
  await p.keyboard.press('Escape');T('tanpa galat (data lama)',!errs.filter(e=>!/ERR_|Failed to load/.test(e)).length,errs);await b.close()}
  // tata letak
  for(const [w,s] of [[360,'dark'],[768,'light'],[1280,'dark']]){const {b,p,errs}=await start({vp:{width:w,height:800},scheme:s});await p.goto(URL);await p.waitForTimeout(500);const bad=[];

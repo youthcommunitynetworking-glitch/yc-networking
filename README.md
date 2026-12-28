@@ -28,7 +28,10 @@ Kelola > Komunitas berisi semua komunitas. Admin dan pengelola utama bisa mengub
 - **Tanggal acara YC Networking tidak ditulis di kode.** Selama kosong, semua halaman menampilkan "Coming soon". Pengelola mengisinya di menu **Kelola**, termasuk jam, tempat, tautan Zoom, judul acara, dan judul materi. Tersimpan di `eventsMeta/{kode}` (`tgl, mulai, selesai, tempat, judul, materi, zoom`).
 - Kartu Stage 2 dan 3 punya tulisan "Coming soon" dan deskripsi yang bisa diubah atau dihilangkan (`eventsMeta/STAGE2`, `STAGE3`). Materi bisa ditambah dan judulnya diubah dari halaman materi tiap level (`materi/{id}`).
 - Logo YC Networking (kiri atas) dan Menu (kanan bawah) punya tombol "Tambah komunitas" yang membuka formulir yang sama.
-- Tiga jenis akun: **Pengelola utama** (pemilik artifact; bisa hapus dan reset), **Admin** (Editor; isi tanggal, judul, rekaman, pembicara), **Pengguna**. Aturan database ada di `aturan-db.json` dan harus ikut dideklarasikan saat dipasang.
+- Yang ringkas di depan, detail dibuka saat ditekan: Beranda (Orbit, komunitas, kreator), Acara, Komunitas, Asesmen, Profil, dan Kelas Fondasi.
+- Ruang komunitas punya beranda, Belajar, Acara, Kabar, dan Menu sendiri dengan susunan yang sama seperti YC Networking.
+- **Undang narasumber** (dulu Pembicara): direktori per bidang di `speakers` dan `speakersPublic`, dengan kontak person atau email manajemen. Kontak hanya boleh diisi setelah pemiliknya setuju.
+- Tiga jenis akun: **Pengelola utama** (pemilik artifact; bisa hapus dan reset), **Admin** (Editor; isi tanggal, judul, rekaman, narasumber), **Pengguna**. Aturan database ada di `aturan-db.json` dan harus ikut dideklarasikan saat dipasang.
 - Penjelasan halaman ada di tombol **Info**; Kamus istilah menampilkan istilahnya saja, arti dibuka dengan ketukan.
 - Uji baru: `uji/kelola.js`.
 - Id internal dan kunci localStorage tidak berubah, jadi data lama tetap terbaca.

@@ -830,8 +830,8 @@ a.card:hover,button.card:hover,.ccard:not([style*="default"]):hover{border-color
 .mcard{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
 .mn{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--gold-soft);color:#A8361B;font-weight:800}
 /* bottom nav active pill */
-#bottom a[aria-current]{position:relative}
-#bottom a[aria-current]::before{content:'';position:absolute;top:4px;left:50%;width:44px;height:30px;transform:translateX(-50%);border-radius:99px;background:rgba(242,169,59,.18);z-index:-1}
+#bottom [aria-current]{position:relative}
+#bottom [aria-current]::before{content:'';position:absolute;top:4px;left:50%;width:44px;height:30px;transform:translateX(-50%);border-radius:99px;background:rgba(242,169,59,.18);z-index:-1}
 
 .modv .mvh{padding:18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}.modv .mvh h2{color:#fff;margin:6px 0 2px}.modv .mvh p{margin:0;color:#E3E6F5}.modv .mvh .small{color:#E3E6F5}
 .modv textarea{width:100%;margin-top:4px}.cdlanjut .cdmap{margin-bottom:6px}
@@ -1083,6 +1083,77 @@ input:invalid:not(:placeholder-shown):not(:focus){border-color:var(--orange)}
 .matw{display:flex;align-items:center;gap:8px}.matw .mat{flex:1;min-width:0}.matw>.btn{flex:none}
 .fs2w{position:relative;display:flex}.fs2w .fs2{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .fs2 p{margin:10px 0 0;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+/* v26.5 · bisa ditekan harus terlihat bisa ditekan */
+.fh h1+p{margin:8px 0 0;color:var(--muted)}
+.fs-h{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;cursor:pointer}
+.fs-h h2{overflow-wrap:anywhere}.fs-go{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#F2A93B;color:#141A3F;font-size:1.6rem;font-weight:700;line-height:1;padding-bottom:3px}
+.orb button b{display:flex;align-items:center;gap:6px;margin-top:2px;padding:7px 14px;border-radius:999px;background:#fff;color:#141A3F;font-family:var(--f-body);font-size:.92rem;text-shadow:none;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.orb button b span{color:#C94424;font-size:1.1rem;line-height:1}
+.orb button:active{scale:.95}.orb button:hover b,.orb button:focus-visible b{background:#F2A93B}
+.orb-ajak{position:relative;margin:0;text-align:center;color:#C9CEEA;font-size:.88rem}
+button.fs2{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}button.fs2 h2{overflow-wrap:anywhere}
+.fs2:active,.mat:active,.evm:active,.mk:active,.kk:active,.ns:active{scale:.98}
+/* baris yang digeser */
+.baris{display:flex;flex-direction:column;gap:12px;min-width:0}.baris-h{display:flex;justify-content:space-between;align-items:center;gap:12px}.baris-h h2{margin:0;font-size:1.3rem}
+.baris-h a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:700;text-decoration:none;font-size:.92rem}
+.geser{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-snap-type:x proximity}.geser::-webkit-scrollbar{display:none}.geser>*{flex:none;scroll-snap-align:start;scroll-margin-left:16px}
+.mk{width:104px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:0;border-radius:16px;background:none;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.mk:hover{background:var(--surface-2)}.mk b{font-size:.88rem;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}.mk small{color:var(--muted);font-size:.78rem;line-height:1.25}
+.kr-av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.15rem;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #F2A93B}
+/* belajar */
+a.mat{text-decoration:none}.mat-t{flex:1;min-width:0;display:flex;flex-direction:column}.mat .mat-t small{white-space:normal}
+.fondasi{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;color:#141A3F;background:linear-gradient(135deg,#FFE3B3,#F2A93B)}
+.fondasi small{font-weight:700}.fondasi b{font-family:var(--f-display);font-size:1.35rem;line-height:1.25}.fondasi em{align-self:flex-start;margin-top:6px;padding:10px 18px;border-radius:999px;background:#141A3F;color:#fff;font-style:normal;font-weight:700}
+.catatan{margin:0;color:var(--muted);font-size:.82rem;text-align:center}
+/* acara */
+.seg.penuh{display:flex}.seg.penuh button{flex:1;justify-content:center;min-height:44px;padding-inline:8px}
+.ev-alat{align-items:flex-start}.saring{min-width:0}.saring>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;cursor:pointer;list-style:none;color:var(--accent-text)}.saring>summary::-webkit-details-marker{display:none}.saring>summary svg{width:18px;height:18px}
+.saring[open]{flex:1 1 100%}.saring-i{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;border-radius:16px;background:var(--surface-2)}.saring-i label{gap:4px}
+.evh{margin:0;font-size:1.12rem}.evms{display:flex;flex-direction:column;gap:10px}
+.evm{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.evm:hover{border-color:var(--accent)}.evm.past{opacity:.75}.evm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.evm-t b{overflow-wrap:anywhere;line-height:1.3}.evm-t small{color:var(--muted)}.evm-p{color:var(--muted)}
+.evm-d{flex:none;width:54px;height:54px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#141A3F;color:#F2A93B;line-height:1.1}.evm-d svg{width:24px;height:24px}.evm-d b{font-size:1.25rem}.evm-d .posterimg{width:100%;height:100%;object-fit:cover}
+.evm .pill{flex:none}
+.evs h2{margin:0;overflow-wrap:anywhere}.evs-p{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:16px;background:var(--surface-2)}
+.evf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.evf li{display:flex;gap:10px;align-items:flex-start}.evf svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent-text)}.evf span{min-width:0;overflow-wrap:anywhere}
+.ev-act{display:flex;flex-direction:column;gap:10px}.ev-act>.btn{width:100%;justify-content:center}.ev-act>.small{text-align:center}
+.lds{border-top:1px solid var(--line)}.ld{border-bottom:1px solid var(--line)}.ld>summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:700;cursor:pointer;list-style:none}.ld>summary::-webkit-details-marker{display:none}.ld>summary::after{content:'+';font-size:1.3rem;color:var(--accent-text)}.ld[open]>summary::after{content:'–'}.ld>.stack{padding-bottom:14px;gap:8px}.ld p{margin:0}
+.ev-kelola{gap:8px;padding-top:4px}
+/* narasumber */
+.nsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}.ns{display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.ns:hover{border-color:var(--accent)}.ns .kr-av{width:52px;height:52px;font-size:1rem}.ns-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.ns-t small{color:var(--muted)}
+.nsd-h{display:flex;gap:18px;align-items:center;padding:4px}.nsd-h h2{margin:0}.nsk{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--surface-2)}
+/* profil dan tukar koin */
+.tukar{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:24px;color:#fff;background:#141A3F;background-image:radial-gradient(circle at 100% 0%,rgba(242,169,59,.42),transparent 42%),radial-gradient(circle at 0% 100%,rgba(10,125,121,.6),transparent 48%)}
+.tk-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tk-h h2{margin:0;color:#fff;font-size:1.6rem}.tk-h p{margin:2px 0 0;color:#D5D9F0}.tk-s{flex:none;padding:8px 14px;border-radius:999px;background:#F2A93B;color:#141A3F;font-size:1.05rem}
+.tk-t{display:flex;gap:8px}.tk-t button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}.tk-t button[aria-pressed="true"]{background:#fff;color:#141A3F;border-color:#fff}
+.tukar .shop{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.kk{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 10px 12px;border:1.5px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer;transition:transform .18s,border-color .18s}
+.kk:hover,.kk:focus-visible{border-color:#F2A93B;transform:translateY(-3px) rotate(-1deg)}.kk.on{border-color:#7FE0D9}.kk b{text-align:center;line-height:1.2}
+.kk-av{width:72px;height:72px;border-radius:50%;padding:6px;display:grid;place-items:center}.kk-av>span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#fff;color:#141A3F;font-weight:700;background-size:cover;background-position:center}
+.kk-bg{width:100%;height:72px;border-radius:14px}
+.kk-r{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:700;background:#E3E6F5;color:#141A3F}.kk-langka .kk-r,.kk-r2.kk-langka{background:#7FE0D9;color:#06302E}.kk-istimewa .kk-r,.kk-r2.kk-istimewa{background:linear-gradient(90deg,#FFC867,#FF9C6B);color:#141A3F}
+.kk-istimewa{border-color:rgba(255,200,103,.7)}.kk-r2{padding:4px 14px;border-radius:999px;font-weight:700;background:#E3E6F5;color:#141A3F}
+.kk-p{padding:6px 14px;border-radius:999px;background:#fff;color:#141A3F;font-weight:700;font-size:.9rem}.kk.on .kk-p{background:#7FE0D9}
+.kk-d .btn.lg{width:100%;justify-content:center}.kk-d h2{margin:0;text-align:center}.kk-lihat{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;border-radius:20px;color:#fff}.kk-lihat .kk-av{width:104px;height:104px;font-size:1.5rem;margin-bottom:6px;box-shadow:0 10px 26px -8px rgba(0,0,0,.5)}.kk-lihat b,.kk-lihat small{padding:2px 12px;border-radius:999px;background:rgba(20,26,63,.78)}
+.lc{width:104px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:0;border-radius:16px;background:var(--surface-2);color:var(--ink);font:inherit;text-align:center;cursor:pointer}.lc>span{font-size:1.9rem;filter:grayscale(1);opacity:.5}.lc.got{background:var(--gold-soft)}.lc.got>span{filter:none;opacity:1}.lc b{font-size:.84rem;line-height:1.2}.lc small{color:var(--muted)}
+.lc-d{align-items:center;text-align:center}.lc-d h2,.lc-d p{margin:0}.lc-b{font-size:4rem;filter:grayscale(1);opacity:.55}.lc-b.got{filter:none;opacity:1}
+.rk-l2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.rk-l2 li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px}.rk-l2 li.now{background:var(--accent-soft)}.rk-l2 span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:#fff;text-shadow:0 0 3px #141A3F,0 0 2px #141A3F}.rk-l2 b{flex:1}.rk-l2 small{color:var(--muted)}
+.menu-aku{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);background:var(--surface-2)}.menu-aku>span:nth-child(2){flex:1;display:flex;flex-direction:column}.menu-aku small{color:var(--muted)}.menu-aku .rk-av{width:48px;height:48px;font-size:.9rem}
+#view label.ksearch{flex:none}.soonbox h2{align-self:flex-start;margin:0;padding:4px 12px;border-radius:999px;background:var(--gold-soft);font:700 .82rem/1.4 var(--f-body)}.aknow .btn{margin-top:10px}.aknow .jnow-r span{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.mtile .kti-e{font-size:1.5rem;line-height:1}
+/* direktori komunitas dan kreator */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.kcard{flex-direction:row;align-items:center;gap:12px;padding:12px;border-radius:18px;overflow:visible}.kcard .kbody{flex:1;min-width:0;padding:0;display:flex;flex-direction:column;gap:2px}.kcard .kname{min-height:0;text-align:left;overflow-wrap:anywhere}.kcard small{color:var(--muted)}.kcard>.btn{flex:none}
+.krg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.kr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:center}.kr-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.kr-b b{margin-top:4px}.kr-b small{color:var(--muted);line-height:1.3}
+.pk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.pk h1{margin:0;overflow-wrap:anywhere;max-width:100%}.pk p{margin:0;color:var(--muted)}.pk .clogo.big{margin:0;color:#fff}.pk-a{justify-content:center}.pk-d{margin:0}
+.composer:not(:focus-within):has(textarea:placeholder-shown)>.row{display:none}.composer:not(:focus-within) textarea:placeholder-shown{height:48px;min-height:0;overflow:hidden}
+/* ruang komunitas */
+.kh{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.kh h1{margin:4px 0 0;overflow-wrap:anywhere;max-width:100%}.kh p{margin:0;color:var(--muted)}.kh-b{align-self:flex-start;min-height:44px;text-decoration:none}.kh .btn{margin-top:8px}
+.khm{display:flex;flex-direction:column;gap:8px}.khm button{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:inherit;text-align:left;cursor:pointer}.khm button:hover{background:rgba(255,255,255,.18)}.khm b{flex:1;min-width:0;overflow-wrap:anywhere}.khm small{color:#F2A93B}.khm p{margin:0;color:#C9CEEA}
+.mulai3{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:var(--gold-soft)}
+.kt-h{display:flex;align-items:center;gap:14px}.kt-h>button{flex:none;border:0;background:none;padding:0;cursor:pointer}.kt-h h1{margin:0}.kt-h>div{min-width:0}
+@media(max-width:860px){.sptabs{display:none!important}}
+@media(max-width:640px){.krg,.tukar .shop{grid-template-columns:repeat(2,minmax(0,1fr))}.orb button b{padding:6px 11px;font-size:.86rem}}
 .soonp{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--gold-soft);color:var(--ink);font-size:.82rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}.stgx .soonp{margin-top:0}
 .fs-ubah{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;border:0;background:none;color:var(--accent-text);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
 .fs2:hover,.mat:hover{filter:brightness(1.05);border-color:var(--accent)}
@@ -1263,7 +1334,7 @@ const P={gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8
  cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.6 1.5 3.4 2.3 5.5 2.3s3.9-.8 5.5-2.3v-4.2M21.5 9.5v5"/>',
  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
-const ROUTES=[['beranda','Beranda','home'],['akademi','Orbit','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Pembicara','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap'],['kelola','Kelola','gear']];
+const ROUTES=[['beranda','Beranda','home'],['akademi','Orbit','cap'],['kelas','Rekaman Kelas','kelas'],['acara','Acara','agenda'],['circle','Profil komunitas','kom'],['ruang','Obrolan','chat'],['profil','Profil & XP','star'],['pembicara','Narasumber','mic'],['asesmen','Asesmen','cek'],['glosarium','Kamus istilah','book'],['mulai','Panduan','help'],['coaching','Coaching','cap'],['networking','Networking','cap'],['kelola','Kelola','gear']];
 
 /* ================= STATE ================= */
 const blankProg=()=>({done:{},quiz:{},toolkit:[],assess:null,kom:'',remind:{}});
@@ -1546,24 +1617,28 @@ async function setRsvp(c,s){
  else{local.rsvp.e=e;render()}
  if(e[c]==='going'){S.prog.remind[c]=true;saveProg();syncBoard();if(evOf(c)){toast(evOf(c).d?'Kamu terdaftar 🎟️ Link Zoom & pengingat ada di detail acara.':'Minatmu tercatat 🎟️ Tanggalnya menyusul.');openEvent(c)}else toast('Kamu ikut! Pengingatnya udah aktif 🔔')}
 }
+/* detail acara: yang tampil hanya judul, waktu, tempat, dan tombol Hadir. Sisanya dibuka bila perlu */
+const lipatD=(t,isi)=>isi?`<details class="ld"><summary>${t}</summary><div class="stack">${isi}</div></details>`:'';
+const hadirBtn=(id,r)=>`<button class="btn lg ${r==='going'?'going':'primary'} ev-hadir" data-rs="${esc(id)}|going" aria-pressed="${r==='going'}">${r==='going'?ico('check')+' Kamu terdaftar hadir':'Hadir'}</button>`;
+const kalBtn=L=>`<a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a>`;
+function evSheet(e,tag,aksi,lipat,bawah){const n=goingIds(e.id||e.c).length;
+ return `<div class="stack evs"><div class="row between"><span class="pill p-s1">${tag}</span><button class="btn sm" data-close>Tutup</button></div>
+ ${okPoster(e.poster)?`<img class="evs-p" src="${e.poster}" alt="Poster ${esc(e.t)}">`:''}
+ <h2>${esc(e.t)}</h2>
+ <ul class="evf"><li>${ico('agenda')}<span>${esc(fmtD(e.d))}${jamOf(e)}</span></li>${e.place||e.mode?`<li>${ico('pin')}<span>${esc(e.place||e.mode)}</span></li>`:''}${n?`<li>${ico('kom')}<span>${n} orang hadir</span></li>`:''}</ul>
+ <div class="ev-act">${aksi}</div>${lipat?`<div class="lds">${lipat}</div>`:''}${bawah?`<div class="row ev-kelola">${bawah}</div>`:''}</div>`}
 function openEvent(c){
- const e=evOf(c);if(!e)return;const r=myRsvp()[c],past=daysTo(e.d)<0,m=S.meta[c]||{},L=e.d?calLinks(e):null,ids=goingIds(c);
- const recs=S.recordings.filter(x=>x.session===c);const zoomOk=/^https:\/\//i.test(m.zoom||'');
- const step=(n,t,on,body)=>`<div class="${on?'on':''}"><b>${n} · ${t}</b><span>${body}</span></div>`;
- modal(`<div class="stack"><div class="row between"><span class="pill p-${e.st}" data-term="${STT[e.st]}">${esc(STAGE[e.st])}</span><button class="btn sm" data-close>Tutup</button></div>
- ${e.poster?`<img class="spposter" src="${e.poster}" alt="Poster ${esc(e.t)}">`:''}<h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${jamOf(e)} · ${esc(e.place)}</span>
- <span class="small">${esc(e.who||'')}</span>
- <div class="flow">${step(1,'Daftar',r==='going',r==='going'?'Kamu terdaftar hadir':'Tekan Hadir')}${step(2,'Tautan Zoom',r==='going'&&zoomOk,!isZoom(e)?'Acara offline':r==='going'?(zoomOk?'Siap dipakai':'Dipasang panitia sebelum acara'):'Muncul setelah daftar')}${step(3,'Rekaman',recs.length>0,recs.length?'Tersedia di Kelas':c==='LS'||c==='FGD'?'Tidak diunggah ke kelas':'Terbit di Kelas setelah sesi')}</div>
- ${past||e.rsvp===false?`<div class="notice">${e.rsvp===false?'Acara ini khusus undangan.':'Acara ini sudah berlangsung.'}${recs.length?' Rekamannya ada di Kelas.':''}</div>`:`<div class="stack" style="gap:6px"><b>Kamu akan hadir?</b><div class="seg lg" role="group" aria-label="Kehadiran"><button class="yes" data-rs="${c}|going" aria-pressed="${r==='going'}">${ico('check')} Hadir</button><button class="no" data-rs="${c}|not" aria-pressed="${r==='not'}">Tidak hadir</button></div></div>`}
- ${r==='going'&&isZoom(e)?`<div class="card stack" style="box-shadow:none;background:var(--surface-2)"><b>Tautan Zoom</b>${zoomOk?`<a class="btn primary" href="${esc(m.zoom)}" target="_blank" rel="noopener" style="align-self:flex-start">${ico('ext')} Buka Zoom</a><span class="small muted" style="word-break:break-all">${esc(m.zoom)}</span><button class="btn sm" id="cpZoom" style="align-self:flex-start">Salin tautan</button>`:'<span class="small muted">Panitia belum memasang tautan. Tautan muncul di sini otomatis; cek lagi H-1.</span>'}</div>`:''}
- ${!past&&!L?`<span class="small muted">Tanggalnya belum dirilis. Tekan Hadir kalau berminat, tanggal dan pengingatnya muncul di sini setelah dirilis.</span>`:''}
- ${!past&&L?`<div class="stack" style="gap:8px"><b>Pengingat</b><div class="row"><a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a><button class="btn sm ${S.prog.remind[c]?'going':''}" id="remBtn">${ico('bell')} ${S.prog.remind[c]?'Pengingat di aplikasi aktif':'Ingatkan saya di aplikasi'}</button></div><span class="small muted">Pengingat aplikasi tampil di lonceng dan panel “Pengingatmu” mulai H-7. Notifikasi ponsel memakai kalender yang kamu pilih.${!e.e&&e.s?' Jam selesai sesi ini belum ditetapkan; kalender memakai perkiraan 2 jam.':''}</span></div>`:''}
- <div class="row" style="gap:8px">${ids.length?`<div class="avs">${ids.slice(0,5).map(i=>`<span class="av ${avCls(i)}">${esc(initials(nameOf(i)||'A'))}</span>`).join('')}</div>`:''}<span class="small muted">${ids.length} orang hadir</span></div>
- ${isAdmin()?`<button class="btn sm" id="evAtur" style="align-self:flex-start">${ico('gear')} Atur acara ini</button>`:''}
- </div>`);
- document.querySelectorAll('#modal [data-rs]').forEach(b=>b.onclick=()=>{const [cc,s]=b.dataset.rs.split('|');closeModal();setRsvp(cc,s).then(()=>{if(s!=='going')openEvent(cc)})});
- const rb=$('#remBtn');if(rb)rb.onclick=()=>{S.prog.remind[c]=!S.prog.remind[c];saveProg();openEvent(c)};
- const cz=$('#cpZoom');if(cz)cz.onclick=()=>{navigator.clipboard.writeText(m.zoom).then(()=>toast('Tautan disalin')).catch(()=>toast('Pilih dan salin tautan di atas'))};
+ const e=evOf(c);if(!e)return;const r=myRsvp()[c],past=daysTo(e.d)<0,m=S.meta[c]||{},L=e.d?calLinks(e):null,ikut=r==='going';
+ const recs=S.recordings.filter(x=>x.session===c),zoomOk=/^https:\/\//i.test(m.zoom||'');
+ const aksi=past||e.rsvp===false?`<div class="notice">${e.rsvp===false?'Acara ini khusus undangan.':'Acara ini sudah berlangsung.'}</div>${recs.length?`<a class="btn primary" href="#kelas" data-close>${ico('play')} Tonton rekamannya</a>`:''}`
+  :`${ikut&&isZoom(e)&&zoomOk?`<a class="btn lg primary" href="${esc(m.zoom)}" target="_blank" rel="noopener">${ico('ext')} Buka Zoom</a><button class="btn sm" id="cpZoom">Salin tautan</button>`:''}${hadirBtn(c,r)}<span class="small muted">${ikut?(!L?'Tanggalnya menyusul dan akan muncul di sini.':isZoom(e)&&!zoomOk?'Tautan Zoom muncul di sini sebelum acara.':'Sampai ketemu di acaranya!'):!L?'Tekan Hadir kalau berminat. Tanggalnya menyusul.':isZoom(e)?'Tautan Zoom muncul setelah kamu daftar.':'Gratis, cukup sekali tekan.'}</span>`;
+ const lipat=lipatD('Tentang acara',e.who?`<p>${esc(e.who)}</p><p class="small muted">Diselenggarakan oleh YC Networking.</p>`:'')
+  +(!past&&L&&e.rsvp!==false?lipatD('Pengingat dan kalender',`<div class="row">${kalBtn(L)}<button class="btn sm ${S.prog.remind[c]?'going':''}" id="remBtn">${ico('bell')} ${S.prog.remind[c]?'Pengingat di aplikasi aktif':'Ingatkan saya di aplikasi'}</button></div><span class="small muted">Pengingat di aplikasi muncul mulai H-7.${!e.e&&e.s?' Jam selesai belum ditetapkan, jadi kalender memakai perkiraan 2 jam.':''}</span>`):'')
+  +(!past&&recs.length?lipatD('Rekaman',`<a class="btn sm" href="#kelas" data-close>${ico('play')} Buka Rekaman Kelas</a>`):'');
+ modal(evSheet({...e,id:c},`<span data-term="${STT[e.st]}">${esc(STAGE[e.st])}</span>`,aksi,lipat,isAdmin()?`<button class="btn sm" id="evAtur">${ico('gear')} Atur acara ini</button>`:''));
+ document.querySelectorAll('#modal [data-rs]').forEach(b=>b.onclick=()=>{const [cc,s]=b.dataset.rs.split('|');setRsvp(cc,s).then(()=>openEvent(cc))});
+ const rb=$('#remBtn');if(rb)rb.onclick=()=>{S.prog.remind[c]=!S.prog.remind[c];saveProg();openEvent(c);const d=[...document.querySelectorAll('#modal .ld')].find(x=>x.querySelector('#remBtn'));if(d)d.open=true};
+ const cz=$('#cpZoom');if(cz)cz.onclick=()=>{navigator.clipboard.writeText(m.zoom).then(()=>toast('Tautan disalin')).catch(()=>toast('Belum bisa menyalin. Tekan lama tombol Buka Zoom'))};
  const at=$('#evAtur');if(at)at.onclick=()=>openAtur(c);
 }
 function openReminders(){const up=upcomingGoing(14);
@@ -1614,38 +1689,71 @@ function vKomunitas(v){
   $('#kf').onsubmit=async e=>{e.preventDefault();await save('communities',{name:$('#kN').value.trim(),city:$('#kW').value.trim(),basis:$('#kB').value,focus:$('#kF').value.trim(),at:Date.now(),by:S.myId||'me'});closeModal();render();toast('Komunitas terdaftar dan tampil di peta Beranda')}};
 }
 
-/* ================= PEMBICARA (SPEAKERS) ================= */
+/* ================= NARASUMBER: direktori yang bisa diundang, per bidang =================
+   speakers/{id} (pengelola) dan speakersPublic/{id} (yang sudah ditampilkan):
+   name, bid, info (keahlian), bio, topik[], kota, cp (nama kontak), wa, mail */
+const bidNm=b=>BIDANG[b]?BIDANG[b][0]:'Umum';
+const mailOk=x=>/^[^\s@<>"?&]+@[^\s@<>"?&]+\.[^\s@<>"?&]+$/.test(x||''),waNo=x=>{const n=String(x||'').replace(/\D/g,'').replace(/^0/,'62');return n.length>=10&&n.length<=15?n:''};
+const nsPub=p=>({name:p.name,bid:p.bid||'',info:p.info||'',bio:p.bio||'',topik:p.topik||[],kota:p.kota||'',cp:p.cp||'',wa:p.wa||'',mail:p.mail||'',contoh:p.contoh||0,at:Date.now()});
+const nsList=()=>isAdmin()&&S.spkAll?S.spkAll:S.spkPub.map(x=>({...x,status:'umum'}));
 function vPembicara(v){
- const admin=isAdmin();
- const list=admin&&S.spkAll?S.spkAll:S.spkPub.map(x=>Object.assign({},x,{status:'umum'}));
- const order=[...MODULES,...CLINICS,...INTI].map(s=>s.c);
- const by={};list.forEach(s=>{(by[s.session]=by[s.session]||[]).push(s)});
- const sessions=order.filter(c=>by[c]);
- v.innerHTML=head('mic','n','Info','Pembicara','Profil pembicara tiap sesi: pembicara utama dan praktisi pendamping. Nama tampil untuk peserta setelah ada konfirmasi tertulis.')+
- (admin?`<div class="notice warn"><b>Tampilan panitia.</b> Semua nama berstatus <b>kandidat</b> sampai panitia menekan “Umumkan”. Sesuai Playbook, nama kandidat tidak diumumkan sebelum ada konfirmasi tertulis; peserta hanya melihat nama yang sudah diumumkan. Urutan daftar pembicara praktisi dipetakan ke nomor sesi; periksa sebelum mengumumkan.</div><div class="row"><button class="btn sm primary" id="addSpk">+ Tambah pembicara</button><button class="btn sm" id="impSpk">Impor daftar (tempel teks)</button></div>`:'')+
- (sessions.length?sessions.map(c=>{const s=sessOf(c);return `<section class="card stack"><div class="row between"><div class="row" style="flex-wrap:nowrap"><span class="mono pill p-s1">${c}</span><b>${esc(s?s.t:'')}</b></div><button class="btn sm" data-open="${c}">${ico('agenda')} ${esc(fmtD(s.d))}</button></div>
-  <div class="grid2">${by[c].sort((a,b)=>(a.role==='headliner'?0:1)-(b.role==='headliner'?0:1)).map(p=>`<div class="spk"><div class="av ${p.role==='headliner'?'':'prak'}">${esc(initials(p.name))}</div><div style="min-width:0" class="stack" style="gap:4px"><b>${esc(p.name)}</b><span class="small muted">${p.role==='headliner'?'Pembicara utama':'Praktisi pendamping'}${p.info?' · '+esc(p.info):''}</span>${admin?`<div class="row" style="gap:6px"><span class="pill ${p.status==='umum'?'p-ok':'p-pre'}">${p.status==='umum'?'Diumumkan':'Kandidat'}</span>${S.spkAll?`<button class="btn sm" data-pub="${esc(p.id)}">${p.status==='umum'?'Tarik':'Umumkan'}</button>`:''}</div>${p.src?`<span class="small muted">Sumber: ${esc(p.src)}</span>`:''}`:''}</div></div>`).join('')}</div></section>`}).join(''):`<div class="card empty"><b>Pembicara diumumkan bertahap</b>Nama pembicara tampil di sini setelah ada konfirmasi tertulis. Pantau Beranda untuk pengumuman berikutnya.</div>`);
- v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEvent(b.dataset.open));
- v.querySelectorAll('[data-pub]').forEach(b=>b.onclick=()=>togglePub(b.dataset.pub));
- const im=$('#impSpk');if(im)im.onclick=()=>{modal(`<form class="stack" id="if"><div class="row between"><h2>Impor daftar pembicara</h2><button type="button" class="btn sm" data-close>Batal</button></div><p class="small muted" style="margin:0">Satu baris satu orang, dipisah tanda <b>|</b>:<br><span class="mono">Sesi | Nama | utama/praktisi | Keterangan | Sumber</span><br>Semua masuk sebagai <b>kandidat</b> dan hanya terlihat panitia.</p><label class="sr" for="iT">Daftar</label><textarea id="iT" rows="10" placeholder="M2 | Nama Lengkap | praktisi | Jabatan, lembaga | Daftar 7 Nov"></textarea><span id="iE" class="pill p-warn" hidden></span><button class="btn primary">Impor</button></form>`);
-  $('#if').onsubmit=async e=>{e.preventDefault();const codes=[...MODULES,...CLINICS,...INTI].map(s=>s.c);const rows=[];
-   for(const [n,line] of $('#iT').value.split('\n').entries()){if(!line.trim())continue;const p=line.split('|').map(x=>x.trim());
-    if(p.length<3||!codes.includes(p[0].toUpperCase())||!p[1]||!['headliner','praktisi'].includes((p[2]||'').toLowerCase())){const er=$('#iE');er.hidden=false;er.textContent='Baris '+(n+1)+' tidak sesuai format.';return}
-    rows.push({session:p[0].toUpperCase(),name:p[1],role:p[2].toLowerCase(),info:p[3]||'',src:p[4]||'Impor panitia',status:'kandidat',at:Date.now()})}
-   e.submitter.disabled=true;let ok=0;
-   for(const d of rows){if(S.mode==='live'){try{await S.db.collection('speakers').add(d);ok++}catch(x){break}}else{S.spkAll=[...(S.spkAll||[]),Object.assign({id:'L'+Date.now()+ok},d)];ok++}}
-   closeModal();render();toast(ok+' pembicara diimpor sebagai kandidat')}};
- const as=$('#addSpk');if(as)as.onclick=()=>{modal(`<form class="stack" id="sf"><div class="row between"><h2>Tambah pembicara</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Nama<input type="text" id="sN" required maxlength="80"></label><label>Sesi<select id="sS">${[...MODULES,...CLINICS,...INTI].map(s=>`<option value="${s.c}">${s.c} · ${esc(s.t)}</option>`).join('')}</select></label><label>Peran<select id="sR"><option value="headliner">Pembicara utama</option><option value="praktisi">Praktisi pendamping</option></select></label><label>Keterangan<input type="text" id="sI" maxlength="120" placeholder="Jabatan / lembaga"></label><button class="btn primary">Simpan sebagai kandidat</button></form>`);
-  $('#sf').onsubmit=async e=>{e.preventDefault();const d={name:$('#sN').value.trim(),session:$('#sS').value,role:$('#sR').value,info:$('#sI').value.trim(),status:'kandidat',src:'Ditambahkan panitia di aplikasi',at:Date.now()};
-   if(S.mode==='live'){try{await S.db.collection('speakers').add(d)}catch(x){toast('Gagal menyimpan');return}}else{S.spkAll=[...(S.spkAll||[]),Object.assign({id:'L'+Date.now()},d)]}closeModal();render();toast('Pembicara tersimpan sebagai kandidat')}};
+ const admin=isAdmin(),all=nsList(),q=(S.nsq||'').trim().toLowerCase(),ada=Object.keys(BIDANG).filter(k=>all.some(p=>p.bid===k)),lain=all.some(p=>!BIDANG[p.bid]);
+ const list=all.filter(p=>!S.nsb||(S.nsb==='umum'?!BIDANG[p.bid]:p.bid===S.nsb)).filter(p=>!q||[p.name,p.info,bidNm(p.bid),p.kota,...(p.topik||[])].join(' ').toLowerCase().includes(q));
+ v.innerHTML=head('mic','n','Narasumber','Undang narasumber','Cari orang yang tepat untuk mengisi acara komunitasmu. Buka profilnya, lalu hubungi kontak person atau email manajemennya.')+
+ (admin?`<div class="row"><button class="btn sm primary" id="addSpk">${ico('plus')} Tambah narasumber</button><button class="btn sm" id="impSpk">Impor daftar</button></div>`:'')+
+ (all.length?`<label class="ksearch">${ico('search')}<span class="sr">Cari narasumber</span><input id="nsq" placeholder="Cari nama, topik, atau kota…" value="${esc(S.nsq||'')}"></label>
+ <div class="geser chips" role="group" aria-label="Bidang"><button class="chip" data-nsb="" aria-pressed="${!S.nsb}">Semua</button>${ada.map(k=>`<button class="chip" data-nsb="${k}" aria-pressed="${S.nsb===k}">${esc(BIDANG[k][0])}</button>`).join('')}${lain?`<button class="chip" data-nsb="umum" aria-pressed="${S.nsb==='umum'}">Umum</button>`:''}</div>
+ <div class="nsg">${list.map(p=>`<button class="ns" data-ns="${esc(p.id)}"><span class="kr-av" style="background:${bannerBg({bid:BIDANG[p.bid]?[p.bid]:[]})}" aria-hidden="true">${esc(initials(p.name))}</span><span class="ns-t"><b>${esc(p.name)}</b><small>${esc(p.info||bidNm(p.bid))}</small><span class="row" style="gap:6px"><span class="pill p-s1">${esc(bidNm(p.bid))}</span>${admin&&p.status!=='umum'?'<span class="pill p-pre">Belum tampil</span>':''}</span></span><span aria-hidden="true">›</span></button>`).join('')||'<div class="card empty"><b>Belum ada yang cocok</b>Coba bidang atau kata kunci lain.</div>'}</div>`
+ :`<div class="card empty"><b>Daftar narasumber sedang disiapkan</b>${admin?'Tambahkan narasumber pertama lewat tombol di atas.':'Nanti kamu bisa memilih narasumber sesuai bidang komunitasmu di sini.'}</div>`);
+ const q$=$('#nsq');if(q$)q$.oninput=()=>{S.nsq=q$.value;clearTimeout(S._nsT);S._nsT=setTimeout(()=>{render();const n=$('#nsq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
+ v.querySelectorAll('[data-nsb]').forEach(b=>b.onclick=()=>{S.nsb=b.dataset.nsb;render()});
+ v.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>openNs(b.dataset.ns));
+ const as=$('#addSpk');if(as)as.onclick=()=>openNsForm();const im=$('#impSpk');if(im)im.onclick=openNsImpor;
 }
+function openNs(id){const p=nsList().find(x=>x.id===id);if(!p)return;const admin=isAdmin()&&!!S.spkAll,wa=waNo(p.wa),mail=mailOk(p.mail)?p.mail:'',subj=encodeURIComponent('Undangan narasumber: '+p.name);
+ modal(`<div class="stack nsd"><div class="row between"><span class="pill p-s1">${esc(bidNm(p.bid))}</span><button class="btn sm" data-close>Tutup</button></div>
+ <div class="nsd-h"><span class="kr-av" style="background:${bannerBg({bid:BIDANG[p.bid]?[p.bid]:[]})}" aria-hidden="true">${esc(initials(p.name))}</span><div><h2>${esc(p.name)}</h2><span class="muted">${esc([p.info,p.kota].filter(Boolean).join(' · '))}</span></div></div>
+ ${p.contoh?'<span class="pill p-warn" style="align-self:flex-start">Profil contoh (fiktif)</span>':''}${p.bio?`<p style="margin:0">${esc(p.bio)}</p>`:''}
+ ${(p.topik||[]).length?`<div><b class="small">Bisa mengisi topik</b><div class="row" style="gap:6px;margin-top:6px">${p.topik.map(t=>`<span class="pill p-pre">${esc(t)}</span>`).join('')}</div></div>`:''}
+ <div class="nsk"><b>Hubungi untuk mengundang</b>${p.cp?`<span class="small">Kontak person: ${esc(p.cp)}</span>`:''}${mail?`<span class="small" style="overflow-wrap:anywhere">Email manajemen: ${esc(mail)}</span>`:''}
+ ${mail||wa?`<div class="row">${mail?`<a class="btn primary" href="mailto:${esc(mail)}?subject=${subj}">Kirim email</a>`:''}${wa?`<a class="btn ${mail?'':'primary'}" href="https://wa.me/${wa}" target="_blank" rel="noopener">Chat WhatsApp</a>`:''}</div>`:'<span class="small muted">Kontaknya menyusul.</span>'}</div>
+ ${admin?`<div class="row ev-kelola"><button class="btn sm" id="nsE">Ubah</button><button class="btn sm" data-pub="${esc(p.id)}">${p.status==='umum'?'Sembunyikan':'Tampilkan ke pengguna'}</button></div>`:''}</div>`);
+ const e=$('#nsE');if(e)e.onclick=()=>openNsForm(p);const b=document.querySelector('#modal [data-pub]');if(b)b.onclick=()=>{closeModal();togglePub(p.id)}}
+function openNsForm(p){if(!isAdmin())return;const x=p||{};
+ modal(`<form class="stack" id="sf"><div class="row between"><h2>${p?'Ubah':'Tambah'} narasumber</h2><button type="button" class="btn sm" data-close>Batal</button></div>
+ <label>Nama<input type="text" id="sN" required maxlength="80" value="${esc(x.name||'')}"></label>
+ <div class="grid2"><label>Bidang<select id="sB">${Object.entries(BIDANG).map(([k,[l]])=>`<option value="${k}" ${x.bid===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label><label>Kota<input type="text" id="sK" maxlength="40" value="${esc(x.kota||'')}" placeholder="mis. Bandung atau Online"></label></div>
+ <label>Keahlian (1 kalimat)<input type="text" id="sI" maxlength="120" value="${esc(x.info||'')}" placeholder="mis. Praktisi keuangan usaha kecil"></label>
+ <label>Topik yang bisa diisi (pisah koma)<input type="text" id="sT" maxlength="200" value="${esc((x.topik||[]).join(', '))}"></label>
+ <label>Profil singkat<textarea id="sD" rows="3" maxlength="400">${esc(x.bio||'')}</textarea></label>
+ <label>Nama kontak person<input type="text" id="sC" maxlength="60" value="${esc(x.cp||'')}"></label>
+ <div class="grid2"><label>Email manajemen<input type="email" id="sM" maxlength="120" value="${esc(x.mail||'')}"></label><label>WhatsApp kerja<input type="tel" id="sW" maxlength="20" value="${esc(x.wa||'')}" placeholder="08…"></label></div>
+ <label class="misi" style="margin:0"><input type="checkbox" id="sS" ${p&&(p.mail||p.wa||p.cp)?'checked':''}><span>Pemilik kontak sudah setuju kontaknya ditampilkan</span></label>
+ <span id="sX" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Simpan</button></form>`);
+ $('#sf').onsubmit=async e=>{e.preventDefault();const g=i=>$(i).value.trim(),salah=t=>{$('#sX').hidden=false;$('#sX').textContent=t};
+  const d={name:g('#sN'),bid:$('#sB').value,kota:g('#sK'),info:g('#sI'),topik:g('#sT').split(',').map(t=>t.trim()).filter(Boolean).slice(0,6),bio:g('#sD'),cp:g('#sC'),mail:g('#sM'),wa:g('#sW')};
+  if(!d.name)return salah('Isi namanya dulu.');if(d.mail&&!mailOk(d.mail))return salah('Periksa lagi alamat emailnya.');if(d.wa&&!waNo(d.wa))return salah('Periksa lagi nomor WhatsApp-nya.');
+  if((d.cp||d.mail||d.wa)&&!$('#sS').checked)return salah('Minta persetujuan pemilik kontak dulu, lalu centang.');
+  if(S.mode==='live'){try{if(p){await S.db.doc('speakers/'+p.id).update(d);if(p.status==='umum')await S.db.doc('speakersPublic/'+p.id).set(nsPub({...p,...d}))}else await S.db.collection('speakers').add({...d,status:'kandidat',at:Date.now()})}catch(q){return salah(pesanGagal(q))}}
+  else if(p){Object.assign(p,d);nsSegar()}else{S.spkAll=[...(S.spkAll||[]),{id:'L'+Date.now(),...d,status:'kandidat',at:Date.now()}];nsSegar()}
+  closeModal();render();toast(p?'Narasumber diperbarui':'Tersimpan. Buka profilnya untuk menampilkan ke pengguna')}}
+function openNsImpor(){const kunci=t=>Object.keys(BIDANG).find(k=>nmKey(BIDANG[k][0])===nmKey(t))||'';
+ modal(`<form class="stack" id="if"><div class="row between"><h2>Impor daftar narasumber</h2><button type="button" class="btn sm" data-close>Batal</button></div><p class="small muted" style="margin:0">Satu baris satu orang, dipisah tanda <b>|</b>:<br><span class="mono">Nama | Bidang | Keahlian | Kota</span><br>Kontaknya diisi lewat tombol Ubah setelah ada persetujuan. Semua baru tampil setelah kamu tekan “Tampilkan ke pengguna”.</p><label class="sr" for="iT">Daftar</label><textarea id="iT" rows="8" placeholder="Nama Lengkap | Pendidikan | Guru dan penulis | Bandung"></textarea><span id="iE" class="pill p-warn" role="alert" hidden></span><button class="btn primary">Impor</button></form>`);
+ $('#if').onsubmit=async e=>{e.preventDefault();const rows=[];
+  for(const [n,line] of $('#iT').value.split('\n').entries()){if(!line.trim())continue;const p=line.split('|').map(x=>x.trim());
+   if(!p[0]||!kunci(p[1])){const er=$('#iE');er.hidden=false;er.textContent='Baris '+(n+1)+' belum sesuai. Periksa nama dan bidangnya.';return}
+   rows.push({name:p[0].slice(0,80),bid:kunci(p[1]),info:(p[2]||'').slice(0,120),kota:(p[3]||'').slice(0,40),status:'kandidat',at:Date.now()})}
+  if(!rows.length)return;e.submitter.disabled=true;let ok=0;
+  for(const d of rows){if(S.mode==='live'){try{await S.db.collection('speakers').add(d);ok++}catch(x){break}}else{S.spkAll=[...(S.spkAll||[]),{id:'L'+Date.now()+ok,...d}];ok++}}
+  nsSegar();closeModal();render();toast(ok+' narasumber diimpor')}}
+/* mode lokal: daftar pengguna mengikuti yang sudah ditampilkan */
+function nsSegar(){if(S.mode==='live')return;S.spkPub=(S.spkAll||[]).filter(x=>x.status==='umum');persistLocal()}
 async function togglePub(id){
  const p=(S.spkAll||[]).find(x=>x.id===id);if(!p)return;const pub=p.status!=='umum';
- if(S.mode==='live'){try{await S.db.doc('speakers/'+id).update({status:pub?'umum':'kandidat'});if(pub)await S.db.doc('speakersPublic/'+id).set({name:p.name,session:p.session,role:p.role,info:p.info||'',at:Date.now()});else await S.db.doc('speakersPublic/'+id).delete()}catch(x){toast('Gagal mengubah status');return}}
- else{p.status=pub?'umum':'kandidat';render()}
- toast(pub?p.name+' diumumkan ke peserta':p.name+' ditarik dari tampilan peserta');
+ if(S.mode==='live'){try{await S.db.doc('speakers/'+id).update({status:pub?'umum':'kandidat'});if(pub)await S.db.doc('speakersPublic/'+id).set(nsPub(p));else await S.db.doc('speakersPublic/'+id).delete()}catch(x){toast('Gagal mengubah status');return}}
+ else{p.status=pub?'umum':'kandidat';nsSegar();render()}
+ toast(pub?p.name+' sudah tampil ke pengguna':p.name+' disembunyikan dari pengguna');
 }
-
 /* ================= CEK KESEHATAN ================= */
 function scoreAssess(a){const total=a.reduce((x,y)=>x+y,0);let cl=total<=16?'Orbit Awal':total<=24?'Orbit Tumbuh':'Orbit Inti',corrected=false;if(cl==='Orbit Inti'&&(a[7]===1||a[9]===1)){cl='Orbit Tumbuh';corrected=true}return {total,cl,corrected}}
 function vAsesmen(v){
@@ -2529,11 +2637,9 @@ function vMulai(v){
   </div>
   <div class="orbit-wrap">${orbitSVG()}${RM()?'':`<button class="orbit-ctl" id="orbBtn" aria-pressed="${ORB.paused}">${orbBtnHTML()}</button>`}<div class="legend"><span><i style="background:#0A7D79"></i>Anchor wilayah</span><span><i style="background:#F2A93B"></i>Komunitas lain</span></div></div></section>
  ${startHTML()}
- <section class="land-sec"><span class="eyebrow">Cara belajar</span><h2>Satu langkah kecil, pemahaman yang lebih besar.</h2>
-  <div class="how4"><div><span>1</span><b>Tonton video</b><small>2–3 menit. Teksnya tampil di layar, bisa dijeda dan dipercepat.</small></div><div><span>2</span><b>Baca modul</b><small>Materi lengkap + lembar kerja buat dikerjain bareng pengurus.</small></div><div><span>3</span><b>Konfirmasi paham</b><small>Centang “udah paham”, dapat XP.</small></div><div><span>4</span><b>Lulus kuis</b><small>Minimal 4 dari 5, pertemuan tercatat tuntas.</small></div></div></section>
- ${ladderHTML()}
- <section class="land-sec two"><div><span class="eyebrow">XP & peringkat</span><h2>Naik peringkat dengan belajar, bukan dengan mengulang.</h2><p class="muted">XP bertambah dari video, kuis, dan misi baru. Koin bisa ditukar dengan bingkai avatar dan latar kartu. Ini perjalanan, bukan perlombaan.</p><a class="btn" href="#profil">Lihat Profil & XP</a></div>
-  <ol class="rankstrip">${RANKS.map((r,j)=>`<li><span style="background:${r[3]}">${j+1}</span><b>${esc(r[0])}</b><small>${r[2].toLocaleString('id-ID')} XP</small></li>`).join('')}</ol></section>
+ <section class="stack" style="gap:10px"><details class="card runbox"><summary><b>Cara belajar</b></summary><ol class="kp lip"><li>Tonton video 2–3 menit.</li><li>Baca modul dan kerjakan lembar kerjanya.</li><li>Centang “udah paham”.</li><li>Lulus kuis, minimal 4 dari 5.</li></ol></details>
+ <details class="card runbox"><summary><b>Tiga Stage</b></summary><div class="lip">${ladderHTML()}</div></details>
+ <details class="card runbox"><summary><b>XP, peringkat, dan koin</b></summary><div class="stack lip"><p style="margin:0">XP bertambah dari video, kuis, dan misi baru, lalu menaikkan peringkatmu. Koin bisa ditukar dengan bingkai dan latar profil.</p><a class="btn sm" href="#profil" style="align-self:flex-start">Lihat profil</a></div></details></section>
  <section class="land-sec"><span class="eyebrow">Lebih dari belajar</span><h2>Kenal komunitas lain, datang ke acara, lanjut belajar.</h2>
   <div class="tiles"><a class="tile" href="#jelajah"><span>🏘️</span><b>Komunitas</b><small>Cari komunitas & kreator, gabung, ajak kolaborasi.</small></a><a class="tile" href="#acara"><span>🎟️</span><b>Acara</b><small>Acara dari panitia dan komunitas.</small></a><a class="tile" href="#kelas"><span>🎓</span><b>Rekaman Kelas</b><small>Rekaman sesi, dipotong per bagian.</small></a><a class="tile" href="#ruang"><span>💬</span><b>Obrolan</b><small>Ngobrol lintas komunitas per topik.</small></a></div></section>
  <section class="land-cta"><h2>Nggak perlu tahu semuanya untuk mulai.</h2><p>Cukup satu video hari ini.</p><button class="btn primary lg" id="lStart2">${ico('play')} Mulai sekarang</button></section>`;
@@ -2543,21 +2649,36 @@ function vMulai(v){
 }
 
 /* ================= PROFIL & XP ================= */
+const TINGKAT={Biasa:'Basic',Langka:'Rare',Istimewa:'Legend'};
+const koleksiSw=it=>it[1]==='avatar'?`<span class="kk-av" style="background:${it[5]}" aria-hidden="true">${avInner()}</span>`:`<span class="kk-bg" style="background:${it[5]}" aria-hidden="true"></span>`;
 function vProfil(v){
- const xp=xpTotal(),ri=rankOf(xp),earned=badgesEarned(),g=G();
- v.innerHTML=head('star','o','Profil & XP','Profil & perjalananmu','XP buat naik peringkat, koin buat koleksi. XP cuma nambah dari materi, kuis, dan aksi baru, bukan dari ngulang. Tenang, ini perjalanan, bukan perlombaan.')+
- `<div class="ak-top">${rankCardHTML()}<div class="card stack" style="gap:8px"><span class="eyebrow">Dari mana XP-mu?</span><table class="xpt"><tbody>${xpParts().map(p=>`<tr><td>${esc(p[0])}</td><td class="muted small">${esc(p[2])}</td><td><b>${p[1]}</b></td></tr>`).join('')}<tr class="tot"><td colspan="2">Total</td><td><b>${xp}</b></td></tr></tbody></table></div></div>
- <section class="stack"><h2>Peta peringkat</h2><ol class="ranks">${RANKS.map((r,j)=>`<li class="${j<=ri?'got':''} ${j===ri?'now':''}"><span class="rb" style="background:${r[3]}">${j+1}</span><b>${esc(r[0])}</b><span class="small muted">${esc(r[1])}</span><span class="mono">${r[2].toLocaleString('id-ID')} XP</span></li>`).join('')}</ol></section>
- <section class="stack"><h2>Badge</h2><div class="badges">${BADGES.map(b=>`<div class="bdg ${earned.has(b[0])?'got':''}" aria-label="${esc(b[1])}: ${esc(b[2])}${earned.has(b[0])?', sudah didapat':', belum'}"><span class="be" aria-hidden="true">${earned.has(b[0])?b[3]:'🔒'}</span><b>${esc(b[1])}</b><span class="small muted">${esc(b[2])}</span></div>`).join('')}</div></section>
- <section class="stack"><div class="row between"><h2>Tukar koin</h2><span class="pill p-s1">🪙 ${lpBal()} koin</span></div><p class="muted small" style="margin:0">Tukar koin dengan bingkai avatar dan latar kartu profil. Item yang udah dimiliki tinggal dipakai.</p>
-  <div class="shop">${SHOP.map(it=>{const own=g.owned.includes(it[0]),use=g.av===it[0]||g.bg===it[0];return `<div class="item">${it[1]==='avatar'?`<span class="sw round fr" style="background:${it[5]}" aria-hidden="true">${avInner()}</span>`:`<span class="sw" style="background:${it[5]}" aria-hidden="true"></span>`}<b>${esc(it[2])}</b><span class="small muted">${it[1]==='avatar'?'Bingkai avatar':'Latar kartu'} · ${esc(it[3])}</span>${own?`<button class="btn sm ${use?'going':''}" data-use="${it[0]}">${use?'✓ Dipakai':'Pakai'}</button>`:`<button class="btn sm" data-buy="${it[0]}">${it[4]} koin</button>`}</div>`}).join('')}</div></section>
- <section class="stack"><div class="row between"><h2>Papan Semangat</h2><label class="misi" style="margin:0"><input type="checkbox" id="optB" ${g.board?'checked':''}><span>Tampilkan XP-ku</span></label></div><p class="muted small" style="margin:0">Opsional. Cuma nama, komunitas, dan total XP yang tampil. Tujuannya saling nyemangatin, bukan saling bandingin.</p><div class="grid2"><div class="card stack" style="gap:6px"><b>Paling rajin belajar</b><ol class="lb" id="lbP"></ol></div><div class="card stack" style="gap:6px"><b>Komunitas paling semangat</b><ol class="lb" id="lbK"></ol></div></div></section>`;
+ const xp=xpTotal(),ri=rankOf(xp),earned=badgesEarned(),g=G(),tk=S.tkTab||'avatar',lip=(t,k,isi)=>`<details class="card runbox"><summary><b>${t}</b><span class="small muted">${k}</span></summary><div class="stack lip">${isi}</div></details>`;
+ v.innerHTML=head('star','o','Profil','Profil kamu','')+rankCardHTML()+
+ `<section class="tukar" aria-label="Tukar koin"><div class="tk-h"><div><h2>Tukar Koin</h2><p>Bikin profilmu lebih kamu.</p></div><span class="tk-s">🪙 <b>${lpBal()}</b></span></div>
+  <div class="tk-t" role="group" aria-label="Jenis koleksi">${[['avatar','Bingkai'],['bg','Latar']].map(([k,l])=>`<button data-tk="${k}" aria-pressed="${tk===k}">${l}</button>`).join('')}</div>
+  <div class="shop">${SHOP.filter(it=>it[1]===tk).map(it=>{const own=g.owned.includes(it[0]),use=g.av===it[0]||g.bg===it[0];return `<button class="kk kk-${it[3].toLowerCase()} ${use?'on':''}" data-kk="${it[0]}">${koleksiSw(it)}<b>${esc(it[2].replace(/^(Bingkai|Latar) /,''))}</b><span class="kk-r">${TINGKAT[it[3]]||it[3]}</span><span class="kk-p">${use?'✓ Dipakai':own?'Punyamu':'🪙 '+it[4]}</span></button>`}).join('')}</div></section>
+ <section class="baris"><div class="baris-h"><h2>Lencana</h2><span class="small muted">${BADGES.filter(b=>earned.has(b[0])).length} dari ${BADGES.length}</span></div><div class="geser">${[...BADGES].sort((a,b)=>earned.has(b[0])-earned.has(a[0])).map(b=>`<button class="lc ${earned.has(b[0])?'got':''}" data-lc="${b[0]}"><span aria-hidden="true">${b[3]}</span><b>${esc(b[1])}</b><small>${earned.has(b[0])?'Didapat':'Belum'}</small></button>`).join('')}</div></section>
+ <section class="stack" style="gap:10px">
+ ${lip('Bedanya peringkat, lencana, dan koin','',`<ul class="kp"><li><b>Peringkat</b> menunjukkan sejauh apa perjalananmu. Naik otomatis dari total XP.</li><li><b>Lencana</b> adalah tanda satu pencapaian tertentu. Sekali didapat, jadi milikmu.</li><li><b>Koin</b> untuk ditukar dengan bingkai dan latar profil. Menukar koin tidak mengurangi XP.</li></ul>`)}
+ ${lip('Tingkatan peringkat',`${ri+1} dari ${RANKS.length}`,`<ol class="rk-l2">${RANKS.map((r,j)=>`<li class="${j===ri?'now':''}"><span style="background:${r[3]}">${j<=ri?'✓':j+1}</span><b>${esc(r[0])}</b><small>${r[2].toLocaleString('id-ID')} XP</small></li>`).join('')}</ol>`)}
+ ${lip('Asal XP kamu',`${xp.toLocaleString('id-ID')} XP`,`<table class="xpt"><tbody>${xpParts().filter(p=>p[1]).map(p=>`<tr><td>${esc(p[0])}</td><td class="muted small">${esc(p[2])}</td><td><b>${p[1]}</b></td></tr>`).join('')||'<tr><td colspan="3">Belum ada. Mulai dari satu video di Orbit.</td></tr>'}</tbody></table><span class="small muted">XP bertambah dari materi, kuis, dan aksi baru, bukan dari mengulang.</span>`)}
+ ${lip('Papan Semangat','opsional',`<label class="misi" style="margin:0"><input type="checkbox" id="optB" ${g.board?'checked':''}><span>Tampilkan XP-ku di sini</span></label><span class="small muted">Yang tampil hanya nama, komunitas, dan total XP.</span><b>Paling rajin belajar</b><ol class="lb" id="lbP"></ol><b>Komunitas paling semangat</b><ol class="lb" id="lbK"></ol>`)}</section>`;
  wireRank(v);
- v.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=SHOP.find(s=>s[0]===b.dataset.buy);if(lpBal()<it[4]){toast('Koin kamu belum cukup. Kumpulin dari video, kuis, dan absen harian ya 🪙');return}g.spent+=it[4];g.owned.push(it[0]);if(it[1]==='avatar')g.av=it[0];else g.bg=it[0];saveProg();toast(it[2]+' jadi milikmu ✨');render()});
- v.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{const it=SHOP.find(s=>s[0]===b.dataset.use);if(it[1]==='avatar')g.av=g.av===it[0]?'':it[0];else g.bg=g.bg===it[0]?'':it[0];saveProg();render()});
+ v.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{S.tkTab=b.dataset.tk;render()});
+ v.querySelectorAll('[data-kk]').forEach(b=>b.onclick=()=>openKoleksi(b.dataset.kk));
+ v.querySelectorAll('[data-lc]').forEach(b=>b.onclick=()=>{const x=BADGES.find(y=>y[0]===b.dataset.lc),d=earned.has(x[0]);modal(`<div class="stack lc-d"><span class="lc-b ${d?'got':''}" aria-hidden="true">${x[3]}</span><h2>${esc(x[1])}</h2><p>${d?'Sudah kamu dapatkan 🎉':'Cara dapat:'} ${esc(x[2])}</p><button class="btn primary" data-close>Oke</button></div>`)});
+ const lb=$('#optB').closest('details');lb.open=!!S.lbBuka;lb.ontoggle=()=>{S.lbBuka=lb.open};
  $('#optB').onchange=async e=>{g.board=e.target.checked;saveProg();if(S.mode==='live'){if(g.board)syncBoard();else{try{await S.db.doc('board/'+S.myId).delete()}catch(x){}}}render()};
  drawBoard();
 }
+/* coba dulu di kartu profil, baru tukar */
+function openKoleksi(id){const it=SHOP.find(s=>s[0]===id);if(!it)return;const g=G(),k=it[1]==='avatar'?'av':'bg',own=g.owned.includes(id),use=g[k]===id,krg=it[4]-lpBal(),xp=xpTotal();
+ modal(`<div class="stack kk-d"><div class="row between"><span class="kk-r2 kk-${it[3].toLowerCase()}">${TINGKAT[it[3]]||it[3]}</span><button class="btn sm" data-close>Tutup</button></div>
+ <div class="kk-lihat" style="background:${k==='bg'?it[5]:bgStyle()}"><span class="kk-av" style="background:${k==='av'?it[5]:avatarStyle()}">${avInner()}</span><b>${esc(S.prog.kom||nameOf(S.myId)||'Kamu')}</b><small>${esc(RANKS[rankOf(xp)][0])}</small></div>
+ <h2>${esc(it[2])}</h2>
+ ${own?`<button class="btn lg primary" data-use="${id}">${use?'Lepas':'Pakai sekarang'}</button>`:krg>0?`<button class="btn lg" disabled>Kurang ${krg} koin lagi</button><p class="small muted" style="margin:0">Cara cepat dapat koin: absen harian +${LPR.claim}, lulus kuis +${LPR.quiz}, tonton video +${LPR.ep}.</p>`:`<button class="btn lg primary" data-buy="${id}">Tukar 🪙 ${it[4]}</button>`}</div>`);
+ const b=document.querySelector('#modal [data-buy]');if(b)b.onclick=()=>{if(lpBal()<it[4]||g.owned.includes(id))return;g.spent+=it[4];g.owned.push(id);g[k]=id;saveProg();closeModal();render();toast(it[2]+' sekarang punyamu ✨')};
+ const u=document.querySelector('#modal [data-use]');if(u)u.onclick=()=>{g[k]=use?'':id;saveProg();closeModal();render()}}
 function drawBoard(){const lp=$('#lbP'),lk=$('#lbK');if(!lp)return;
  let rows=S.mode==='live'?S.board.slice():[{id:'x1',xp:1240,kom:'Langkah Hijau (contoh)'},{id:'x2',xp:860,kom:'Teman Belajar'},{id:'x3',xp:520,kom:'Ruang Tenang (contoh)'}];
  if(S.mode!=='live'&&G().board)rows.push({id:'me',xp:xpTotal(),kom:S.prog.kom||'Komunitasmu'});
@@ -2620,20 +2741,20 @@ function vCircle(v){const c=allCircles().find(x=>x.id===(S.ci||{}).open);if(c)re
 function wireCircles(root){root.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>joinSp(b.dataset.join));root.querySelectorAll('[data-gosp]').forEach(b=>b.onclick=()=>setCur(b.dataset.gosp));root.querySelectorAll('[data-follow]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFollow(b.dataset.follow)});
  root.querySelectorAll('[data-circ]').forEach(b=>b.onclick=()=>{S.ci=S.ci||{tab:'komunitas',bid:'',q:''};S.ci.open=b.dataset.circ;if(route()!=='circle')location.hash='circle';else{render();$('#main').scrollTop=0}})}
 function matches(c){const need=(c.butuh||[]).join(' ').toLowerCase();return allCircles().filter(x=>x.id!==c.id&&(x.kuat||x.open||[]).some(k=>need&&need.split(/[ ,]+/).some(w=>w.length>4&&k.toLowerCase().includes(w)))).slice(0,3)}
-function vCircleProfile(v,c){const rm=roomOf(c),evs=circleEvents(c),mt=matches(c);
- const kv=(k,val)=>val?`<div><dt>${k}</dt><dd>${esc(String(val))}</dd></div>`:'';
- v.innerHTML=`<button class="btn sm" id="back">‹ Semua komunitas</button>
- <section class="cprof"><div class="cp-banner" style="background:${bannerBg(c)}"></div><div class="cp-head"><div class="clogo big ${c.type==='kreator'?'round':''}">${esc(initials(c.n))}</div><div style="min-width:0;flex:1"><div class="row" style="gap:6px">${c.anchor?'<span class="pill p-ok">✓ Anchor</span>':''}${c.contoh?'<span class="pill p-warn">Profil contoh (fiktif)</span>':''}<span class="pill p-pre">${c.type==='kreator'?'Kreator':'Komunitas'}</span></div><h1 style="font-size:1.8rem">${esc(c.n)}</h1><span class="muted">${esc(c.tag||'')}</span></div>
-  <div class="row">${joinBtn(c)}<button class="btn" id="kolab">🤝 Ajak kolaborasi</button><button class="btn" id="share">Bagikan</button></div></div>
-  <div class="cp-stats"><div><b>${rm?memCount(rm).toLocaleString('id-ID'):followers(c.id)}</b><span>${rm?'Anggota':'Pengikut'}</span></div><div><b>${evs.length}</b><span>Acara</span></div><div><b>${esc(lvNm(c.cl)||'—')}</b><span data-term="klaster">Level</span></div></div></section>
- <div class="grid-ak"><div class="stack">
-  <section class="card stack"><b>Tentang</b><p style="margin:0">${esc(c.desc||'Profil lengkap menyusul. Pengurus bisa melengkapinya setelah komunitasnya didaftarkan.')}</p><dl class="kv">${kv('Wilayah',c.w)}${kv('Basis',c.basis)}${kv('Berdiri',c.since)}${kv('Skala',c.size)}${kv('Platform',c.plat)}${kv('Jangkauan',c.reach)}${kv('Audiens',c.aud)}${kv('Penggerak',c.by)}</dl>
-   <div class="row" style="gap:6px">${(c.bid||[]).map(b=>`<span class="tagb" style="--c:${BIDANG[b][1]}">${esc(BIDANG[b][0])}</span>`).join('')||'<span class="small muted">Bidang menyusul</span>'}</div></section>
-  ${c.type==='kreator'?`<section class="card stack"><b>Terbuka untuk</b><div class="row" style="gap:6px">${(c.open||[]).map(o=>`<span class="pill p-s1">${esc(o)}</span>`).join('')||'<span class="small muted">Belum diisi</span>'}</div></section>`:
-  `<section class="kk"><div class="card stack"><b>💪 Kekuatan</b>${(c.kuat||[]).length?`<ul>${c.kuat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="small muted">Belum diisi</span>'}</div><div class="card stack"><b>🙏 Lagi butuh</b>${(c.butuh||[]).length?`<ul>${c.butuh.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="small muted">Belum diisi</span>'}</div></section>`}
-  <section class="stack"><h2>Acara dari ${esc(c.n)}</h2>${evs.length?`<div class="pgrid">${evs.map(posterCard).join('')}</div>`:'<div class="card empty"><b>Belum ada acara</b>Ikuti dulu, nanti acara barunya muncul di Beranda.</div>'}</section></div>
-  <aside class="stack">${mt.length?`<div class="card stack" style="gap:8px"><span class="eyebrow">Cocok diajak kolaborasi</span>${mt.map(x=>`<button class="mini" data-circ="${x.id}"><span class="clogo sm ${x.type==='kreator'?'round':''}">${esc(initials(x.n))}</span><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${esc((x.kuat||x.open||[]).slice(0,2).join(' · '))}</span></span></button>`).join('')}<span class="small muted">Dicocokkan dari kebutuhan ${esc(c.n)} dan kekuatan komunitas lain.</span></div>`:''}
-  <div class="card stack" style="gap:6px"><span class="eyebrow">Tips kolab</span><span class="small">Petakan 3 kekuatan & 3 kebutuhan, lalu tulis kesepakatan: tujuan, peran, durasi. Materi lengkapnya ada di Orbit, Modul #10.</span><a class="btn sm" href="#akademi">Buka materi</a></div></aside></div>`;
+function vCircleProfile(v,c){const rm=roomOf(c),evs=circleEvents(c),mt=matches(c),kre=c.type==='kreator',lv=lvNm(c.cl);
+ const kv=(k,val)=>val?`<div><dt>${k}</dt><dd>${esc(String(val))}</dd></div>`:'',ul=(t,l)=>(l||[]).length?`<b>${t}</b><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ const lip=(t,isi)=>isi?`<details class="card runbox"><summary><b>${t}</b></summary><div class="stack lip">${isi}</div></details>`:'',kk=ul('Kekuatan',c.kuat)+ul('Lagi butuh',c.butuh);
+ const data=kv('Wilayah',c.w)+kv('Basis',c.basis)+kv('Berdiri',c.since)+kv('Skala',c.size)+kv('Platform',c.plat)+kv('Jangkauan',c.reach)+kv('Audiens',c.aud)+kv('Penggerak',c.by)+kv('Level',lv);
+ v.innerHTML=`<button class="btn sm" id="back" style="align-self:flex-start">‹ ${kre?'Semua kreator':'Semua komunitas'}</button>
+ <section class="pk"><div class="clogo big ${kre?'round':''}" style="background:${bannerBg(c)}">${esc(initials(c.n))}</div><h1>${esc(c.n)}</h1><p>${esc(c.tag||'')}</p>
+  <div class="row" style="gap:6px;justify-content:center">${c.anchor?'<span class="pill p-ok" data-term="anchor">✓ Anchor</span>':''}${c.contoh?'<span class="pill p-warn">Contoh (fiktif)</span>':''}${(c.bid||[]).map(b=>`<span class="tagb" style="--c:${BIDANG[b][1]}">${esc(BIDANG[b][0])}</span>`).join('')}</div>
+  <div class="row pk-a">${joinBtn(c)}<button class="btn sm" id="kolab">Ajak kolaborasi</button><button class="btn sm" id="share">Bagikan</button></div>
+  <span class="small muted">${rm?memCount(rm).toLocaleString('id-ID')+' anggota':followers(c.id)+' pengikut'} · ${evs.length} acara</span></section>
+ <p class="pk-d">${esc(c.desc||'Profil lengkap menyusul.')}</p>
+ ${kre&&(c.open||[]).length?`<section class="stack" style="gap:8px"><h2 class="evh">Bisa diajak</h2><div class="row" style="gap:6px">${c.open.map(o=>`<span class="pill p-s1">${esc(o)}</span>`).join('')}</div></section>`:''}
+ ${evs.length?`<section class="stack"><h2 class="evh">Acara</h2><div class="evms">${evs.map(evMini).join('')}</div></section>`:''}
+ <section class="stack" style="gap:10px">${lip('Kekuatan dan kebutuhan',kk)}${lip('Data lengkap',data?`<dl class="kv">${data}</dl>`:'')}
+ ${lip('Cocok diajak kolaborasi',mt.map(x=>`<button class="mini" data-circ="${x.id}"><span class="clogo sm ${x.type==='kreator'?'round':''}">${esc(initials(x.n))}</span><span style="min-width:0"><b>${esc(x.n)}</b><span class="small muted">${esc((x.kuat||x.open||[]).slice(0,2).join(' · '))}</span></span></button>`).join(''))}</section>`;
  $('#back').onclick=()=>{S.ci.open=null;S.jv=c.type==='kreator'?'kre':'kom';location.hash='jelajah'};
  wireCircles(v);v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));
  $('#kolab').onclick=()=>{modal(`<form class="stack" id="kf2"><div class="row between"><h2>Ajak ${esc(c.n)} kolaborasi</h2><button type="button" class="btn sm" data-close>Batal</button></div><label>Ide kolaborasinya<textarea id="kT" rows="4" required maxlength="600" placeholder="Contoh: bikin kelas + aksi bersih sungai bareng, Desember ini…"></textarea></label><span class="small muted">Ajakan terbit di Kabar dengan topik “Ide kolaborasi” dan menyebut ${esc(c.n)}. Jangan cantumkan nomor pribadi; lanjutkan di Obrolan.</span><button class="btn primary">Kirim ajakan</button></form>`);
@@ -2705,12 +2826,12 @@ function posterSVG(e){if(okPoster(e.poster))return `<img class="posterimg" src="
 function posterCard(e){const r=myRsvp()[e.id],past=daysTo(e.d)<0,x=e.d?pd(e.d):null;
  return `<button class="pcard ${past?'past':''}" data-ev="${esc(e.id)}" aria-label="${esc(e.t)}, ${esc(fmtD(e.d))}, ${esc(e.mode||'')}, ${esc(nAud(e.aud))}"><div class="poster">${posterSVG(e)}${e.contoh?'<span class="pill p-warn ctag">Contoh</span>':''}</div>
  <div class="pmeta"><div class="row" style="gap:6px"><span class="pill ${past?'p-pre':'p-s1'}">${past?'Selesai':x?'Akan datang':SOON}</span>${r==='going'?'<span class="pill p-ok">✓ Kamu hadir</span>':''}</div><b>${esc(e.t)}</b><span class="small muted">${x?`${x.getDate()} ${BULAN[x.getMonth()]} ${x.getFullYear()} · `:''}${esc(e.mode||'')} · ${esc(nAud(e.aud))}</span><span class="small org">${esc(e.orgName||'')}</span></div></button>`}
-function openAnyEvent(id){if(evOf(id))return openEvent(id);const e=allEvents().find(x=>x.id===id);if(!e)return;const r=myRsvp()[id],past=daysTo(e.d)<0,ids=goingIds(id);
- const L=e.d?calLinks({...e,place:e.place||e.mode}):null,atur=e.doc&&(milikku(e.by)||isAdmin());
- modal(`<div class="stack"><div class="row between"><span class="pill p-s1">${esc(e.mode)} · ${esc(e.aud)}</span><button class="btn sm" data-close>Tutup</button></div><div class="ev-modal"><div class="poster">${posterSVG(e)}</div><div class="stack" style="gap:8px">${e.contoh?'<span class="pill p-warn" style="align-self:flex-start">Acara contoh (fiktif)</span>':''}<h2>${esc(e.t)}</h2><span class="muted">${esc(fmtD(e.d))}${jamOf(e)} · ${esc(e.place||'')}</span><span class="small">Oleh <button class="linkbtn" data-circ="${esc(e.org||'')}">${esc(e.orgName||'')}</button> · ${esc(e.fee||'Gratis')}</span><p style="margin:0">${esc(e.desc||'')}</p>
- ${past?'<div class="notice">Acara ini sudah lewat.</div>':`<b>Kamu hadir?</b><div class="seg lg" role="group" aria-label="Kehadiran"><button class="yes" data-rs="${esc(id)}|going" aria-pressed="${r==='going'}">${ico('check')} Hadir</button><button class="no" data-rs="${esc(id)}|not" aria-pressed="${r==='not'}">Tidak hadir</button></div>${e.d?`<div class="row"><a class="btn sm" href="${esc(L.g)}" target="_blank" rel="noopener">${ico('agenda')} Google Calendar</a><a class="btn sm" href="${esc(L.o)}" target="_blank" rel="noopener">${ico('agenda')} Outlook</a></div>`:'<span class="small muted">Tanggalnya menyusul. Tekan Hadir kalau berminat.</span>'}`}
- <span class="small muted">${ids.length} orang hadir${/^Khusus /.test(nAud(e.aud))?' · '+nAud(e.aud)+', mohon dihormati ya':''}</span>
- ${atur?`<button class="btn sm" id="tglEv" style="align-self:flex-start">${ico('gear')} ${e.d?'Ubah':'Isi'} tanggal dan poster</button>`:''}${e.doc&&(milikku(e.by)||isUtama())?'<button class="btn sm" id="delEv" style="align-self:flex-start">Hapus acara</button>':''}</div></div></div>`);
+function openAnyEvent(id){if(evOf(id))return openEvent(id);const e=allEvents().find(x=>x.id===id);if(!e)return;const r=myRsvp()[id],past=daysTo(e.d)<0;
+ const L=e.d?calLinks({...e,place:e.place||e.mode}):null,atur=e.doc&&(milikku(e.by)||isAdmin()),hapus=e.doc&&(milikku(e.by)||isUtama()),khusus=/^Khusus /.test(nAud(e.aud));
+ const aksi=past?'<div class="notice">Acara ini sudah lewat.</div>':`${hadirBtn(id,r)}<span class="small muted">${khusus?nAud(e.aud)+', mohon dihormati ya.':!e.d?(r==='going'?'Tanggalnya menyusul dan akan muncul di sini.':'Tekan Hadir kalau berminat. Tanggalnya menyusul.'):r==='going'?'Sampai ketemu di acaranya!':'Cukup sekali tekan.'}</span>`;
+ const lipat=lipatD('Tentang acara',`${e.desc?`<p>${esc(e.desc)}</p>`:''}<p class="small muted">${e.contoh?'Acara contoh (fiktif). ':''}Oleh <button class="linkbtn" data-circ="${esc(e.org||'')}">${esc(e.orgName||'')}</button> · ${esc(e.mode||'')} · ${esc(nAud(e.aud))} · ${esc(e.fee||'Gratis')}</p>`)
+  +(!past&&L?lipatD('Simpan ke kalender',`<div class="row">${kalBtn(L)}</div>`):'');
+ modal(evSheet(e,esc(e.orgName||'Komunitas'),aksi,lipat,`${atur?`<button class="btn sm" id="tglEv">${ico('gear')} ${e.d?'Ubah':'Isi'} tanggal dan poster</button>`:''}${hapus?'<button class="btn sm" id="delEv">Hapus acara</button>':''}`));
  document.querySelectorAll('#modal [data-rs]').forEach(b=>b.onclick=()=>{const [cc,s]=b.dataset.rs.split('|');setRsvp(cc,s).then(()=>openAnyEvent(cc))});
  document.querySelectorAll('#modal [data-circ]').forEach(b=>b.onclick=()=>{closeModal();S.ci=S.ci||{tab:'komunitas',bid:'',q:''};S.ci.open=b.dataset.circ;location.hash='circle';render()});
  const te=$('#tglEv');if(te)te.onclick=()=>openTglForm(e);
@@ -2746,28 +2867,30 @@ function openEventForm(){const mine=allCircles().filter(c=>!c.contoh&&!c.anchor)
 function soonHTML(list){if(!list.length)return '';
  const g=[...new Set(list.map(e=>e.st))].map(st=>[st,list.filter(e=>e.st===st)]);
  return `<section class="stack soonbox" aria-label="Coming soon"><h2>${SOON}</h2>${g.map(([st,l])=>l.length===1?`<button class="mat" data-ev="${esc(l[0].id)}"><b>${esc(l[0].t)}</b><span aria-hidden="true">›</span></button>`:`<details class="card runbox"><summary><b>${esc(STAGE[st])}</b><span class="small muted">${l.length} acara</span></summary><div class="matlist">${l.map(e=>`<button class="mat" data-ev="${esc(e.id)}"><b>${esc(e.t)}</b><span aria-hidden="true">›</span></button>`).join('')}</div></details>`).join('')}</section>`}
+/* satu baris acara, dipakai di menu Acara, profil, dan ruang komunitas */
+function evMini(e){const x=e.d?pd(e.d):null,r=myRsvp()[e.id],past=daysTo(e.d)<0;
+ return `<button class="evm ${past?'past':''}" data-ev="${esc(e.id)}"><span class="evm-d" aria-hidden="true">${okPoster(e.poster)?`<img class="posterimg" src="${e.poster}" alt="">`:x?`<b>${x.getDate()}</b><small>${BULAN[x.getMonth()]}</small>`:ico('agenda')}</span>
+ <span class="evm-t"><b>${esc(e.t)}</b><small>${x?`${x.getDate()} ${BULAN[x.getMonth()]} ${x.getFullYear()}`:SOON} · ${esc(e.src==='orbit'?e.mode:e.orgName||e.mode)}</small></span>${r==='going'?'<span class="pill p-ok">Hadir</span>':e.contoh?'<span class="pill p-warn">Contoh</span>':''}<span class="evm-p" aria-hidden="true">›</span></button>`}
 function vEvent(v){
- S.ev=S.ev||{src:'all',mode:'all',aud:'all',when:'up',view:'poster'};const F=S.ev,r=myRsvp();
+ S.ev=S.ev||{src:'all',mode:'all',aud:'all',when:'up',view:'list'};const F=S.ev,r=myRsvp();
  let list=allEvents().filter(e=>(F.src==='all'||e.src===F.src)&&(F.mode==='all'||e.mode===F.mode)&&(F.aud==='all'||nAud(e.aud)===F.aud)&&(F.when==='up'?daysTo(e.d)>=0:F.when==='mine'?r[e.id]==='going':daysTo(e.d)<0));
  if(F.when==='past')list=list.reverse();
- const ada=list.filter(e=>e.d||e.src==='kom'||e.poster||F.when==='mine'),soon=list.filter(e=>!ada.includes(e));
- const mine=allEvents().filter(e=>r[e.id]==='going'&&daysTo(e.d)>=0);
- const sel=(id,lbl,opts,val)=>`<label class="sr" for="${id}">${lbl}</label><select id="${id}" style="width:auto">${opts.map(([k,l])=>`<option value="${k}" ${val===k?'selected':''}>${l}</option>`).join('')}</select>`;
- v.innerHTML=head('agenda','r','Acara','Acara','Semua acara program plus acara dari komunitas di YC Networking. Tekan Hadir biar dapet pengingat. Khusus acara program, link Zoom dan rekamannya nyambung ke Rekaman Kelas.')+
- `<section class="card stack evme"><div class="row between"><b>🎟️ Acara kamu</b><span class="small muted">${mine.length} acara akan datang</span></div>${mine.length?`<div class="hscroll">${mine.map(e=>`<button class="evchip" data-ev="${esc(e.id)}"><b>${esc(e.t)}</b><span class="small muted">${esc(fmtD(e.d))}</span></button>`).join('')}</div>`:'<span class="small muted">Belum ada. Pilih acara di bawah lalu tekan Hadir 👇</span>'}</section>
- <div class="row between"><div class="chips" role="group" aria-label="Waktu">${[['up','Akan datang'],['mine','Yang aku hadiri'],['past','Sudah lewat']].map(([k,l])=>`<button class="chip" data-when="${k}" aria-pressed="${F.when===k}">${l}</button>`).join('')}</div><button class="btn primary" id="newEv">+ Bikin acara</button></div>
- <div class="row">${sel('fSrc','Sumber',[['all','Semua sumber'],['orbit','Program'],['kom','Dari komunitas']],F.src)}${sel('fMode','Format',[['all','Online & offline'],['Online','Online'],['Offline','Offline'],['Hybrid','Hybrid']],F.mode)}${sel('fAud','Audiens',[['all','Semua audiens'],['Umum','Umum'],['Khusus putri','Khusus putri'],['Khusus putra','Khusus putra']],F.aud)}<div class="seg" role="group" aria-label="Tampilan"><button data-view="poster" aria-pressed="${F.view==='poster'}" class="${F.view==='poster'?'yes':''}">Poster</button><button data-view="list" aria-pressed="${F.view==='list'}" class="${F.view==='list'?'yes':''}">Daftar</button></div></div>
- ${soonHTML(soon)}
- ${ada.length?(F.view==='poster'?`<div class="pgrid">${ada.map(posterCard).join('')}</div>`:`<div class="stack">${ada.map(e=>e.src==='orbit'?evRow(evOf(e.id)):`<button class="card evli" data-ev="${esc(e.id)}"><span class="evd">${e.d?`<b>${pd(e.d).getDate()}</b><span>${BULAN[pd(e.d).getMonth()]}</span>`:'<b>Soon</b>'}</span><span style="min-width:0"><b>${esc(e.t)}</b><span class="small muted">${esc(e.orgName)} · ${esc(e.mode)} · ${esc(e.aud)}</span></span>${e.contoh?'<span class="pill p-warn">Contoh</span>':''}</button>`).join('')}</div>`):soon.length?'':`<div class="card empty"><b>Belum ada acara yang cocok</b>Coba ganti filter.</div>`}`;
+ const ada=list.filter(e=>e.d||e.src==='kom'||e.poster||F.when==='mine'),soon=list.filter(e=>!ada.includes(e)),prog=ada.filter(e=>e.src==='orbit'),kom=ada.filter(e=>e.src==='kom');
+ const mine=allEvents().filter(e=>r[e.id]==='going'&&daysTo(e.d)>=0).length,saring=[F.src,F.mode,F.aud].filter(x=>x!=='all').length;
+ const sel=(id,lbl,opts,val)=>`<label class="small">${lbl}<select id="${id}">${opts.map(([k,l])=>`<option value="${k}" ${val===k?'selected':''}>${l}</option>`).join('')}</select></label>`;
+ const isi=l=>F.view==='poster'?`<div class="pgrid">${l.map(posterCard).join('')}</div>`:`<div class="evms">${l.map(evMini).join('')}</div>`;
+ v.innerHTML=head('agenda','r','Acara','Acara','Acara dari YC Networking dan dari komunitas. Ketuk satu acara untuk melihat detailnya, lalu tekan Hadir supaya dapat pengingat.')+
+ `<div class="seg penuh" role="group" aria-label="Waktu">${[['up','Akan datang'],['mine','Aku ikut'+(mine?' · '+mine:'')],['past','Lewat']].map(([k,l])=>`<button data-when="${k}" aria-pressed="${F.when===k}" class="${F.when===k?'yes':''}">${l}</button>`).join('')}</div>
+ <div class="row between ev-alat"><details class="saring" ${S.evSaring?'open':''}><summary>${ico('sort')} Saring${saring?` · ${saring}`:''}</summary><div class="saring-i">${sel('fSrc','Dari',[['all','Semua'],['orbit','YC Networking'],['kom','Komunitas']],F.src)}${sel('fMode','Format',[['all','Semua'],['Online','Online'],['Offline','Offline'],['Hybrid','Hybrid']],F.mode)}${sel('fAud','Untuk',[['all','Semua'],['Umum','Umum'],['Khusus putri','Khusus putri'],['Khusus putra','Khusus putra']],F.aud)}${sel('fView','Tampilan',[['list','Daftar'],['poster','Poster']],F.view)}</div></details><button class="btn sm primary" id="newEv">${ico('plus')} Bikin acara</button></div>
+ ${prog.length||soon.length?`<section class="stack"><h2 class="evh">Dari YC Networking</h2>${prog.length?isi(prog):''}${soonHTML(soon)}</section>`:''}
+ ${kom.length?`<section class="stack"><h2 class="evh">Dari komunitas</h2>${isi(kom)}</section>`:''}
+ ${list.length?'':`<div class="card empty"><b>${F.when==='mine'?'Belum ada acara yang kamu ikuti':F.when==='past'?'Belum ada acara yang lewat':'Belum ada acara yang cocok'}</b>${F.when==='mine'?'Buka satu acara, lalu tekan Hadir.':F.when==='up'?'Coba ubah saringannya.':''}</div>`}`;
+ v.querySelector('.saring').ontoggle=e=>{S.evSaring=e.target.open};
  v.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>{F.when=b.dataset.when;render()});
- v.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{F.view=b.dataset.view;render()});
- [['fSrc','src'],['fMode','mode'],['fAud','aud']].forEach(([id,k])=>{$('#'+id).onchange=e=>{F[k]=e.target.value;render()}});
+ [['fSrc','src'],['fMode','mode'],['fAud','aud'],['fView','view']].forEach(([id,k])=>{$('#'+id).onchange=e=>{F[k]=e.target.value;render()}});
  v.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openAnyEvent(b.dataset.ev));
- v.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const [c,s]=b.dataset.rs.split('|');setRsvp(c,s)});
- v.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openEvent(b.dataset.open));
  $('#newEv').onclick=openEventForm;
 }
-
 /* ---------- planet tiap level ---------- */
 const PLANET={
  mikro:`<circle cx="50" cy="50" r="30" fill="url(#plA)"/><circle cx="40" cy="42" r="6" fill="#0B5F5C" opacity=".55"/><circle cx="60" cy="56" r="8" fill="#0B5F5C" opacity=".5"/><circle cx="45" cy="66" r="4" fill="#0B5F5C" opacity=".5"/><circle cx="61" cy="36" r="3" fill="#0B5F5C" opacity=".5"/>`,
@@ -2779,19 +2902,26 @@ document.body.insertAdjacentHTML('afterbegin',PLANET_DEF);
 /* tiga lintasan mengelilingi YC Networking: dari luar (Awal) ke dalam (Inti) */
 const orbitLv=()=>`<div class="orb"><svg class="orb-g" viewBox="0 0 320 300" aria-hidden="true">${[[24,40],[96,18],[300,30],[250,64],[18,190],[60,276],[140,250],[284,150],[150,92]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.2:1.9}" fill="#fff" opacity="${i%2?.45:.75}"/>`).join('')}
  <g fill="none" stroke="#7C89D6" stroke-width="1.5" opacity=".6"><circle cx="272" cy="262" r="96"/><circle cx="272" cy="262" r="172"/><circle cx="272" cy="262" r="250"/></g><circle cx="272" cy="262" r="44" fill="url(#plS)"/><circle cx="272" cy="262" r="20" fill="#F2A93B"/></svg>
- ${JLV.map(L=>`<button data-flv="${L.id}" class="orb-${L.id}">${planet(L.id,L.id==='mikro'?72:L.id==='menengah'?84:88)}<b>${L.t}</b></button>`).join('')}</div>`;
+ ${JLV.map(L=>`<button data-flv="${L.id}" class="orb-${L.id}">${planet(L.id,L.id==='mikro'?72:L.id==='menengah'?84:88)}<b>${L.t}<span aria-hidden="true">›</span></b></button>`).join('')}</div>`;
 
 /* ================= BERANDA v5 · hanya 3 Stage dan 3 level, penjelasan ada di halaman dalam ================= */
 function vBeranda(v){
- const nx=epCount()?nextEp():null;
- v.innerHTML=`<section class="fh" aria-label="Pembuka"><h1>Tumbuh bareng.<br>Gerak bareng.</h1>${nx?`<button class="btn primary" id="goNx">${ico('play')} Lanjut belajar</button>`:''}</section>
+ const nx=epCount()?nextEp():null,j=myJoined(),dir=komDir().filter(s=>!s.official),nilai=s=>j.includes(s.id)?0:s.contoh?2:1;
+ const kom=[...dir].sort((a,b)=>nilai(a)-nilai(b)).slice(0,8),kre=allCircles().filter(c=>c.type==='kreator').sort((a,b)=>(a.contoh?1:0)-(b.contoh?1:0)).slice(0,8);
+ v.innerHTML=`<section class="fh" aria-label="Pembuka"><div><h1>Tumbuh bareng.<br>Gerak bareng.</h1><p class="no-gloss">YC Networking, rumahnya komunitas dan kreator muda.</p></div>${nx?`<button class="btn primary" id="goNx">${ico('play')} Lanjut belajar</button>`:''}</section>
  <section class="fst" aria-label="Tiga Stage">
-  <article class="fs1"><a class="fs-h" href="#akademi"><small>Stage 1</small><h2>Orbit</h2></a>
-   ${orbitLv()}</article>
+  <article class="fs1"><a class="fs-h" href="#akademi"><span><small>Stage 1</small><h2>Orbit</h2></span><span class="fs-go" aria-hidden="true">›</span></a>
+   ${orbitLv()}<p class="orb-ajak no-gloss">Ketuk planet untuk masuk ke orbitmu</p></article>
   ${Object.entries(STG).map(([h,x])=>{const l=labelStage(x);return `<div class="fs2w"><a class="fs2" href="#${h}"><small>${x.n}</small><h2>${x.t}</h2>${l.label?`<span class="soonp">${esc(l.label)}</span>`:''}${l.desk?`<p>${esc(l.desk)}</p>`:''}</a>${isAdmin()?`<button class="fs-ubah" data-ubst="${h}" aria-label="Ubah tulisan ${x.n}">Ubah</button>`:''}</div>`}).join('')}
- </section>`;
+ </section>
+ <section class="baris" aria-label="Komunitas"><div class="baris-h"><h2>Komunitas</h2><a href="#jelajah" data-bjv="kom">Lihat semua ›</a></div>
+  <div class="geser">${kom.map(s=>`<button class="mk" ${s.noroom?'data-circ':'data-sinfo'}="${esc(s.id)}">${spAv(s,64)}<b>${esc(s.n)}</b><small>${j.includes(s.id)?'Kamu anggota':s.contoh?'Contoh':esc(s.kota||s.prov||'Komunitas')}</small></button>`).join('')}</div></section>
+ <section class="baris" aria-label="Kreator"><div class="baris-h"><h2>Kreator</h2><a href="#jelajah" data-bjv="kre">Lihat semua ›</a></div>
+  <div class="geser">${kre.map(c=>`<button class="mk" data-circ="${esc(c.id)}"><span class="kr-av" style="background:${bannerBg(c)}" aria-hidden="true">${esc(initials(c.n))}</span><b>${esc(c.n)}</b><small>${esc(c.bid.map(b=>BIDANG[b][0])[0]||c.tag||'Kreator')}</small>${c.contoh?'<small>Contoh</small>':''}</button>`).join('')}</div></section>`;
  v.querySelectorAll('[data-flv]').forEach(b=>b.onclick=()=>{S.akLv=b.dataset.flv;S.ak={t:null,ep:null,quiz:false,mod:null};location.hash='akademi'});
- wireStage(v);
+ wireStage(v);wireCircles(v);
+ v.querySelectorAll('[data-sinfo]').forEach(b=>b.onclick=()=>isMember(b.dataset.sinfo)?setCur(b.dataset.sinfo):openSpaceInfo(b.dataset.sinfo));
+ v.querySelectorAll('[data-bjv]').forEach(a=>a.onclick=()=>{S.jv=a.dataset.bjv});
  v.querySelector('.fs-h').onclick=()=>{S.ak={t:null,ep:null,quiz:false,mod:null}};
  const gn=$('#goNx');if(gn)gn.onclick=()=>{S.ak=nx.quiz?{t:nx.T.id,ep:null,quiz:true,mod:null}:{t:nx.T.id,ep:nx.i,quiz:false,mod:null};location.hash='akademi'};
 }
@@ -2804,8 +2934,12 @@ function vMateri(v){
   return `<div class="matw"><button class="mat ${d?'done':''}" data-mat="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.emo}</span><b>${esc(MODUL[m].t)}</b>${d?'<small>Tuntas</small>':k?`<small>${k}/${n}</small>`:''}<span aria-hidden="true">›</span></button>${isAdmin()?`<button class="btn sm" data-ubmat="${m}" aria-label="Ubah judul ${esc(MODUL[m].t)}">Ubah</button>`:''}</div>`}).join('')}
   ${materiTambah(cur).map(x=>{const d=S.prog.done['mt:'+x.id];return `<div class="matw"><button class="mat ${d?'done':''}" data-mtb="${esc(x.id)}"><span class="mat-e" aria-hidden="true">${d?'✓':'📄'}</span><b>${esc(x.t)}</b>${x.draf?'<small>Disembunyikan</small>':d?'<small>Tuntas</small>':''}<span aria-hidden="true">›</span></button>${isAdmin()?`<button class="btn sm" data-ubmt="${esc(x.id)}" aria-label="Ubah ${esc(x.t)}">Ubah</button>`:''}</div>`}).join('')}</section>
  ${isAdmin()?`<button class="btn primary" id="matAdd" style="align-self:flex-start">${ico('plus')} Tambah materi ${L.t}</button>`:''}
- ${ms.some(m=>!judulBaru(m))?'<p class="small muted" style="margin:0">Judul materi masih sementara.</p>':''}
- <div class="row"><button class="btn" id="matInfo">Tentang level ${L.t}</button>${myLevel()?'':'<a class="btn" href="#asesmen" id="matAsm">Belum tahu levelmu? Ikuti asesmen</a>'}</div>`;
+ <section class="matlist" aria-label="Lainnya di Belajar">
+  <button class="mat" id="matInfo"><span class="mat-e" aria-hidden="true">🧭</span><b>Tentang ${L.t}</b><span aria-hidden="true">›</span></button>
+  ${myLevel()?'':'<a class="mat" href="#asesmen" id="matAsm"><span class="mat-e" aria-hidden="true">🩺</span><b>Belum tahu levelmu? Ikuti asesmen</b><span aria-hidden="true">›</span></a>'}
+  <a class="mat" href="#kelas"><span class="mat-e" aria-hidden="true">🎬</span><b>Rekaman Kelas</b><span aria-hidden="true">›</span></a></section>
+ <a class="fondasi" href="#pelita"><small>Kelas Fondasi${akarDone()?` · ${akarDone()}/100 materi`:''}</small><b>Sebelum komunitasmu membesar, yuk kuatkan dirimu dulu.</b><span>Belajar tujuan hidup, disiplin, empati, dan tanggung jawab, supaya kamu tumbuh jadi pribadi yang lebih berkarakter.</span><em>${akarDone()?'Lanjutkan':'Mulai kelasnya'} ›</em></a>
+ <p class="catatan no-gloss">Catatan: judul dan isi materi dapat berubah sewaktu-waktu, menyesuaikan penyelenggara dan kebutuhan peserta.</p>`;
  v.querySelectorAll('[data-mlv]').forEach(b=>b.onclick=()=>{S.akLv=b.dataset.mlv;render()});
  v.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>{S.ak={t:b.dataset.mat,ep:null,quiz:false,mod:null};render();$('#main').scrollTop=0});
  $('#matInfo').onclick=()=>{S.jj={open:null,lv:cur};location.hash='jenjang'};
@@ -2907,7 +3041,15 @@ function openProfile(){const own=mySpaceList(),opt=[...new Set([...own.map(x=>x.
  document.querySelectorAll('#modal [data-pfk]').forEach(b=>b.onclick=()=>{$('#pfK').value=b.dataset.pfk;document.querySelectorAll('#modal [data-pfk]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  const nw=$('#pfNew');if(nw)nw.onclick=()=>openSpaceForm(null,$('#pfK').value.trim());const ed=$('#pfEdit');if(ed)ed.onclick=()=>openSpaceForm(own[0]);
  $('#pf').onsubmit=e=>{e.preventDefault();S.prog.kom=$('#pfK').value.trim();saveProg();closeModal();render();toast('Komunitasmu tersimpan')}}
-function openMore(){const r=route();modal(`<div class="stack menu-sheet"><div class="row between"><h2>Semua menu</h2><button class="btn sm" data-close>Tutup</button></div><button class="btn primary" id="mNew">${ico('plus')} Tambah komunitas</button>${NAVG.map(([g,ids])=>`<div class="mg"><span>${g||'Utama'}</span><div class="mtiles">${ids.map(id=>{const [,l,i]=RT(id);return `<a class="mtile" href="#${id}" data-close ${r===id?'aria-current="page"':''}>${ico(i)}${esc(l)}</a>`}).join('')}</div></div>`).join('')}<div class="mg"><span>Akun</span><div class="mtiles"><button class="mtile" id="mProf">${ico('kom')}Komunitas saya</button></div></div></div>`);$('#mProf').onclick=openProfile;$('#mNew').onclick=()=>openSpaceForm()}
+/* Menu berisi yang belum ada di bilah bawah. Belajar, Acara, dan Komunitas cukup dari sana */
+const DI_BAWAH=['beranda','akademi','kelas','pelita','acara','jelajah','k','serambi'];
+const NM_MENU={ruang:'Obrolan',pembicara:'Undang narasumber',profil:'Profil dan koin'};
+function openMore(){if(diRuang())return openKtMenu();const r=route(),g=[['Untuk komunitasmu',['pembicara','ruang','asesmen']],['Bantuan',['mulai','glosarium']],...(isAdmin()?[['Pengelola',['kelola']]]:[])];
+ const kartu=id=>{const [,l,i]=RT(id);return `<a class="mtile" href="#${id}" data-close ${r===id?'aria-current="page"':''}>${ico(i)}${esc(NM_MENU[id]||l)}</a>`};
+ modal(`<div class="stack menu-sheet"><div class="row between"><h2>Menu</h2><button class="btn sm" data-close>Tutup</button></div>
+ <a class="menu-aku" href="#profil" data-close ${r==='profil'?'aria-current="page"':''}><span class="rk-av" style="background:${avatarStyle()}">${avInner()}</span><span><b>Profil dan koin</b><small>${esc(RANKS[rankOf(xpTotal())][0])} · 🪙 ${lpBal()}</small></span><span aria-hidden="true">›</span></a>
+ ${g.map(([t,ids])=>`<div class="mg"><span>${t}</span><div class="mtiles">${ids.map(kartu).join('')}${t==='Untuk komunitasmu'?`<button class="mtile" id="mProf">${ico('kom')}Komunitas saya</button>`:''}</div></div>`).join('')}
+ <button class="btn primary" id="mNew">${ico('plus')} Tambah komunitas</button></div>`);$('#mProf').onclick=openProfile;$('#mNew').onclick=()=>openSpaceForm()}
 function openA11y(){
  const opt=(k,lab,desc)=>`<label style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;font-weight:400;border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px"><span><b>${lab}</b><br><span class="small muted">${desc}</span></span><input type="checkbox" data-k="${k}" ${A11Y[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--accent)"></label>`;
  modal(`<div class="stack"><div class="row between"><h2>Aksesibilitas</h2><button class="btn sm" data-close>Selesai</button></div>
@@ -2951,7 +3093,7 @@ async function boot(){
   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
   clearTimeout(fb);S.user=user;
   if(user){try{S.role=await user.isOwner()?2:await user.canEdit()?1:0;S.myId=await user.id()}catch(e){}}
-  // tanggal, judul, dan pembicara terbaca juga oleh pengunjung yang belum bisa menyimpan
+  // tanggal, judul, dan narasumber terbaca juga oleh pengunjung yang belum bisa menyimpan
   if(db){db.collection('eventsMeta').onSnapshot(s=>{S.meta={};docs(s).forEach(d=>S.meta[d.id]=d);terapkanAtur();render()},()=>{});
    db.collection('materi').limit(500).onSnapshot(s=>{S.materi=docs(s);if(['akademi','kelola'].includes(route()))render()},()=>{});
    db.collection('speakersPublic').onSnapshot(s=>{S.spkPub=docs(s);if(route()==='pembicara')render()},()=>{})}
@@ -3293,7 +3435,7 @@ const SAMPLE_POSTS=[
  {id:'sp2',sp:'langkah-hijau',by:'x-lh1',nm:'Nisa (contoh)',kom:'Langkah Hijau',text:'Aksi bersih sungai kemarin dapat 42 karung sampah. Makasih yang udah datang! Dokumentasi menyusul di #aksi ♻️',at:Date.now()-26*3600e3,likes:['a','b','c','d','e'],replies:[],contoh:1},
  {id:'sp3',sp:'muda-digital',by:'x-av2',nm:'Dimas (contoh)',kom:'Muda Digital',text:'Hasil asesmen kami: Orbit Tumbuh 19/30. Paling lemah di kemandirian finansial. Ada komunitas yang mau sharing soal unit usaha? 💡',at:Date.now()-50*3600e3,likes:['a','b'],replies:[],contoh:1}];
 const local7={spaces:ls.get('v7spaces',[]),joined:ls.get('v7joined',['orbit']),sposts:[],smsgs:{}};
-Object.assign(S,{spaces:[],memAll:[],kt:'feed',kch:'umum',jt:'semua',asm:'ring',jj:{open:null},rv:null,rvf:'all',fbAll:[]});
+Object.assign(S,{spaces:[],memAll:[],kt:'home',kch:'umum',jt:'semua',asm:'ring',jj:{open:null},rv:null,rvf:'all',fbAll:[]});
 function userSpaces(){if(S.mode==='live')return S.spaces.flatMap(d=>(d.list||[]).map(x=>({...x,by:d.id})));return local7.spaces.map(x=>({...x,by:x.by||'me'}))}
 function allSpaces(){return [...SPX,...userSpaces()]}
 function spOf(id){return allSpaces().find(s=>s.id===id)}
@@ -3302,7 +3444,7 @@ function isMember(id){return id==='orbit'||myJoined().includes(id)}
 function isOwnerSp(s){return s&&!s.contoh&&!s.official&&(S.mode!=='live'?s.by==='me':s.by===S.myId)}
 function spMembers(id){if(id==='orbit')return null;if(S.mode!=='live')return isMember(id)?['me']:[];return S.memAll.filter(d=>(d.sp||[]).includes(id)).map(d=>d.id)}
 function curSp(){const c=ls.get('cur','orbit');return spOf(c)?c:'orbit'}
-function setCur(id){ls.set('cur',id);S.kt='feed';S.kch=(spOf(id)||{ch:['umum']}).ch[0]||'umum';location.hash=id==='orbit'?'beranda':'k';render()}
+function setCur(id){ls.set('cur',id);S.kt='home';S.kch=(spOf(id)||{ch:['umum']}).ch[0]||'umum';location.hash=id==='orbit'?'beranda':'k';render()}
 async function setJoined(list){list=[...new Set(list.filter(x=>x!=='orbit'))];
  if(S.mode==='live'){try{await S.db.doc('members/'+S.myId).set({sp:list,at:Date.now()})}catch(e){toast('Belum bisa bergabung. Minta panitia memberi akses “bisa berinteraksi”.');return false}}else{local7.joined=['orbit',...list];ls.set('v7joined',local7.joined)}return true}
 async function joinSp(id){if(await setJoined([...myJoined(),id])){toast('Kamu bergabung dengan '+(spOf(id)||{}).n);render()}}
@@ -3354,7 +3496,7 @@ function switcherHTML(){const s=spOf(curSp());return `<button class="spsw" id="s
 
 /* ---------- navigasi ---------- */
 function setNav(){NAVG.length=0;
- if(curSp()==='orbit')NAVG.push(['',['beranda']],['Belajar',['akademi','kelas','pelita']],['Komunitas',['acara','jelajah','ruang']],['Kamu',['profil','asesmen']],['Bantuan',['mulai','glosarium','pembicara']]);
+ if(!diRuang())NAVG.push(['',['beranda']],['Belajar',['akademi','kelas','pelita']],['Komunitas',['acara','jelajah','ruang']],['Kamu',['profil','asesmen']],['Bantuan',['mulai','glosarium','pembicara']]);
  else NAVG.push(['',['beranda','k']],['Komunitas',['acara','jelajah']],['Kamu',['profil','asesmen','riwayat']],['Bantuan',['mulai','glosarium']])}
 /* menu Kelola hanya untuk pengelola */
 const _setNavK=setNav;setNav=function(){_setNavK();if(isAdmin())NAVG.push(['Pengelola',['kelola']])};
@@ -3363,11 +3505,13 @@ const NAVP={coaching:'beranda',networking:'beranda',circle:'jelajah',jenjang:'ak
 const _renderNav=renderNav;
 renderNav=function(){setNav();RT('k')[1]=(spOf(curSp())||{n:'Ruang komunitas'}).n;_renderNav();
  const sw=$('#spSw');if(sw){sw.innerHTML=switcherHTML();$('#spSwBtn').onclick=openSwitcher}
- const r0=route(),r=NAVP[r0]||r0,bot=[['beranda','Beranda','home'],curSp()==='orbit'?['akademi','Belajar','cap']:['k','Ruangku','kom'],['acara','Acara','agenda'],['jelajah','Komunitas','globe']];
+ const r0=route(),r=NAVP[r0]||r0,bot=[['beranda','Beranda','home'],['akademi','Belajar','cap'],['acara','Acara','agenda'],['jelajah','Komunitas','globe']],rb=['kelas','pelita'].includes(r)?'akademi':r;
  if(r!==r0&&!document.querySelector('#nav a[aria-current]')){const a=document.querySelector('#nav a[href="#'+r+'"]');if(a)a.setAttribute('aria-current','page')}
  const keep=$('#moreBtn');const more=keep?keep.outerHTML:'';
- $('#bottom').innerHTML=bot.map(([id,l,i])=>`<a href="#${id}" ${r===id?'aria-current="page"':''}>${ico(i)}${l}</a>`).join('')+more;
- const mb=$('#moreBtn');if(mb){mb.onclick=openMore;mb.toggleAttribute('aria-current',!bot.some(b=>b[0]===r))}};
+ const kr=diRuang(),kk=r0==='serambi'?'materi':S.kt;
+ $('#bottom').innerHTML=(kr?[['home','Beranda','home'],['materi','Belajar','cap'],['event','Acara','agenda'],['feed','Kabar','chat']].map(([k,l,i])=>`<button data-ktb="${k}" ${kk===k?'aria-current="page"':''}>${ico(i)}${l}</button>`):bot.map(([id,l,i])=>`<a href="#${id}" ${rb===id?'aria-current="page"':''}>${ico(i)}${l}</a>`)).join('')+more;
+ document.querySelectorAll('#bottom [data-ktb]').forEach(b=>b.onclick=()=>bukaKt(b.dataset.ktb));
+ const mb=$('#moreBtn');if(mb){mb.onclick=openMore;mb.toggleAttribute('aria-current',kr?!KT_MAIN.includes(kk):!bot.some(b=>b[0]===rb))}};
 const _render=render;
 render=function(){
  if(route()==='k'&&curSp()==='orbit'&&!S.kNoRedirect){history.replaceState(null,'','#beranda')}
@@ -3407,7 +3551,7 @@ async function replyPost(id,text){if(!text)return;const p=findPost(id);if(!p||p.
  else{const t=[...S.posts,...local7.sposts].find(x=>x.id===id);if(t)t.replies=[...(t.replies||[]),r];render()}toast('Balasan terkirim')}
 async function sendSpPost(text,sp,topik){if(!text)return;const s=spOf(sp);const doc={text,sp,space:SPACES[topik]?topik:'umum',pub:!!(s&&s.pub),kom:S.prog.kom,by:S.myId||'me',at:Date.now(),likes:[],replies:[]};
  if(S.mode==='live'){await save('posts',doc)}else{if(sp==='orbit'){await save('posts',doc)}else{local7.sposts.unshift({id:'L'+Date.now(),...doc})}}render();toast('Kabar terbit')}
-function composerHTML(sp,id){const j=myJoined();return `<form class="card composer" id="${id}"><label class="sr" for="${id}-t">Tulis kabar</label><textarea id="${id}-t" rows="2" maxlength="600" placeholder="Bagikan kabar, pertanyaan, atau ide kolaborasi…" required></textarea>
+function composerHTML(sp,id){const j=myJoined();return `<form class="card composer" id="${id}"><label class="sr" for="${id}-t">Tulis kabar</label><textarea id="${id}-t" rows="2" maxlength="600" placeholder="Bagikan kabar atau idemu…" required></textarea>
  <div class="row between">${sp?`<span class="small muted">Terbit di ${esc((spOf(sp)||{}).n)}${(spOf(sp)||{}).pub?' · ikut tampil di menu Komunitas':' · khusus anggota'}</span>`:`<label class="small">Kirim ke <select id="${id}-s">${j.map(x=>{const s=spOf(x);return s?`<option value="${esc(x)}" ${x===curSp()?'selected':''}>${esc(s.emo)} ${esc(s.n)}</option>`:''}).join('')}</select></label><label class="small">Topik <select id="${id}-p">${Object.entries(SPACES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></label>`}<button class="btn sm primary">Kirim</button></div></form>`}
 function wireComposer(id,sp){const f=document.getElementById(id);if(!f)return;f.onsubmit=async e=>{e.preventDefault();const t=document.getElementById(id+'-t'),s=sp||document.getElementById(id+'-s').value;const tx=t.value.trim(),tp=document.getElementById(id+'-p');t.value='';try{await sendSpPost(tx,s,tp&&tp.value)}catch(x){t.value=tx}}}
 function openSpaceInfo(id){const s=spOf(id);if(!s)return;const n=spMembers(id);
@@ -3420,29 +3564,47 @@ let spChatUnsub=null,spChatKey='';
 function spChatId(sp,ch){return 'sp--'+sp+'--'+ch}
 function subSpChat(key){if(S.mode!=='live'||spChatKey===key)return;if(spChatUnsub)spChatUnsub();spChatKey=key;
  spChatUnsub=S.db.collection('chat/'+key+'/msgs').orderBy('at','desc').limit(100).onSnapshot(s=>{S.msgs[key]=docs(s);resolveNames(S.msgs[key].map(m=>m.by));if(route()==='k')render()},()=>{})}
+/* di ruang komunitas, bilah bawah dan Menu berisi bagian komunitas itu sendiri, susunannya sama dengan YC Networking */
+const diRuang=()=>['k','serambi'].includes(route())&&curSp()!=='orbit';
+const spAcara=s=>allEvents().filter(e=>e.sp===s.id||e.org==='sp:'+s.id||(s.contoh&&e.orgName===s.n));
+function ruangHome(s,own,mem){const id=s.id,ku=kurList(s),evs=spAcara(s).filter(e=>daysTo(e.d)>=0),ps=allPosts().filter(p=>p.sp===id),srb=srbCfg(s).on,dn=srb?srbDone():0,sepi=own&&!ku.length&&!evs.length&&!ps.length;
+ return `<section class="kh"><button class="linkbtn kh-b" data-yc>‹ YC Networking</button>${spAv(s,72)}<h1>${esc(s.n)}</h1><p>${esc(s.cat||'Komunitas di YC Networking')}</p><span class="small muted">${s.contoh?'Contoh · ':''}${[s.kota,(memCount(s)||0).toLocaleString('id-ID')+' anggota'].filter(Boolean).map(esc).join(' · ')}</span>${mem?'':`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`}</section>
+ ${sepi?`<section class="mulai3"><b>Komunitasmu sudah jadi 🎉 Isi yuk, mulai dari salah satu:</b><div class="row"><button class="btn sm primary" id="khMat">Tambah materi</button><button class="btn sm" id="khEv">Bikin acara</button><button class="btn sm" data-kt="feed">Tulis kabar</button></div></section>`:''}
+ <section class="fst" aria-label="Isi komunitas">
+  <article class="fs1"><button class="fs-h" data-kt="materi"><span><small>Belajar</small><h2>Materi ${esc(s.n)}</h2></span><span class="fs-go" aria-hidden="true">›</span></button>
+   <div class="khm">${srb?`<button data-kt="materi" id="khSrb"><span aria-hidden="true">${SRB_EMO}</span><b>Kelas Kelompok Belajar</b><small>${dn}/24</small></button>`:''}${ku.slice(0,3).map(it=>`<button data-kmo="${esc(it.id)}"><span aria-hidden="true">${kmDone(id)[it.id]?'✓':'📄'}</span><b>${esc(it.t)}</b><small>›</small></button>`).join('')}${!srb&&!ku.length?'<p>Materinya sedang disiapkan pengurus.</p>':''}</div></article>
+  <button class="fs2" data-kt="event"><small>Acara</small><h2>${evs.length?esc(evs[0].t):'Belum ada acara'}</h2><span class="soonp">${evs.length?(evs[0].d?esc(fmtD(evs[0].d)):SOON):'Nantikan ya'}</span></button>
+  <button class="fs2" data-kt="feed"><small>Kabar</small><h2>${ps.length?'Kabar terbaru':'Belum ada kabar'}</h2>${ps.length?`<p>${esc(ps[0].text.slice(0,70))}${ps[0].text.length>70?'…':''}</p>`:'<p>Sapa anggota lain di sini.</p>'}</button>
+ </section>
+ <button class="mat" data-kt="diskusi"><span class="mat-e" aria-hidden="true">💬</span><b>Diskusi anggota</b><span aria-hidden="true">›</span></button>`}
 function vSpace(v){const id=curSp(),s=spOf(id);if(id==='orbit'){location.hash='beranda';return vBeranda(v)}
- const mem=isMember(id),own=bisaAtur(s),tab=S.kt,n=spMembers(id)||[];
- const tabs=[['feed','Kabar'],['diskusi','Diskusi'],['event','Acara'],['materi','Belajar'],['cek','Asesmen'],['asesmen','Survei & kuis'],['feedback','Masukan'],['anggota','Anggota'],['tentang','Tentang']];
+ const mem=isMember(id),own=bisaAtur(s),n=spMembers(id)||[];
+ const tabs=[['home','Beranda'],['materi','Belajar'],['event','Acara'],['feed','Kabar'],['diskusi','Diskusi'],['cek','Asesmen'],['asesmen','Survei & kuis'],['feedback','Masukan'],['anggota','Anggota'],['tentang','Tentang']];
+ if(!tabs.some(t=>t[0]===S.kt))S.kt='home';const tab=S.kt;
  let body='';
- if(!mem&&!own&&!s.pub&&tab!=='tentang')body=`<div class="empty"><b>Komunitas khusus anggota</b><span>Gabung dulu untuk melihat kabar dan diskusinya.</span><button class="btn primary" data-join="${esc(id)}">Gabung</button></div>`;
+ if(!mem&&!own&&!s.pub&&tab!=='tentang')body=`<div class="empty"><b>Komunitas khusus anggota</b><span>Gabung dulu untuk melihat isinya.</span><button class="btn primary" data-join="${esc(id)}">Gabung</button></div>`;
+ else if(tab==='home')body=ruangHome(s,own,mem);
  else if(tab==='feed'){const ps=allPosts().filter(p=>p.sp===id);body=(mem?composerHTML(id,'kc'):`<div class="notice row between"><span>Gabung untuk ikut menulis di sini.</span><button class="btn sm primary" data-join="${esc(id)}">Gabung</button></div>`)+`<div class="stack" style="gap:10px">${ps.map(p=>threadHTML(p,false)).join('')||'<div class="empty"><b>Belum ada kabar</b><span>Sapa anggota lain dengan kabar pertama.</span></div>'}</div>`}
  else if(tab==='diskusi'){const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);subSpChat(key);const ms=(S.mode==='live'?(S.msgs[key]||[]).slice().reverse():(local7.smsgs[key]||[]));
-  body=`<div class="chips" role="group" aria-label="Topik diskusi">${s.ch.map(c=>`<button class="chip" data-kch="${esc(c)}" aria-pressed="${c===ch}"># ${esc(c)}</button>`).join('')}</div>
+  body=`${s.ch.length>1?`<div class="geser chips" role="group" aria-label="Topik diskusi">${s.ch.map(c=>`<button class="chip" data-kch="${esc(c)}" aria-pressed="${c===ch}"># ${esc(c)}</button>`).join('')}</div>`:''}
   <div class="card chatbox"><div class="msgs" id="kMsgs">${ms.map(m=>`<div class="msg"><span class="av sm ${avCls(m.by)}">${esc(initials(m.kom||nameOf(m.by)||'A'))}</span><div><span class="small"><b>${esc(nameOf(m.by)||'Anggota')}</b> · ${esc(ago(m.at))}</span><p>${esc(m.text)}</p>${m.id&&(milikku(m.by)||isUtama())?`<button class="delx" data-delmsg="${esc(key)}|${esc(m.id)}" aria-label="Hapus pesan ini">Hapus</button>`:''}</div></div>`).join('')||`<div class="empty" style="padding:16px"><b>#${esc(ch)} masih sepi</b><span>Mulai obrolan.</span></div>`}</div>
-  ${mem?`<form class="row" id="kChat" style="flex-wrap:nowrap"><label class="sr" for="kIn">Pesan</label><input id="kIn" maxlength="500" placeholder="Pesan ke #${esc(ch)}" required style="flex:1"><button class="btn primary">Kirim</button></form>`:'<span class="small muted">Gabung untuk ikut mengobrol.</span>'}</div>`}
- else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&isOwnerSp(s)&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun. Data pribadi lain tidak ditampilkan.</span></div>`}
- else if(tab==='event'){const evs=allEvents().filter(e=>e.sp===id||e.org==='sp:'+id||(s.contoh&&e.orgName===s.n));
-  body=`${mem?`<button class="btn primary" id="kEv" style="align-self:flex-start">${ico('plus')} Bikin acara komunitas</button>`:''}<div class="pgrid">${evs.map(posterCard).join('')||'<div class="empty"><b>Belum ada acara</b><span>Acara komunitas ini akan tampil di sini dan di menu Acara.</span></div>'}</div>`}
+  ${mem?`<form class="row" id="kChat" style="flex-wrap:nowrap"><label class="sr" for="kIn">Pesan</label><input type="text" id="kIn" maxlength="500" placeholder="Pesan ke #${esc(ch)}" required autocomplete="off" style="flex:1;min-width:0"><button class="btn primary">Kirim</button></form>`:'<span class="small muted">Gabung untuk ikut mengobrol.</span>'}</div>`}
+ else if(tab==='anggota'){resolveNames(n);body=`<div class="card stack"><b>${n.length} anggota</b>${n.map(m=>`<div class="row" style="flex-wrap:nowrap"><span class="av sm ${avCls(m)}">${esc(initials(nameOf(m)||'A'))}</span><span>${esc(nameOf(m)||'Anggota')}${m===s.by||(S.mode!=='live'&&isOwnerSp(s)&&m==='me')?' <span class="pill p-s1">Pemilik</span>':''}</span></div>`).join('')||'<span class="muted small">Belum ada anggota.</span>'}<span class="small muted">Yang tampil hanya nama akun.</span></div>`}
+ else if(tab==='event'){const evs=spAcara(s);
+  body=`${evs.length?`<div class="evms">${evs.map(evMini).join('')}</div>`:'<div class="empty"><b>Belum ada acara</b><span>Acara komunitas ini tampil di sini dan di menu Acara.</span></div>'}${mem?`<button class="btn ${evs.length?'':'primary'}" id="kEv" style="align-self:flex-start">${ico('plus')} Bikin acara</button>`:''}`}
  else if(tab==='materi')body=srbBelajarHTML(s,own,mem);
  else if(['cek','asesmen','feedback'].includes(tab))body=spExtraHTML(tab,s,own,mem);
- else body=`<div class="card stack">${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}<p style="margin:0">${esc(s.d||'Belum ada deskripsi.')}</p><span class="small muted">${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'} · topik ${s.ch.map(c=>'#'+esc(c)).join(' ')}</span>${s.contoh?'<span class="pill p-warn" style="align-self:flex-start">Ruang contoh (fiktif)</span>':''}
+ else body=`<div class="card stack">${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}<p style="margin:0">${esc(s.d||'Belum ada deskripsi.')}</p><span class="small muted">${s.lv?JLV.find(l=>l.id===s.lv).t+' · ':''}${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'}</span>${s.contoh?'<span class="pill p-warn" style="align-self:flex-start">Ruang contoh (fiktif)</span>':''}
   <div class="row">${own?'<button class="btn" id="kEdit">Atur komunitas</button>':''}${mem&&!isOwnerSp(s)&&!s.official?`<button class="btn" id="kLeave">Keluar dari komunitas</button>`:''}${!mem?`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`:''}</div></div>`;
- v.innerHTML=`<section class="spbanner" style="--c:${esc(s.col)}">${spAv(s,64)}<div style="min-width:0"><span class="eyebrow" style="color:#F2A93B">${s.contoh?'Contoh komunitas':'Komunitas di YC Networking'}</span><h1>${esc(s.n)}</h1><span class="small" style="color:#E3E6F5">${s.lv?JLV.find(l=>l.id===s.lv).emo+' '+JLV.find(l=>l.id===s.lv).t+' · ':''}${esc(s.kota||'')}${s.kota?' · ':''}${esc(s.cat||'Komunitas')} · ${n.length} anggota · ${s.pub?'Publik':'Khusus anggota'}</span></div>${mem?'<span class="pill p-ok">Anggota</span>':`<button class="btn primary" data-join="${esc(id)}">Gabung</button>`}</section>
+ v.innerHTML=`${tab==='home'?'':`<header class="kt-h"><button data-kt="home" aria-label="Kembali ke beranda ${esc(s.n)}">${spAv(s,44)}</button><div><span class="eyebrow">${esc(s.n)}</span><h1>${tabs.find(t=>t[0]===tab)[1]}</h1></div></header>`}
  <div class="chips sptabs" role="tablist" aria-label="Bagian komunitas">${tabs.map(([k,l])=>`<button class="chip" role="tab" data-kt="${k}" aria-selected="${tab===k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>${body}`;
- v.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{S.kt=b.dataset.kt;render()});
+ v.querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>bukaKt(b.dataset.kt));
  v.querySelectorAll('[data-kch]').forEach(b=>b.onclick=()=>{S.kch=b.dataset.kch;render()});
  v.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>joinSp(b.dataset.join));
- v.querySelectorAll('[data-gosp2]').forEach(b=>b.onclick=e=>{e.preventDefault();setCur('orbit');location.hash='akademi'});
+ v.querySelectorAll('[data-yc]').forEach(b=>b.onclick=()=>setCur('orbit'));
+ v.querySelectorAll('[data-kmo]').forEach(b=>b.onclick=()=>openKurDetail(s,b.dataset.kmo,own,mem));
+ const ks=$('#khSrb');if(ks)ks.onclick=()=>{location.hash='serambi'};
+ const hm=$('#khMat');if(hm)hm.onclick=()=>openKurForm(s,null);const he=$('#khEv');if(he)he.onclick=()=>openSpEventForm(s);
  wireComposer('kc',id);wireThreads(v);
  const kc=$('#kChat');if(kc)kc.onsubmit=async e=>{e.preventDefault();const i=$('#kIn'),t=i.value.trim();if(!t)return;i.value='';const ch=s.ch.includes(S.kch)?S.kch:s.ch[0],key=spChatId(id,ch);
   if(S.mode==='live'){try{await S.db.collection('chat/'+key+'/msgs').add({text:t,kom:S.prog.kom,by:S.myId,at:Date.now()})}catch(x){i.value=t;toast('Gagal mengirim')}}else{(local7.smsgs[key]=local7.smsgs[key]||[]).push({id:'L'+Date.now(),text:t,by:'me',at:Date.now()});render()}};
@@ -3509,7 +3671,7 @@ function checkinHTML(id){const e=evById(id);if(!e)return'';const g=G().att||{};
  if(myRsvp()[id]==='going'&&daysTo(e.d)>0)return `<span class="small muted">Tombol check-in hadir (+${XPR.att} XP) muncul di hari acara.</span>`;return ''}
 const _openEvent=openEvent;openEvent=function(c){_openEvent(c);injCheckin(c)};
 const _openAnyEvent=openAnyEvent;openAnyEvent=function(id){_openAnyEvent(id);if(!evOf(id))injCheckin(id)};
-function injCheckin(id){const card=document.querySelector('#modal .card .stack');if(!card)return;const h=checkinHTML(id);if(!h)return;const t=card.querySelector('h2');(t?t.parentElement:card).insertAdjacentHTML('beforeend',`<div class="cibox">${h}</div>`);
+function injCheckin(id){const card=document.querySelector('#modal .ev-act');if(!card)return;const h=checkinHTML(id);if(!h)return;card.insertAdjacentHTML('beforeend',`<div class="cibox">${h}</div>`);
  const b=document.querySelector('#modal [data-ci2]');if(b)b.onclick=()=>checkin(b.dataset.ci2)}
 function acaraExtra(v){const ids=Object.keys(myRsvp()).filter(canCheckin);if(!ids.length||v.querySelector('.cibar'))return;const h=v.querySelector('.phead');
  if(h)h.insertAdjacentHTML('afterend',`<div class="notice cibar row between"><span>🎟️ Kamu punya <b>${ids.length}</b> acara yang bisa di-check-in. Tiap kehadiran +${XPR.att} XP.</span><button class="btn sm primary" id="ciGo">Check-in</button></div>`);
@@ -3609,7 +3771,7 @@ function radarSVG(labels,vals,size=300){const n=labels.length,c=size/2,r=size/2-
  ${vals.map((v,i)=>{const [x,y]=pt(i,Math.max(.04,v));return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#F2A93B"/>`}).join('')}
  ${labels.map((l,i)=>{const [x,y]=pt(i,1.2);return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${Math.abs(x-c)<8?'middle':x<c?'end':'start'}" font-size="11" font-weight="700" fill="currentColor">${esc(l)}</text>`}).join('')}</svg>`}
 const _vAsesmen=vAsesmen;
-vAsesmen=function(v){const t=S.asm;const tabs=`<div class="chips asmtabs" role="tablist" aria-label="Jenis asesmen">${ASMT.map(([k,l])=>`<button class="chip" role="tab" data-asm="${k}" aria-selected="${t===k}" aria-pressed="${t===k}">${l}</button>`).join('')}</div>`;
+vAsesmen=function(v){const t=S.asm;const tabs=t==='ring'?'':'<button class="btn sm" data-asm="ring" style="align-self:flex-start">‹ Semua asesmen</button>';
  if(t==='kom'){v.innerHTML=tabs+'<div id="asmBody" class="stack"></div>';_vAsesmen($('#asmBody'));const sub=$('#asForm');if(sub){const o=sub.onsubmit;sub.onsubmit=e=>{o(e);const a=S.prog.assess;if(a){const g=G();g.komH=[...(g.komH||[]),{total:a.total,cl:a.cl,ans:a.ans,at:Date.now()}].slice(-24);saveProg()}}}
   const r=$('#asmBody section[aria-label="Rapor"]');if(r&&!r.querySelector('.tojj'))r.insertAdjacentHTML('beforeend',`<a class="btn tojj" href="#jenjang" style="align-self:flex-start">${ico('layers')} Lihat Orbit ${esc(S.prog.assess.cl)}</a>`)}
  else v.innerHTML=tabs+({ring:asmRing,pri:asmPri,eng:asmEng,materi:asmMat,hist:asmHist}[t]||asmRing)();
@@ -3617,15 +3779,14 @@ vAsesmen=function(v){const t=S.asm;const tabs=`<div class="chips asmtabs" role="
  ({pri:wirePri,eng:wireEng,materi:wireMat}[t]||(()=>{}))(v);
 };
 function asmRing(){const a=S.prog.assess,p=asmLast('pri'),e=asmLast('eng'),k=asmLast('engk'),tq=TAHAP.filter(quizPassed).length;
- const card=(tab,emo,t,desc,val,sub,when)=>`<button class="card asmc" data-asm="${tab}"><span class="ae">${emo}</span><b>${t}</b><span class="small muted">${desc}</span><span class="av2">${val}</span><span class="small">${sub}</span><span class="small muted">${when?'Terakhir '+esc(fmtDT(when)):'Belum diisi'}</span></button>`;
- return head('cek','r','Asesmen','Asesmen','Bukan cuma komunitas: ada asesmen pribadi 10 karakter, keaktifan anggota dan komunitas, serta asesmen semua materi. Hasilnya menunjukkan level komunitasmu dan apa yang perlu dibenahi.')+
- `<div class="asmgrid">${card('kom','🏘️','Asesmen komunitas','10 indikator · menentukan Orbit Awal, Orbit Tumbuh, atau Orbit Inti',a?a.total+'/30':'–',a?lvNm(a.cl):'Isi ±10 menit',a&&a.at)}
- ${card('pri','⭐','Pribadi · 10 Karakter','30 perilaku dalam 7 hari terakhir · privat',p?Math.round(p.avg*100)+'%':'–',p?'Fokus: '+p.focus.map(f=>MUWA.find(m=>m[0]===f)[2]).join(', '):'Isi ±7 menit',p&&p.at)}
- ${card('eng','🤝','Keaktifan anggota','11 butir rasa berkomunitas + 1 butir perilaku',e?e.score:'–',e?e.band+' · '+ENG_LADDER[e.lad][0]:'Isi ±4 menit',e&&e.at)}
- ${card('eng','📊','Keaktifan komunitas','Untuk pengurus: anggota aktif, kontributor, retensi',k?Math.round(k.ar*100)+'% aktif':'–',k?'Retensi '+(k.rt!=null?Math.round(k.rt*100)+'%':'–'):'Isi angka 90 hari',k&&k.at)}
- ${card('materi','📚','Asesmen materi','Kuis modul, kuis awal dan akhir, dan cek penerapan modul',tq+'/'+TAHAP.filter(T=>T.lv!=='akar'&&T.lv!=='serambi').length,'kuis pertemuan lulus · '+Object.keys(G().mcek||{}).length+' modul dicek',null)}</div>
- ${a?`<section class="card stack"><span class="eyebrow">Langkah berikutnya</span><b>Komunitasmu di level ${esc(lvNm(a.cl))}. Buka levelmu: 6 pertemuan dengan masalah, hasil yang dikejar, materi, dan praktik.</b><a class="btn primary" href="#jenjang" style="align-self:flex-start">${ico('layers')} ${esc(lvNm(a.cl))}</a></section>`:''}
- <p class="small muted">Asesmen pribadi dan keaktifan tersimpan privat di akunmu. Tidak ada peringkat. Asesmen keaktifan diadaptasi dari SCI-2 (Chavis dkk., 2008) dan UWES-9, masih tahap uji coba dan belum divalidasi dalam Bahasa Indonesia.</p>`}
+ const card=(tab,emo,t,desc,val)=>`<button class="mat" data-asm="${tab}"><span class="mat-e" aria-hidden="true">${emo}</span><span class="mat-t"><b>${t}</b><small>${desc}</small></span>${val?`<span class="pill p-ok">${val}</span>`:''}<span aria-hidden="true">›</span></button>`;
+ return head('cek','r','Asesmen','Asesmen','Isi seperlunya, tidak harus sekaligus. Hasil asesmen pribadi dan keaktifan hanya kamu yang bisa lihat. Asesmen keaktifan diadaptasi dari SCI-2 (Chavis dkk., 2008) dan UWES-9, masih tahap uji coba.')+
+ `<div class="matlist">${card('kom','🏘️','Level komunitasmu',a?'Hasil terakhir':'10 pertanyaan, sekitar 10 menit',a?esc(lvNm(a.cl)):'')}
+ ${card('pri','⭐','Karakter pribadi','30 kebiasaan, sekitar 7 menit',p?Math.round(p.avg*100)+'%':'')}
+ ${card('eng','🤝','Keaktifan','Untuk anggota dan pengurus, 4 menit',e?String(e.score):k?Math.round(k.ar*100)+'% aktif':'')}
+ ${card('materi','📚','Penerapan materi','Kuis dan cek praktik tiap modul',tq?tq+' lulus':'')}
+ ${card('hist','🕘','Riwayat','Hasil asesmenmu sebelumnya','')}</div>
+ ${a?`<a class="btn primary" href="#jenjang" style="align-self:flex-start">Buka ${esc(lvNm(a.cl))} ›</a>`:''}`}
 // ----- Pribadi: 10 karakter -----
 function asmPri(){const d=S.priD=S.priD||ls.get('priD',{}),last=asmLast('pri');const n=Object.keys(d).length;
  return head('star','o','Asesmen pribadi','10 Karakter Pribadi','Sepuluh karakter yang membantu kamu dan komunitasmu bertumbuh. Yang ditanyakan adalah kebiasaan yang bisa diamati dalam 7 hari terakhir, bukan menilai keyakinan. Hasilnya privat, cuma kamu yang lihat.')+
@@ -3813,7 +3974,7 @@ openNotes=function(c){const m=metaOf(c);
  ${hasSlides(m)?`<button class="btn" id="nSl" style="align-self:flex-start">${ico('slide')} Lihat slide materi</button>`:''}</div>`);
  const b=$('#nSl');if(b)b.onclick=()=>openSlides(c)};
 function injMat(c){const m=metaOf(c);if(!hasSlides(m)&&!(m.notes||'').trim())return;const card=document.querySelector('#modal .card .stack');if(!card||card.querySelector('.matbox'))return;
- const flow=card.querySelector('.flow');const html=`<div class="card stack matbox" style="box-shadow:none;background:var(--surface-2)"><div class="row between"><b>Materi sesi</b>${m.contoh?'<span class="pill p-warn">Contoh</span>':''}</div><div class="row">${hasSlides(m)?`<button class="btn sm primary" data-mslides="${esc(c)}">${ico('slide')} Slide PPT</button>`:''}${(m.notes||'').trim()?`<button class="btn sm" data-mnotes="${esc(c)}">${ico('note')} Rangkuman dari Zoom</button>`:''}</div>${m.contoh?'<span class="small muted">Contoh tampilan. Materi asli diunggah panitia setelah acara.</span>':''}</div>`;
+ const flow=card.querySelector('.ev-act');const html=`<div class="card stack matbox" style="box-shadow:none;background:var(--surface-2)"><div class="row between"><b>Materi sesi</b>${m.contoh?'<span class="pill p-warn">Contoh</span>':''}</div><div class="row">${hasSlides(m)?`<button class="btn sm primary" data-mslides="${esc(c)}">${ico('slide')} Slide PPT</button>`:''}${(m.notes||'').trim()?`<button class="btn sm" data-mnotes="${esc(c)}">${ico('note')} Rangkuman dari Zoom</button>`:''}</div>${m.contoh?'<span class="small muted">Contoh tampilan. Materi asli diunggah panitia setelah acara.</span>':''}</div>`;
  if(flow)flow.insertAdjacentHTML('afterend',html);else card.insertAdjacentHTML('beforeend',html);
  const s=document.querySelector('#modal [data-mslides]');if(s)s.onclick=()=>openSlides(c);const n=document.querySelector('#modal [data-mnotes]');if(n)n.onclick=()=>openNotes(c)}
 const _openEvent8=openEvent;openEvent=function(c){_openEvent8(c);injMat(c)};
@@ -3854,18 +4015,17 @@ function vJelajah(v){const view=S.jv,mine=mySpaceList()[0];
 }
 function jFeed(b){const tab=S.jt,j=myJoined();let posts=allPosts().filter(postVisible);if(tab==='saya')posts=posts.filter(p=>j.includes(p.sp));
  if(S.jtp)posts=posts.filter(p=>p.space===S.jtp);
- b.innerHTML=`<details class="card runbox"><summary><b>📌 Info panitia</b></summary><div class="stack" style="margin-top:12px"><p style="margin:0">Mulai dari asesmen untuk tahu level komunitasmu, lalu pelajari materinya di Orbit. Tanggal pre-launch, pertemuan, dan launching diumumkan di menu <a href="#acara">Acara</a>.</p></div></details>
- ${composerHTML(null,'jc')}
+ b.innerHTML=`${composerHTML(null,'jc')}
   <div class="row between"><div class="chips" role="group" aria-label="Saring kabar">${[['semua','✨ Semua'],['saya','🏠 Komunitasku']].map(([k,l])=>`<button class="chip" data-jt="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</div>
-  <label class="small">Topik <select id="jTp"><option value="">Semua topik</option>${Object.entries(SPACES).map(([k,l])=>`<option value="${k}" ${S.jtp===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
+  <label class="small"><span class="sr">Topik</span><select id="jTp"><option value="">Semua topik</option>${Object.entries(SPACES).map(([k,l])=>`<option value="${k}" ${S.jtp===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
   <div class="stack" style="gap:10px">${posts.map(p=>threadHTML(p)).join('')||'<div class="empty"><b>Belum ada kabar</b><span>Tulis kabar pertama di atas.</span></div>'}</div>`;
  wireComposer('jc');wireThreads(b);
  b.querySelectorAll('[data-jt]').forEach(x=>x.onclick=()=>{S.jt=x.dataset.jt;render()});
  $('#jTp').onchange=e=>{S.jtp=e.target.value;render()}}
-function jKreator(b){const f=S.jbid,list=allCircles().filter(c=>c.type==='kreator'&&(!f||c.bid.includes(f)));
- b.innerHTML=`<div class="chips" role="group" aria-label="Bidang"><button class="chip" data-jb="" aria-pressed="${!f}">Semua bidang</button>${Object.entries(BIDANG).map(([k,[l]])=>`<button class="chip" data-jb="${k}" aria-pressed="${f===k}">${esc(l)}</button>`).join('')}</div>
- <div class="cgrid">${list.map(circleCard).join('')||'<div class="empty"><b>Belum ada kreator di bidang ini</b><span>Coba bidang lain.</span></div>'}</div>
- <p class="small muted">Kreator berlabel Contoh adalah profil fiktif untuk peragaan.</p>`;
+function jKreator(b){const f=S.jbid,all=allCircles().filter(c=>c.type==='kreator'),list=all.filter(c=>!f||c.bid.includes(f)),fl=followIds();
+ b.innerHTML=`<div class="geser chips" role="group" aria-label="Bidang"><button class="chip" data-jb="" aria-pressed="${!f}">Semua</button>${Object.entries(BIDANG).filter(([k])=>k===f||all.some(c=>c.bid.includes(k))).map(([k,[l]])=>`<button class="chip" data-jb="${k}" aria-pressed="${f===k}">${esc(l)}</button>`).join('')}</div>
+ <div class="krg">${list.map(c=>`<article class="kr"><button class="kr-b" data-circ="${esc(c.id)}"><span class="kr-av" style="background:${bannerBg(c)}" aria-hidden="true">${esc(initials(c.n))}</span><b>${esc(c.n)}</b><small>${esc(c.tag||'')}</small>${c.contoh?'<span class="pill p-warn">Contoh</span>':''}</button><button class="btn sm ${fl.includes(c.id)?'going':'primary'}" data-follow="${esc(c.id)}" aria-pressed="${fl.includes(c.id)}">${fl.includes(c.id)?'✓ Diikuti':'+ Ikuti'}</button></article>`).join('')||'<div class="empty"><b>Belum ada kreator di bidang ini</b><span>Coba bidang lain.</span></div>'}</div>
+ <p class="catatan no-gloss">Kreator berlabel Contoh adalah profil fiktif untuk peragaan.</p>`;
  wireCircles(b);b.querySelectorAll('[data-jb]').forEach(x=>x.onclick=()=>{S.jbid=x.dataset.jb;render()})}
 /* daftar gabungan: yang punya ruang + profil yang belum membuka ruang */
 const PROV=['Aceh','Sumatera Utara','Sumatera Barat','Riau','Kepulauan Riau','Jambi','Sumatera Selatan','Bengkulu','Lampung','Kepulauan Bangka Belitung','DKI Jakarta','Jawa Barat','Banten','Jawa Tengah','DI Yogyakarta','Jawa Timur','Bali','Nusa Tenggara Barat','Nusa Tenggara Timur','Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara','Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara','Maluku','Maluku Utara','Papua','Papua Barat','Papua Selatan','Papua Tengah','Papua Pegunungan','Papua Barat Daya'];
@@ -3875,12 +4035,8 @@ function komDir(){const cs=allCircles().filter(c=>c.type==='komunitas'),used=new
   return {id:c.id,n:c.n,emo:initials(c.n),col:c.bid&&c.bid[0]&&BIDANG[c.bid[0]]?BIDANG[c.bid[0]][1]:'#3A4590',cat:c.tag,d:c.desc,kota:pr?'':w||'',prov:pr?w:p||'',lv:(JLV.find(l=>l.t===lvNm(c.cl))||{}).id||null,mem:0,contoh:c.contoh,pub:1,anchor:c.anchor,bid:c.bid||[],ci:c,noroom:1}})]}
 function kotaGroups(list){const m={};list.forEach(s=>{const k=kotaOf(s);(m[k]=m[k]||[]).push(s)});
  return Object.entries(m).sort((a,b)=>{const ua=/belum diisi/.test(a[0]),ub=/belum diisi/.test(b[0]);if(ua!==ub)return ua?1:-1;if(a[0]==='Online')return -1;if(b[0]==='Online')return 1;return a[0].localeCompare(b[0],'id')})}
-function kCard(s){const n=s.noroom?0:memCount(s);
- return `<article class="kcard" style="--c:${esc(s.col||'#3A4590')}"><div class="kban"><span class="kemo" aria-hidden="true">${esc(s.emo||'👥')}</span>${s.official?'<span class="pill p-s1">Resmi</span>':s.anchor?'<span class="pill p-ok" data-term="anchor">✓ Anchor</span>':s.contoh?'<span class="pill p-warn">Contoh</span>':''}</div>
- <div class="kbody"><button class="kname" ${s.noroom?'data-circ':'data-sinfo'}="${esc(s.id)}">${esc(s.n)}</button><span class="kloc">${ico('pin')} ${esc(s.kota||s.prov||'Lokasi belum diisi')}${s.kota&&s.prov&&s.kota!=='Online'?' · '+esc(s.prov):''}</span>
- <div class="kmeta"><span>${esc(s.cat||'Komunitas')}</span>${s.lv?lvPill(s.lv):s.official?'':'<span class="lvp">Belum asesmen</span>'}</div>
- <span class="small muted">${s.noroom?followers(s.id)+' pengikut · belum membuka ruang':(n?n.toLocaleString('id-ID')+' anggota'+(s.contoh?' (contoh)':''):s.official?'Terbuka untuk semua':'Belum ada anggota')+' · '+(s.pub?'Publik':'Khusus anggota')}</span>
- ${s.noroom?joinBtn(s.ci):openRoom(s)}</div></article>`}
+function kCard(s){const tempat=s.kota||s.prov||'';
+ return `<article class="kcard">${spAv(s,48)}<div class="kbody"><button class="kname" ${s.noroom?'data-circ':'data-sinfo'}="${esc(s.id)}">${esc(s.n)}</button><small>${s.official?'Resmi · ':s.anchor?'Anchor · ':s.contoh?'Contoh · ':''}${esc(tempat||s.cat||'Komunitas')}</small></div>${s.noroom?joinBtn(s.ci):openRoom(s)}</article>`}
 openSpaceInfo=function(id){const s=spOf(id);if(!s)return;const n=memCount(s);
  modal(`<div class="stack"><div class="row between">${spAv(s,56)}<button class="btn sm" data-close>Tutup</button></div><h2>${esc(s.n)}</h2>${okPoster(s.poster)?`<img class="spposter" src="${s.poster}" alt="Poster ${esc(s.n)}">`:''}<div class="row" style="gap:6px">${s.contoh?'<span class="pill p-warn">Contoh (fiktif)</span>':''}${s.lv?lvPill(s.lv):''}</div><p style="margin:0">${esc(s.d||'')}</p>
  <span class="small muted">${ico('pin')} ${esc(kotaOf(s))}${s.kota&&s.prov&&s.kota!=='Online'?', '+esc(s.prov):''} · ${esc(s.cat||'Komunitas')} · ${s.pub?'Publik':'Khusus anggota'}${n?' · '+n.toLocaleString('id-ID')+' anggota':''}</span>
@@ -4105,35 +4261,21 @@ akademiExtra=function(v){_akx(v);if((S.ak||{}).t||v.querySelector('.cdhub'))retu
 function jKomunitas(b){const q=S.jq.trim().toLowerCase();
  let base=komDir().filter(s=>!S.jbid||s.bid.includes(S.jbid)).filter(s=>!q||[s.n,s.cat,s.kota,s.prov,s.d].join(' ').toLowerCase().includes(q));
  if(S.jlvf!=='all')base=base.filter(s=>s.lv===S.jlvf);
- const groups=kotaGroups(base),keys=groups.map(g=>g[0]);
- if(S.jk!=='all'&&!keys.includes(S.jk))S.jk='all';
- const idx=S.jk==='all'?-1:keys.indexOf(S.jk),prev=idx<=0?(idx===0?'all':null):keys[idx-1],next=idx<keys.length-1?keys[idx+1]:null;
- const srt={kota:(a,b)=>a.n.localeCompare(b.n,'id'),mem:(a,b)=>memCount(b)-memCount(a),az:(a,b)=>a.n.localeCompare(b.n,'id')}[S.jsort];
- const pr=x=>x.official?0:x.anchor?1:x.contoh?3:2,urut=(a,b)=>pr(a)-pr(b)||srt(a,b);
- const shown=S.jk==='all'?groups:groups.filter(g=>g[0]===S.jk);
- const nk=keys.filter(k=>!/belum diisi/.test(k)&&k!=='Online').length;
- const lbl=k=>k.replace(' (kota belum diisi)','');
- b.innerHTML=`<div class="kbar"><div class="ktools"><label class="ksearch">${ico('search')}<span class="sr">Cari komunitas</span><input id="jq" placeholder="Cari nama, bidang, atau kota…" value="${esc(S.jq)}"></label>
-  <label class="ksort">${ico('sort')}<span class="sr">Urutkan</span><select id="jsort">${[['kota','Urut: kota'],['mem','Urut: anggota terbanyak'],['az','Urut: nama A–Z']].map(([k,l])=>`<option value="${k}" ${S.jsort===k?'selected':''}>${l}</option>`).join('')}</select></label><label class="ksort"><span class="sr">Bidang</span><select id="jbid"><option value="">Semua bidang</option>${Object.entries(BIDANG).map(([k,[l]])=>`<option value="${k}" ${S.jbid===k?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
-  <div class="kpager"><button class="btn sm" data-kp="${prev===null?'':esc(prev)}" ${prev===null?'disabled':''} aria-label="Kota sebelumnya">‹ Sebelumnya</button>
-   <div class="kpnow">${S.jk==='all'?`<b>🇮🇩 Semua kota</b><small>${base.length} komunitas · ${nk} kota</small>`:`<b>${S.jk==='Online'?'🌐':'📍'} ${esc(lbl(S.jk))}</b><small>Kota ${idx+1} dari ${keys.length} · ${shown[0]?shown[0][1].length:0} komunitas</small>`}</div>
-   <button class="btn sm primary" data-kp="${next===null?'':esc(next)}" ${next===null?'disabled':''} aria-label="Kota berikutnya"><span class="kpl">${next?'Lanjut: '+esc(lbl(next)):'Lanjut'}</span> ›</button></div>
-  <div class="chips kchips" role="group" aria-label="Pilih kota"><button class="chip" data-jk="all" aria-pressed="${S.jk==='all'}">🇮🇩 Semua</button>${groups.map(([k,l])=>`<button class="chip" data-jk="${esc(k)}" aria-pressed="${S.jk===k}">${k==='Online'?'🌐':'📍'} ${esc(lbl(k))}${/belum diisi/.test(k)?' *':''} <span class="cnt">${l.length}</span></button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="Saring level"><button class="chip sm" data-jl="all" aria-pressed="${S.jlvf==='all'}">Semua level</button>${JLV.map(L=>`<button class="chip sm" data-jl="${L.id}" aria-pressed="${S.jlvf===L.id}">${L.emo} ${L.t}</button>`).join('')}</div></div>
- ${shown.length?(S.jsort==='kota'?shown.map(([k,l])=>`<section class="kgroup">${S.jk==='all'?`<h2 class="kgh">${k==='Online'?'🌐':'📍'} ${esc(lbl(k))} <span>${l.length} komunitas</span><button class="btn sm kgo" data-jk="${esc(k)}">Lihat kota ini ›</button></h2>`:''}<div class="kgrid">${[...l].sort(urut).map(kCard).join('')}</div></section>`).join('')
-  :`<div class="kgrid">${shown.flatMap(g=>g[1]).sort(srt).map(kCard).join('')}</div>`)
-  :`<div class="empty"><b>Belum ada komunitas yang cocok</b><span>Coba kota atau kata kunci lain, atau daftarkan komunitasmu.</span><button class="btn primary sm" id="jNew3" style="margin-top:8px">${ico('plus')} Tambah komunitas</button></div>`}
- ${S.jk!=='all'&&(prev!==null||next)?`<div class="row between">${prev!==null?`<button class="btn" data-kp="${esc(prev)}">‹ ${prev==='all'?'Semua kota':esc(lbl(prev))}</button>`:'<span></span>'}${next?`<button class="btn primary" data-kp="${esc(next)}">${esc(lbl(next))} ›</button>`:''}</div>`:''}
- <p class="small muted">Komunitas berlabel Contoh adalah profil fiktif untuk peragaan. * Kota belum diisi, jadi ditampilkan per provinsi. Data pengurus tidak ditampilkan (UU PDP No. 27/2022).</p>`;
- const go=k=>{S.jk=k;render();const m=$('#main');if(m)m.scrollTop=0;window.scrollTo(0,0)};
+ const groups=kotaGroups(base),keys=groups.map(g=>g[0]);if(S.jk!=='all'&&!keys.includes(S.jk))S.jk='all';
+ const lbl=k=>k.replace(' (kota belum diisi)',''),j=myJoined(),pr=x=>x.official?0:j.includes(x.id)?1:x.anchor?2:x.contoh?4:3;
+ const srt=S.jsort==='mem'?(a,c)=>memCount(c)-memCount(a):S.jsort==='az'?(a,c)=>a.n.localeCompare(c.n,'id'):(a,c)=>pr(a)-pr(c)||a.n.localeCompare(c.n,'id');
+ const list=(S.jk==='all'?base:(groups.find(g=>g[0]===S.jk)||[,[]])[1]).slice().sort(srt),n=S.jsemua||q?list.length:8,saring=[S.jbid,S.jlvf!=='all',S.jk!=='all'].filter(Boolean).length;
+ const pilih=(id,l,isi)=>`<label class="small">${l}<select id="${id}">${isi}</select></label>`,op=(v,l,c)=>`<option value="${esc(v)}" ${v===c?'selected':''}>${esc(l)}</option>`;
+ b.innerHTML=`<label class="ksearch">${ico('search')}<span class="sr">Cari komunitas</span><input id="jq" placeholder="Cari nama, bidang, atau kota…" value="${esc(S.jq)}"></label>
+ <details class="saring" ${S.jSaring?'open':''}><summary>${ico('sort')} Saring${saring?` · ${saring}`:''}</summary><div class="saring-i">${pilih('jkota','Kota',op('all','Semua kota',S.jk)+groups.map(([k,l])=>op(k,lbl(k)+' ('+l.length+')',S.jk)).join(''))}${pilih('jbid','Bidang',op('','Semua bidang',S.jbid)+Object.entries(BIDANG).map(([k,[l]])=>op(k,l,S.jbid)).join(''))}${pilih('jlv','Level',op('all','Semua level',S.jlvf)+JLV.map(L=>op(L.id,L.t,S.jlvf)).join(''))}${pilih('jsort','Urutkan',[['kota','Pilihan'],['mem','Anggota terbanyak'],['az','Nama A–Z']].map(([k,l])=>op(k,l,S.jsort)).join(''))}</div></details>
+ ${list.length?`<div class="kgrid">${list.slice(0,n).map(kCard).join('')}</div>${list.length>n?`<button class="btn" id="jSemua">Tampilkan semua (${list.length})</button>`:''}`
+  :`<div class="empty"><b>Belum ada komunitas yang cocok</b><span>Coba kata kunci lain, atau daftarkan komunitasmu.</span><button class="btn primary sm" id="jNew3" style="margin-top:8px">${ico('plus')} Tambah komunitas</button></div>`}
+ <p class="catatan no-gloss">Komunitas berlabel Contoh adalah profil fiktif untuk peragaan.</p>`;
  const q$=$('#jq');q$.oninput=()=>{S.jq=q$.value;clearTimeout(S._jqT);S._jqT=setTimeout(()=>{render();const n=$('#jq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
- $('#jsort').onchange=e=>{S.jsort=e.target.value;render()};
- b.querySelectorAll('[data-kp]').forEach(x=>x.onclick=()=>{if(x.dataset.kp)go(x.dataset.kp)});
- b.querySelectorAll('[data-jk]').forEach(x=>x.onclick=()=>go(x.dataset.jk));
- b.querySelectorAll('[data-jl]').forEach(x=>x.onclick=()=>{S.jlvf=x.dataset.jl;render()});
- wireCircles(b);$('#jbid').onchange=e=>{S.jbid=e.target.value;render()};
- b.querySelectorAll('[data-sinfo]').forEach(x=>x.onclick=()=>openSpaceInfo(x.dataset.sinfo));
- const on=b.querySelector('.kchips [aria-pressed="true"]');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+ b.querySelector('.saring').ontoggle=e=>{S.jSaring=e.target.open};
+ [['jkota','jk'],['jbid','jbid'],['jlv','jlvf'],['jsort','jsort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{S[k]=e.target.value;render()}});
+ const sm=$('#jSemua');if(sm)sm.onclick=()=>{S.jsemua=1;render()};
+ wireCircles(b);b.querySelectorAll('[data-sinfo]').forEach(x=>x.onclick=()=>openSpaceInfo(x.dataset.sinfo));
  const n3=$('#jNew3');if(n3)n3.onclick=()=>openSpaceForm()};
 /* ---------- transisi halus antarhalaman ---------- */
 let _lastRoute=null;const _render10=render;
@@ -4390,7 +4532,7 @@ function myPhoto(){const g=G();if(okImg(g.photo))return g.photo;if(g.useLogo){co
 function avInner(){const p=myPhoto();return p?`<span class="avin" style="background-image:url('${p}')"></span>`:`<span>${esc(initials(S.prog.kom||nameOf(S.myId)||'Kamu'))}</span>`}
 const _vProfil12=vProfil;
 vProfil=function(v){_vProfil12(v);const shop=v.querySelector('.shop');if(!shop)return;const g=G(),logos=allSpaces().filter(s=>okImg(s.logo)&&(isMember(s.id)||isOwnerSp(s)));
- shop.insertAdjacentHTML('beforebegin',`<div class="card avup"><span class="rk-av" style="background:${avatarStyle()}">${avInner()}</span><div class="stack" style="gap:6px;min-width:0;flex:1"><b>Isi bingkaimu</b><span class="small muted">Pakai foto kamu atau logo komunitasmu di dalam bingkai avatar.</span>
+ shop.closest('.tukar').insertAdjacentHTML('afterend',`<div class="card avup"><span class="rk-av" style="background:${avatarStyle()}">${avInner()}</span><div class="stack" style="gap:6px;min-width:0;flex:1"><b>Isi bingkaimu</b><span class="small muted">Pakai foto kamu atau logo komunitasmu di dalam bingkai avatar.</span>
   <div class="row" style="gap:6px"><label class="btn sm primary">Unggah foto/logo<input type="file" id="avUp" accept="image/*" hidden></label>${logos.map(s=>`<button class="btn sm ${g.useLogo===s.id&&!g.photo?'going':''}" data-uselogo="${esc(s.id)}">Logo ${esc(s.n)}</button>`).join('')}${g.photo||g.useLogo?'<button class="btn sm" id="avDel">Pakai inisial</button>':''}</div></div></div>`);
  $('#avUp').onchange=async e=>{try{g.photo=await imgToData(e.target.files[0],160);g.useLogo='';saveProg();toast('Foto terpasang di bingkai ✨');render()}catch(x){toast(String(x))}};
  v.querySelectorAll('[data-uselogo]').forEach(b=>b.onclick=()=>{g.photo='';g.useLogo=b.dataset.uselogo;saveProg();render()});
@@ -4400,8 +4542,8 @@ vProfil=function(v){_vProfil12(v);const shop=v.querySelector('.shop');if(!shop)r
    Prinsip: rahmatan lil 'alamin, wasathiyah (moderat), adab sebelum ilmu, bertahap. Rujukan hadits dengan nomor hanya yang umum dikenal;
    yang belum pasti ditandai "perlu verifikasi". Fikih rinci dirujuk ke guru setempat. Format: [judul, sub, [[poin, narasi]×3], rujukan] */
 const AKAR_UNIT=[
- ['🌟','Mengenal Islam & Tujuan Hidup'],['☀️','Rukun Iman'],['🕌','Rukun Islam & Ibadah'],['📖','Al-Qur’an & Sunnah'],['🐪','Sirah Nabawiyah'],
- ['💎','Akhlak Pribadi'],['🤝','Akhlak Sosial & Keluarga'],['🚀','Islam & Pengembangan Diri'],['🏛️','Peradaban & Sejarah'],['🌍','Muslim Muda Berkontribusi']];
+ ['🌟','Tujuan Hidup'],['☀️','Keyakinan yang Menguatkan'],['⏰','Disiplin dan Kebiasaan Baik'],['📖','Berpikir Jernih dan Mencari Ilmu'],['🧭','Belajar dari Keteladanan'],
+ ['💎','Karakter Diri'],['🤝','Empati, Keluarga, dan Pertemanan'],['🚀','Mengembangkan Diri'],['🏛️','Belajar dari Sejarah'],['🌍','Berkontribusi untuk Sekitar']];
 const AKAR_RAW=[
 // ---------- UNIT 1 · Mengenal Islam & Tujuan Hidup ----------
 ['Apa itu Islam?','Makna Islam sebagai ketundukan yang membawa damai',[['Makna kata','Kata Islam berakar dari salima: selamat dan damai. Islam berarti berserah diri kepada Allah, lalu dari ketundukan itu lahir kedamaian dalam diri dan dengan sesama.'],['Agama para nabi','Al-Qur’an menyebut Islam sebagai agama yang dibawa para nabi sejak awal: mengesakan Allah dan berbuat baik. Nabi Muhammad ﷺ adalah penutup rangkaian itu.'],['Bukan sekadar label','Islam bukan hanya identitas di KTP. Ia cara pandang dan cara hidup: cara beriman, beribadah, bekerja, dan memperlakukan orang lain.']],'QS Ali ‘Imran 3:19; QS Al-Baqarah 2:136'],
@@ -4549,7 +4691,7 @@ const _xp13=xpParts;xpParts=function(){const a=_xp13(),k=AKAR.flatMap(T=>T.ep).f
 let CAP_ON=false;
 function capShield(on,why){let el=$('#capShield');if(!el){document.body.insertAdjacentHTML('beforeend','<div id="capShield" role="alert" hidden><div><b>Layar materi disembunyikan</b><span>Materi Kelas Fondasi tidak untuk difoto atau direkam. Catat dengan tanganmu ya ✍️</span><small>Ketuk layar untuk kembali</small></div></div>');el=$('#capShield')}el.hidden=!on}
 function capMode(on){CAP_ON=on;document.body.classList.toggle('nocap',on);let w=$('#capWM');
- if(on){if(!w){document.body.insertAdjacentHTML('beforeend','<div id="capWM" aria-hidden="true"></div>');w=$('#capWM')}const tag=esc((nameOf(S.myId)||'Peserta')+' · '+String(S.myId||'').slice(-6)+' · '+new Date().toLocaleDateString('id-ID'));w.innerHTML=Array(60).fill(`<span>${tag}</span>`).join('');w.hidden=false}
+ if(on){if(!w){document.body.insertAdjacentHTML('beforeend','<div id="capWM" aria-hidden="true"></div>');w=$('#capWM')}const tag=esc((nameOf(S.myId)||'Peserta')+(S.myId?' · '+String(S.myId).slice(-6):''));w.innerHTML=Array(60).fill(`<span>${tag}</span>`).join('');w.hidden=false}
  else{if(w)w.hidden=true;capShield(false)}}
 (function(){const hideIf=()=>{if(CAP_ON)capShield(true)};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hideIf();else if(CAP_ON)setTimeout(()=>capShield(false),300)});window.addEventListener('beforeprint',hideIf);
@@ -4714,19 +4856,17 @@ const plUnitOpen=k=>{const T=AKAR[k*10];return !!T&&tahapOpen(T)};
 /* tampilan kelas: mirip halaman Modul Orbit (progres + peta unit + kartu materi) */
 vAkar=function(v){const dn=akarDone(),cur=akarCur(),all=dn===100,g=G();g.akn=g.akn||{};const prev=S.akPrev&&isAdmin();
  const card=T=>{const d=tahapDone(T),o=tahapOpen(T),q=g.quiz[T.id]||{};
-  if(!o&&!prev)return `<button class="cdm pl-lock" data-pm="${T.id}" aria-disabled="true" aria-label="Materi ${T.n}, terkunci"><b>Materi ${T.n}</b><span>🔒 Terkunci</span><em>Terbuka setelah Materi ${T.n-1} tuntas</em></button>`;
-  return `<button class="cdm ${d?'done':o?'pl-now':''}" data-pm="${T.id}"><b>Materi ${T.n}${d?' · ✓':o?' · sekarang':''}</b><span>${esc(T.t)}</span><em>${d?'Kuis terbaik '+(q.best??'–')+'/5'+(g.akn[T.n]?' · ✍️ ada catatan':''):'🎬 video · 📖 bacaan · 📝 kuis'}</em></button>`};
- v.innerHTML=`<header class="phead"><span class="ph-ic o">${PL_EMO}</span><div><span class="eyebrow">Kelas dasar pengurus</span><h1>Kelas ${PL_NAME}</h1><p>Kelas dasar nilai dan karakter untuk pengurus. 100 materi berurutan, masing-masing ada video, bacaan, refleksi, praktik, dan kuis. Daftar lengkapnya terbuka setelah kamu menuntaskan semuanya.</p></div></header>
- <section class="aknow"><div class="jnow-r">${akarRing(dn/100,96)}<span>${dn}<small>/100</small></span></div><div style="flex:1;min-width:0">
-  ${cur?`<span class="eyebrow">${cur.emo} Unit ${cur.unit+1} · Materi ${cur.n} dari 100</span><h2>${esc(cur.t)}</h2><p>${esc(cur.tag)}</p>
-  <div class="aksteps"><span class="${epDone(cur.ep[0].id)?'ok':'on'}">${epDone(cur.ep[0].id)?'✓':'1'} Video & bacaan</span><span class="${quizPassed(cur)?'ok':epDone(cur.ep[0].id)?'on':''}">${quizPassed(cur)?'✓':'2'} Kuis 5 soal (≥ 4 benar)</span><span>3 Materi berikutnya terbuka</span></div>
-  <button class="btn gold" data-pm="${cur.id}">▶ ${dn?'Lanjut':'Mulai'} Materi ${cur.n}</button>`
-  :`<span class="eyebrow">Selamat</span><h2>100 materi tuntas ${PL_EMO}</h2><p>Kurikulum lengkap Kelas Fondasi sekarang terbuka di bawah. Teruslah belajar kepada guru yang terpercaya.</p>`}</div></section>
- <section class="how4" aria-label="Cara belajar"><div><span>1</span><b>Tonton video</b><small>±2 menit, teks tampil di layar</small></div><div><span>2</span><b>Baca materi</b><small>Tujuan, 3 poin, dan rujukan</small></div><div><span>3</span><b>Tulis & renungkan</b><small>Catatan, refleksi, praktik</small></div><div><span>4</span><b>Lulus kuis</b><small>≥ 4/5, materi berikutnya terbuka</small></div></section>
- <section class="stack cdall pl-units">${AKAR_UNIT.map(([e,u],k)=>{const ms=AKAR.slice(k*10,k*10+10),ud=ms.filter(tahapDone).length,op=plUnitOpen(k)||prev||all;
-  return `<section class="card stack cdlv ${op?'':'pl-ulock'}" style="--c1:${op?'#0A7D79':'#9AA0B8'}"><div class="row between"><div><span class="eyebrow" style="color:${op?'#0A7D79':'var(--muted)'}">Unit ${k+1} · Materi ${k*10+1}–${k*10+10}</span><h2>${op?e+' '+esc(u):'🔒 Unit terkunci'}</h2></div><span class="pill ${ud===10?'p-ok':'p-s1'}">${ud}/10 tuntas</span></div>
-  ${op?`<div class="cdmap">${ms.map(card).join('')}</div>`:`<span class="small muted">Terbuka setelah Unit ${k} tuntas. Nama unit dan materinya disembunyikan agar alur berpikirnya tetap berurutan.</span>`}</section>`}).join('')}</section>
- <section class="card stack akrule"><b>Aturan kelas</b><ul class="small" style="margin:0"><li>Materi dibuka satu per satu dan tidak bisa dilompati. Materi yang sudah tuntas bisa diulang kapan saja.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi, membuka alat tangkap layar, atau mencetak, layar berubah gelap. Ketuk layar untuk kembali. Catat dengan tangan atau ketik di catatan pribadi.</li><li>Materi dan rujukannya ditinjau pengajar. Bila ada yang belum jelas, tanyakan kepada pengajar.</li></ul></section>
+  if(!o&&!prev)return `<button class="mat pl-lock" data-pm="${T.id}" aria-disabled="true" aria-label="Materi ${T.n}, terkunci"><span class="mat-e" aria-hidden="true">🔒</span><b>Materi ${T.n}</b></button>`;
+  return `<button class="mat ${d?'done':''}" data-pm="${T.id}"><span class="mat-e" aria-hidden="true">${d?'✓':T.n}</span><b>${esc(T.t)}</b><small>${d?(q.best??'–')+'/5':'Sekarang'}</small><span aria-hidden="true">›</span></button>`};
+ const buka=AKAR_UNIT.map((u,k)=>k).filter(k=>plUnitOpen(k)||prev||all),tutup=AKAR_UNIT.length-buka.length;
+ v.innerHTML=head('book','o','Belajar','Kelas '+PL_NAME,'Kelas dasar untuk membangun karakter diri: tujuan hidup, kebiasaan baik, empati, sampai berkontribusi untuk sekitar. Isinya bersumber dari nilai-nilai Islam. Ada 100 materi singkat yang terbuka berurutan.')+
+ `<section class="aknow"><div class="jnow-r">${akarRing(dn/100,96)}<span>${dn}<small>/100</small></span></div><div style="flex:1;min-width:0">
+  ${cur?`<span class="eyebrow">Materi ${cur.n}</span><h2>${esc(cur.t)}</h2><button class="btn gold" data-pm="${cur.id}">▶ ${dn?'Lanjut':'Mulai'} Materi ${cur.n}</button>`
+  :`<span class="eyebrow">Selamat</span><h2>100 materi tuntas ${PL_EMO}</h2><p>Kurikulum lengkapnya sekarang terbuka di bawah.</p>`}</div></section>
+ <section class="stack pl-units" style="gap:10px">${buka.map(k=>{const [e,u]=AKAR_UNIT[k],ms=AKAR.slice(k*10,k*10+10);
+  return `<details class="card runbox" ${cur&&cur.unit===k?'open':''}><summary><b>${e} ${esc(u)}</b><span class="small muted">${ms.filter(tahapDone).length}/10</span></summary><div class="matlist lip">${(prev||all?ms:ms.filter(tahapOpen)).map(card).join('')}${prev||all||ms.every(tahapOpen)?'':'<span class="small muted">🔒 Materi berikutnya terbuka setelah yang ini tuntas.</span>'}</div></details>`}).join('')}
+ ${tutup?`<p class="catatan no-gloss">🔒 ${tutup} bagian lain terbuka berurutan.</p>`:''}
+ <details class="card runbox"><summary><b>Cara belajar dan aturan kelas</b></summary><ul class="kp lip"><li>Tonton video sekitar 2 menit, baca materinya, lalu tulis catatanmu.</li><li>Lulus kuis minimal 4 dari 5 untuk membuka materi berikutnya. Yang sudah tuntas bisa diulang.</li><li>Layar materi dilindungi. Saat kamu pindah aplikasi atau mencetak, layar berubah gelap. Ketuk untuk kembali.</li><li>Kalau ada yang belum jelas, tanyakan kepada pengajar.</li></ul></details></section>
  ${all||prev?`<section class="stack"><div class="row between"><h2>${prev&&!all?'Pratinjau panitia · ':''}Kurikulum lengkap</h2><span class="small muted">10 unit × 10 materi</span></div>${AKAR_UNIT.map(([e,u],k)=>`<details class="card"${k===0?' open':''}><summary><b>${e} Unit ${k+1} · ${esc(u)}</b><span class="small muted">Materi ${k*10+1}–${k*10+10}</span></summary><ol start="${k*10+1}" class="small pl-cur">${AKAR.slice(k*10,k*10+10).map(T=>`<li><b>${esc(T.t)}</b> · ${esc(T.tag)}<br><span class="muted">Kata kunci: ${T.kw.map(esc).join(' · ')}</span><br><span class="muted">Refleksi: ${esc(T.rf)}</span><br><span class="muted">Praktik: ${esc(T.am)}</span><br><span class="muted">Rujukan: ${esc(T.ref)}</span></li>`).join('')}</ol></details>`).join('')}</section>`:''}
  ${isAdmin()&&!all?`<button class="btn sm" id="akPrev" style="align-self:flex-start">${prev?'Tutup pratinjau pengelola':'👁 Pratinjau kurikulum (khusus pengelola)'}</button>`:''}`;
  v.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{const T=akarOf(b.dataset.pm);if(!T)return;if(!tahapOpen(T)&&!prev){toast('Materi '+T.n+' masih terkunci. Tuntaskan Materi '+(T.n-1)+' dulu ya 🔒');return}
@@ -5082,27 +5222,20 @@ function kmDone(sp){const g=G();g.km=g.km||{};g.km[sp]=g.km[sp]||{};return g.km[
 function kmCount(sp){return Object.keys(kmDone(sp)).length}
 function kurUnits(s){const l=kurList(s),out=[];l.forEach(it=>{const u=(it.u||'Materi komunitas').trim()||'Materi komunitas';let g=out.find(x=>x.u===u);if(!g){g={u,items:[]};out.push(g)}g.items.push(it)});return out}
 
-function srbBelajarHTML(s,own,mem){const cfg=srbCfg(s),dn=srbDone(),cur=srbNext(s),ku=kurUnits(s),tot=kurList(s).length,kd=kmCount(s.id),legacy=(s.mat||[]).length;
- const srbCard=cfg.on?`<button class="card ccard srbcard" id="srbGo"><div class="cover cv-isl">${SRB_EMO}<b>${SRB_NAME}</b></div><div class="cbody"><span class="muted small">24 sesi nilai dan kebersamaan untuk kelompok belajar komunitas.</span>
-  <div class="row between small"><span>${cur?`Lanjut sesi ${cur.n} · ${esc(cur.t)}`:'Sesi yang dibuka sudah tuntas'}</span><span class="mono">${dn}/24</span></div><div class="prog"><i style="width:${dn/24*100}%"></i></div>
-  <div class="row between small"><span class="muted">Dibuka sampai sesi ${cfg.cur}</span><span class="pill p-s1">Buka kelas ›</span></div></div></button>`
-  :`<div class="card stack"><div class="row between"><b>${SRB_EMO} Kelas Kelompok Belajar</b><span class="pill p-warn">Nonaktif</span></div><span class="small muted">24 sesi nilai dan kebersamaan untuk kelompok belajar komunitas.</span>${own?'<button class="btn sm primary" id="srbOn" style="align-self:flex-start">Aktifkan</button>':'<span class="small muted">Pengurus belum mengaktifkan kelas ini.</span>'}</div>`;
- return `${srbCard}
- <section class="stack"><div class="row between kurhd"><h2 style="font-size:1.05rem">📒 Materi ${esc(s.n)}</h2><span class="small muted">${tot?`${kd}/${tot} selesai`:'belum ada'}</span></div>
-  ${tot?`<div class="prog"><i style="width:${tot?kd/tot*100:0}%"></i></div>`:''}
-  ${tot?ku.map(gr=>`<details class="card kurg" open><summary><b>${esc(gr.u)}</b><span class="small muted">${gr.items.filter(it=>kmDone(s.id)[it.id]).length}/${gr.items.length} selesai</span></summary>
-   <div class="stack" style="gap:8px;margin-top:8px">${gr.items.map(it=>{const d=!!kmDone(s.id)[it.id],jl=(KUR_JENIS.find(j=>j[0]===it.jenis)||KUR_JENIS[1])[1];
-    return `<div class="mat kuri ${d?'done':''}"><span class="th">${d?ico('check'):ico('book')}</span><div style="min-width:0;flex:1">
-    <b>${esc(it.t)}</b> <span class="pill p-s1">${jl}</span>${it.dur?` <span class="small muted">${esc(it.dur)}</span>`:''}
-    ${it.note?`<p class="small" style="margin:2px 0 0">${esc(it.note)}</p>`:''}
-    ${(it.poin||[]).length?`<ul class="small kurp">${it.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
-    ${/^https:\/\//.test(it.url||'')?`<a class="small" href="${esc(it.url)}" target="_blank" rel="noopener">Buka materi ↗</a>`:''}
-    <div class="row" style="gap:6px;margin-top:6px">${mem?`<button class="btn sm ${d?'':'primary'}" data-kmd="${esc(it.id)}">${d?'✓ Selesai · batalkan':'Tandai selesai'}</button>`:''}<button class="btn sm" data-fmo="${esc(it.id)}">💬 Diskusi${(typeof fmCount==='function'&&fmCount(s.id,it.id))?' ('+fmCount(s.id,it.id)+')':''}</button>${own?`<button class="btn sm ghost" data-kedit="${esc(it.id)}">✎ Ubah</button><button class="btn sm ghost" data-kup="${esc(it.id)}">↑</button><button class="btn sm ghost" data-kdn="${esc(it.id)}">↓</button>${bisaHapus(s)?`<button class="btn sm ghost" data-kdel="${esc(it.id)}">Hapus</button>`:''}`:''}</div></div></div>`}).join('')}</div></details>`).join('')
-   :`<div class="empty"><b>Belum ada materi komunitas</b><span>${own?'Video, bacaan, slide, bahan diskusi, atau tugas. Bisa dikelompokkan per sesi.':'Pengurus belum menambahkan materi.'}</span>${own?'<button class="btn primary" id="kurAdd2">Tambah materi pertama</button>':''}</div>`}
-  ${own&&tot?'<button class="btn sm primary" id="kurAdd" style="align-self:flex-start">+ Tambah materi</button>':''}
-  ${legacy&&own?`<div class="notice small">Ada ${legacy} materi versi lama. <button class="btn sm" id="kurMig">Pindahkan</button></div>`:''}</section>
- <!--FORUM--><div class="notice small">Belajar lebih lanjut di <a href="#akademi" data-gosp2="orbit">Orbit</a> dan <a href="#pelita">Kelas Fondasi</a>.</div>`}
-
+/* Belajar di komunitas: daftar seperti Belajar di YC Networking, isinya dibuka saat ditekan */
+function srbBelajarHTML(s,own,mem){const cfg=srbCfg(s),dn=srbDone(),ku=kurUnits(s),tot=kurList(s).length,kd=kmDone(s.id),legacy=(s.mat||[]).length;
+ return `<section class="matlist" aria-label="Materi ${esc(s.n)}">${cfg.on?`<button class="mat" id="srbGo"><span class="mat-e" aria-hidden="true">${SRB_EMO}</span><b>${SRB_NAME}</b><small>${dn}/24</small><span aria-hidden="true">›</span></button>`:own?`<div class="mat"><span class="mat-e" aria-hidden="true">${SRB_EMO}</span><b>${SRB_NAME}</b><button class="btn sm primary" id="srbOn">Aktifkan</button></div>`:''}
+ ${ku.map(gr=>`${ku.length>1||gr.u!=='Materi komunitas'?`<h2 class="evh">${esc(gr.u)}</h2>`:''}${gr.items.map(it=>`<button class="mat ${kd[it.id]?'done':''}" data-kmo="${esc(it.id)}"><span class="mat-e" aria-hidden="true">${kd[it.id]?'✓':(KUR_JENIS.find(j=>j[0]===it.jenis)||KUR_JENIS[1])[1].split(' ')[0]}</span><b>${esc(it.t)}</b>${it.dur?`<small>${esc(it.dur)}</small>`:''}<span aria-hidden="true">›</span></button>`).join('')}`).join('')}
+ ${tot?'':`<div class="empty"><b>Belum ada materi komunitas</b><span>${own?'Bisa berupa video, bacaan, slide, diskusi, atau tugas.':'Pengurus sedang menyiapkannya.'}</span>${own?'<button class="btn primary" id="kurAdd2">Tambah materi pertama</button>':''}</div>`}</section>
+ ${own&&tot?`<button class="btn primary" id="kurAdd" style="align-self:flex-start">${ico('plus')} Tambah materi</button>`:''}
+ ${legacy&&own?`<div class="notice small">Ada ${legacy} materi versi lama. <button class="btn sm" id="kurMig">Pindahkan</button></div>`:''}<!--FORUM-->${tot?'<p class="catatan no-gloss">Catatan: materi dapat berubah sewaktu-waktu, menyesuaikan penyelenggara dan kebutuhan peserta.</p>':''}`}
+function openKurDetail(s,id,own,mem){const it=kurList(s).find(x=>x.id===id);if(!it)return;const d=!!kmDone(s.id)[id],n=fmCount(s.id,id);
+ modal(`<div class="stack"><div class="row between"><span class="pill p-s1">${(KUR_JENIS.find(j=>j[0]===it.jenis)||KUR_JENIS[1])[1]}${it.dur?' · '+esc(it.dur):''}</span><button class="btn sm" data-close>Tutup</button></div><h2>${esc(it.t)}</h2>
+ ${it.note?`<p style="margin:0">${esc(it.note)}</p>`:''}${(it.poin||[]).length?`<ul class="kp">${it.poin.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+ ${/^(https:\/\/|\/_blob\/)/.test(it.url||'')?`<a class="btn primary" href="${esc(it.url)}" target="_blank" rel="noopener">${ico('ext')} Buka materi</a>`:''}
+ <div class="row">${mem?`<button class="btn ${d?'going':/^(https:|\/_blob)/.test(it.url||'')?'':'primary'}" data-kmd="${esc(id)}" data-close>${ico('check')} ${d?'Sudah selesai':'Tandai selesai'}</button>`:''}<button class="btn" data-fmo="${esc(id)}">Diskusi${n?` (${n})`:''}</button></div>
+ ${own?`<div class="row ev-kelola"><button class="btn sm" data-kedit="${esc(id)}">Ubah</button><button class="btn sm" data-kup="${esc(id)}" data-close>Naikkan</button><button class="btn sm" data-kdn="${esc(id)}" data-close>Turunkan</button>${bisaHapus(s)?`<button class="btn sm" data-kdel="${esc(id)}">Hapus</button>`:''}</div>`:''}</div>`);
+ wireBelajar(document.querySelector('#modal'),s,own,mem,'materi')}
 function openKurForm(s,edit){const it=edit||{id:'',u:'',t:'',jenis:'bacaan',url:'',note:'',dur:'',poin:[]},units=[...new Set(kurList(s).map(x=>(x.u||'').trim()).filter(Boolean))];
  modal(`<form class="stack" id="kurf"><div class="row between"><h2>${edit?'Ubah materi':'Tambah materi komunitas'}</h2><button type="button" class="btn sm" data-close>Batal</button></div>
  <label>Judul materi<input id="kuT" required maxlength="100" value="${esc(it.t)}" placeholder="mis. Menyusun proposal sponsorship"></label>
@@ -5124,6 +5257,7 @@ async function kurMove(s,id,dir){const list=ruangSp(s.id),sp=list.find(x=>x.id==
  if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];sp.kur=a;await simpanSp(s.id,list);render()}
 
 function wireBelajar(v,s,own,mem,tab){if(tab!=='materi')return;
+ v.querySelectorAll('[data-kmo]').forEach(b=>b.onclick=()=>openKurDetail(s,b.dataset.kmo,own,mem));
  const go=$('#srbGo');if(go)go.onclick=()=>{location.hash='serambi'};
  const on=$('#srbOn');if(on)on.onclick=async()=>{await srbSet(s.id,{on:1});toast('Kelas Kelompok Belajar aktif di '+s.n);render()};
  const add=()=>openKurForm(s,null);const a1=$('#kurAdd'),a2=$('#kurAdd2');if(a1)a1.onclick=add;if(a2)a2.onclick=add;
@@ -5131,7 +5265,7 @@ function wireBelajar(v,s,own,mem,tab){if(tab!=='materi')return;
  v.querySelectorAll('[data-kup]').forEach(b=>b.onclick=()=>kurMove(s,b.dataset.kup,-1));
  v.querySelectorAll('[data-kdn]').forEach(b=>b.onclick=()=>kurMove(s,b.dataset.kdn,1));
  v.querySelectorAll('[data-kdel]').forEach(b=>b.onclick=async()=>{if(b.textContent[0]!=='Y'){b.textContent='Yakin?';return}
-  const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;sp.kur=(sp.kur||[]).filter(x=>x.id!==b.dataset.kdel);await simpanSp(s.id,list);render()});
+  const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;sp.kur=(sp.kur||[]).filter(x=>x.id!==b.dataset.kdel);await simpanSp(s.id,list);closeModal();render()});
  v.querySelectorAll('[data-kmd]').forEach(b=>b.onclick=()=>{const d=kmDone(s.id),k=b.dataset.kmd;
   if(d[k]){delete d[k];saveProg()}else{const first=Object.keys(d).length<KM_XP_MAX;d[k]=Date.now();if(first)gain(KM_XP,0,'Materi komunitas: '+(kurList(s).find(x=>x.id===k)||{t:''}).t);else saveProg()}render()});
  const mg=$('#kurMig');if(mg)mg.onclick=async()=>{const list=ruangSp(s.id),sp=list.find(x=>x.id===s.id);if(!sp)return;
@@ -5244,17 +5378,7 @@ function openSwitcher(){const j=myJoined(),c=curSp(),all=j.map(spOf).filter(Bool
 
 /* ---------- komunitas baru langsung mendarat di ruang materinya ---------- */
 const _setCur18=setCur;
-setCur=function(id){_setCur18(id);if(S.newSp===id){S.kt='materi';render();const m=$('#main');if(m)m.scrollTop=0}};
-
-const _belajar18=srbBelajarHTML;
-srbBelajarHTML=function(s,own,mem){const h=_belajar18(s,own,mem);
- if(S.newSp!==s.id)return h;
- return `<section class="card stack newsp"><div class="row between"><b>🎉 Ruang materi ${esc(s.n)} siap</b><button class="btn sm ghost" id="newspX">Tutup</button></div>
- <span class="small muted">Isinya dua: Kelas Kelompok Belajar dari YC Networking, dan kolom materi yang kalian susun sendiri. Komunitas ini sudah tersimpan, bisa dipindah kapan saja lewat tombol ganti komunitas.</span></section>`+h};
-
-const _wireBel18=wireBelajar;
-wireBelajar=function(v,s,own,mem,tab){_wireBel18(v,s,own,mem,tab);
- const x=$('#newspX');if(x)x.onclick=()=>{S.newSp=null;render()}};
+setCur=function(id){_setCur18(id);if(S.newSp===id){S.kt='home';render();const m=$('#main');if(m)m.scrollTop=0}};
 
 /* ============================================================
    v19 · Ruang Belajar komunitas jadi forum belajar
@@ -5305,12 +5429,8 @@ srbBelajarHTML=function(s,own,mem){let h;
  catch(e){return `<div class="card stack"><b>Ruang materi belum bisa ditampilkan</b><span class="small muted">Terjadi galat saat memuat ruang materi komunitas ini. Coba muat ulang halaman. Kalau masih sama, laporkan pesan ini: ${esc(String(e&&e.message||e))}</span><button class="btn primary" style="align-self:flex-start" onclick="location.reload()">Muat ulang</button></div>`}
  const rec=fmRecent(s.id,4),cfg=srbCfg(s);
  const sesiBuka=SERAMBI.filter(T=>srbOpen(s,T));
- const forum=`<section class="stack"><div class="row between kurhd"><h2 style="font-size:1.05rem">💬 Forum belajar</h2><span class="small muted">${rec.length?rec.length+' terbaru':'belum ada'}</span></div>
-  <div class="card stack">${rec.length?`<div class="stack" style="gap:8px">${rec.map(x=>`<button class="fmr" data-fmo="${esc(x.m)}"><span class="av sm ${avCls(x.by)}">${esc(initials(nameOf(x.by)||'A'))}</span><span style="min-width:0;flex:1"><b class="small">${esc(fmTitle(s,x.m))}</b><span class="small muted" style="display:block">${esc(x.t.slice(0,90))}${x.t.length>90?'…':''}</span></span><span class="small muted">${esc(ago(x.at))}</span></button>`).join('')}</div>`
-   :'<span class="small muted">Tiap materi punya ruang tanya-jawabnya sendiri.</span>'}
-  <div class="row" style="gap:8px">${cfg.on&&sesiBuka.length?`<button class="btn sm" data-fmo="${sesiBuka[sesiBuka.length-1].id}">💬 Sesi kelompok belajar terbaru</button>`:''}${kurList(s).length?`<button class="btn sm" data-fmo="${esc(kurList(s)[0].id)}">💬 Materi komunitas</button>`:''}</div>
-  ${mem?'':'<span class="small muted">Gabung untuk ikut bertanya dan menjawab.</span>'}</div></section>`;
- return h.indexOf('<!--FORUM-->')>=0?h.replace('<!--FORUM-->',forum):h+forum};
+ const forum=`<details class="card runbox"><summary><b>Forum belajar</b><span class="small muted">${rec.length?rec.length+' terbaru':'belum ada pertanyaan'}</span></summary><div class="stack lip">${rec.map(x=>`<button class="fmr" data-fmo="${esc(x.m)}"><span class="av sm ${avCls(x.by)}">${esc(initials(nameOf(x.by)||'A'))}</span><span style="min-width:0;flex:1"><b class="small">${esc(fmTitle(s,x.m))}</b><span class="small muted" style="display:block">${esc(x.t.slice(0,90))}${x.t.length>90?'…':''}</span></span><span class="small muted">${esc(ago(x.at))}</span></button>`).join('')||'<span class="small muted">Tiap materi punya ruang tanya jawabnya sendiri. Buka materinya, lalu tekan Diskusi.</span>'}${cfg.on&&sesiBuka.length?`<button class="btn sm" data-fmo="${sesiBuka[sesiBuka.length-1].id}" style="align-self:flex-start">Sesi kelompok belajar terbaru</button>`:''}</div></details>`;
+ return h.replace('<!--FORUM-->',()=>forum)};
 
 const _wireBel19=wireBelajar;
 wireBelajar=function(v,s,own,mem,tab){_wireBel19(v,s,own,mem,tab);if(tab!=='materi')return;
@@ -5341,33 +5461,38 @@ openKurForm=function(s,edit){_openKur19(s,edit);
    yang membuka daftar saat diklik. Penjelasan tiap bagian
    pindah ke daftar itu, supaya halaman tidak ramai.
    ============================================================ */
-const KT_MAIN=['feed','diskusi','event','materi'];
+const KT_MAIN=['home','materi','event','feed'];
 const KT_INFO={
- cek:['🩺','Skor 10 indikator untuk tahu level komunitas'],
- asesmen:['📋','Survei dan kuis buatan pengurus untuk anggota'],
+ diskusi:['💬','Ngobrol per topik dengan anggota lain'],
+ cek:['🩺','Lihat level komunitas ini'],
+ asesmen:['📋','Survei dan kuis untuk anggota'],
  feedback:['💭','Kritik dan saran untuk pengurus'],
- anggota:['👥','Daftar anggota komunitas ini'],
- tentang:['ℹ️','Profil, topik, dan pengaturan komunitas']};
-
+ anggota:['👥','Siapa saja yang sudah bergabung'],
+ tentang:['ℹ️','Profil dan pengaturan komunitas']};
+function bukaKt(k){S.kt=k;if(route()!=='k')location.hash='k';else render();const m=$('#main');if(m)m.scrollTop=0;window.scrollTo(0,0)}
+/* Menu saat berada di dalam komunitas */
+function openKtMenu(){const s=spOf(curSp()),NM={diskusi:'Diskusi',cek:'Asesmen',asesmen:'Survei & kuis',feedback:'Masukan',anggota:'Anggota',tentang:'Tentang'};
+ modal(`<div class="stack menu-sheet"><div class="row between"><h2>${esc(s.n)}</h2><button class="btn sm" data-close>Tutup</button></div>
+ <div class="mtiles">${Object.entries(NM).map(([k,l])=>`<button class="mtile" data-ktg="${k}" ${route()==='k'&&S.kt===k?'aria-current="page"':''}><span class="kti-e" aria-hidden="true">${KT_INFO[k][0]}</span>${l}</button>`).join('')}</div>
+ <button class="btn" id="keYC">‹ Kembali ke YC Networking</button><button class="btn" id="keLain">${ico('swap')} Ganti atau tambah komunitas</button></div>`);
+ document.querySelectorAll('#modal [data-ktg]').forEach(b=>b.onclick=()=>{closeModal();bukaKt(b.dataset.ktg)});
+ $('#keYC').onclick=()=>{closeModal();setCur('orbit')};$('#keLain').onclick=openSwitcher}
 function openKtMore(rest){
  modal(`<div class="stack"><div class="row between"><h2>Bagian lain</h2><button class="btn sm" data-close>Tutup</button></div>
  <div class="ktlist">${rest.map(x=>{const [e,d]=KT_INFO[x.k]||['•',''];
   return `<button class="kti ${S.kt===x.k?'on':''}" data-ktg="${esc(x.k)}"><span class="kti-e" aria-hidden="true">${e}</span><span style="min-width:0;flex:1"><b>${esc(x.l)}</b>${d?`<span class="small muted" style="display:block">${esc(d)}</span>`:''}</span>${S.kt===x.k?'<span class="pill p-ok">Aktif</span>':'<span class="small muted">Buka ›</span>'}</button>`}).join('')}</div></div>`);
  document.querySelectorAll('#modal [data-ktg]').forEach(b=>b.onclick=()=>{closeModal();S.kt=b.dataset.ktg;render();const m=$('#main');if(m)m.scrollTop=0})}
 
+/* laptop: baris tab. HP: bilah bawah dan Menu, jadi barisnya disembunyikan lewat gaya */
 const _vSpace20=vSpace;
 vSpace=function(v){_vSpace20(v);
- const bar=v.querySelector('.sptabs');if(!bar||bar.dataset.v20)return;
- const all=[...bar.querySelectorAll('[data-kt]')].map(b=>({k:b.dataset.kt,l:b.textContent.trim()}));
- if(all.length<6)return;
- const main=all.filter(x=>KT_MAIN.includes(x.k)),rest=all.filter(x=>!KT_MAIN.includes(x.k));
- const act=rest.find(x=>x.k===S.kt);
- bar.dataset.v20='1';bar.classList.add('sptabs2');
+ const bar=v.querySelector('.sptabs');if(!bar)return;
+ const all=[...bar.querySelectorAll('[data-kt]')].map(b=>({k:b.dataset.kt,l:b.textContent.trim()})),main=all.filter(x=>KT_MAIN.includes(x.k)),rest=all.filter(x=>!KT_MAIN.includes(x.k)),act=rest.find(x=>x.k===S.kt);
+ bar.classList.add('sptabs2');
  bar.innerHTML=main.map(x=>`<button class="chip" role="tab" data-kt3="${esc(x.k)}" aria-selected="${S.kt===x.k}" aria-pressed="${S.kt===x.k}">${esc(x.l)}</button>`).join('')
-  +`<button class="chip ktmore" id="ktMore" aria-haspopup="dialog" aria-selected="${!!act}" aria-pressed="${!!act}">${act?esc(act.l):'Lainnya'} <span aria-hidden="true">▾</span></button>`;
- bar.querySelectorAll('[data-kt3]').forEach(b=>b.onclick=()=>{S.kt=b.dataset.kt3;render();const m=$('#main');if(m)m.scrollTop=0});
- const mo=$('#ktMore');if(mo)mo.onclick=()=>openKtMore(rest)};
-
+  +`<button class="chip ktmore" id="ktMore" aria-haspopup="dialog" aria-pressed="${!!act}">${act?esc(act.l):'Lainnya'} <span aria-hidden="true">▾</span></button>`;
+ bar.querySelectorAll('[data-kt3]').forEach(b=>b.onclick=()=>bukaKt(b.dataset.kt3));
+ $('#ktMore').onclick=()=>openKtMore(rest)};
 /* ===== v21: pelacak simak + kuis sisipan di tengah materi ===== */
 
 /* --- 1. Pelacak simak ------------------------------------------------ */
@@ -5611,7 +5736,7 @@ function klHapus(b){
   ['kom','Komunitas dan kreator',[...userSpaces().map(x=>[x.n,'Komunitas · '+nm(x.by),()=>hapusSpace(x.by,x.id)]),...S.communities.map(x=>[x.name,(x.type==='kreator'?'Kreator':'Komunitas')+' · '+nm(x.by),()=>hapusDoc('communities',x.id)])]],
   ['materi','Materi tambahan',S.materi.map(x=>[x.t,(JLV.find(l=>l.id===x.lv)||{}).t||'',()=>hapusDoc('materi',x.id)])],
   ['rekaman','Rekaman kelas',S.recordings.map(x=>[x.title,x.session,()=>hapusDoc('recordings',x.id)])],
-  ['bicara','Pembicara',(S.spkAll||[]).map(x=>[x.name,x.session,async()=>{if(S.mode==='live')await S.db.doc('speakersPublic/'+x.id).delete();await hapusDoc('speakers',x.id)}])]];
+  ['bicara','Narasumber',(S.spkAll||[]).map(x=>[x.name,bidNm(x.bid),async()=>{if(S.mode==='live')await S.db.doc('speakersPublic/'+x.id).delete();await hapusDoc('speakers',x.id)}])]];
  const aksi={};
  b.innerHTML=G2.map(([k,l,it])=>`<details class="card runbox" data-klg="h-${k}" ${S.kl.buka==='h-'+k?'open':''}><summary><b>${l}</b><span class="small muted">${it.length}</span></summary><div class="lip">${it.map((x,i)=>{aksi[k+i]=x;return `<div class="kl-row"><span><b>${esc(x[0])}</b><span class="small muted">${esc(x[1])}</span></span><button class="btn sm bahaya" data-hp="${k+i}" aria-label="Hapus ${esc(x[0])}">Hapus</button></div>`}).join('')||'<p class="small muted">Belum ada isinya.</p>'}</div></details>`).join('')+
  `<section class="card stack"><h2>Reset</h2>
@@ -5624,7 +5749,7 @@ function klHapus(b){
  $('#rsH').onclick=()=>yakin('Reset daftar hadir?','Pilihan Hadir semua orang dikosongkan dan tidak bisa dikembalikan.','Reset daftar hadir',resetHadir,'Daftar hadir dikosongkan')}
 function klAkun(b){const A=[
   [2,'Bisa semuanya, termasuk menghapus isi dan reset.','Pemilik aplikasi ini di claude.ai. Hanya satu akun.'],
-  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan pembicara. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
+  [1,'Bisa mengisi tanggal, mengubah judul, menambah materi, mengatur semua komunitas, memasang tautan Zoom, rekaman, dan narasumber. Tidak ada tombol hapus isi orang lain atau reset.','Diundang lewat tombol Bagikan di claude.ai dengan akses Editor.'],
   [0,'Bisa belajar, menekan Hadir, menulis kabar, dan mengobrol. Tidak melihat menu Kelola.','Diundang lewat tombol Bagikan dengan akses Contributor. Yang hanya punya tautan bisa melihat, tapi datanya tidak tersimpan bersama.']];
  b.innerHTML=A.map(([k,t,i])=>`<section class="card stack" style="gap:6px"><div class="row between"><b>${PERAN[k]}</b>${S.role===k?'<span class="pill p-ok">Akunmu</span>':S.role>k&&!DEMO?`<button class="btn sm" data-lihat="${k}">Lihat tampilannya</button>`:''}</div><span class="small">${t}</span><details class="inf"><summary>Cara menambah akun</summary><p>${i}</p></details></section>`).join('');
  b.querySelectorAll('[data-lihat]').forEach(x=>x.onclick=()=>{S.lihat=+x.dataset.lihat;if(!isAdmin())location.hash='beranda';render()})}

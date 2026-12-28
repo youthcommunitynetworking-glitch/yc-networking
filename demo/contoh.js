@@ -20,7 +20,13 @@
   cevents:[{id:'c-e1',t:'Tukar Buku (contoh)',orgName:'Taman Baca Contoh',org:'sp:c-taman-baca',sp:'c-taman-baca',d:'',s:'09:00',mode:'Offline',place:'Taman kota',aud:'Umum',fee:'Gratis',desc:'Acara contoh dari komunitas.',tpl:'__TPL__',poster:'',by:role?'c-rani':'me',at:kini-2*hari},
    {id:'c-e2',t:'Lari Bareng 3 km (contoh)',orgName:'Lari Sore Contoh',org:'sp:c-lari-sore',sp:'c-lari-sore',d:'',s:'16:00',mode:'Offline',place:'Lapangan utama',aud:'Umum',fee:'Gratis',desc:'Acara contoh dari komunitas.',tpl:'__TPL__',poster:'',by:'c-bagas',at:kini-hari}],
   materi:[{id:'c-mt1',lv:'mikro',t:'Materi tambahan contoh',isi:'Contoh materi yang ditambahkan admin.',url:'',draf:false,at:kini-4*hari,by:'c-rani'}]};
- const spk=[{id:'c-s1',session:'M1',name:'Pembicara Contoh A',role:'headliner',info:'Data contoh',status:'umum',at:kini},{id:'c-s2',session:'M1',name:'Pembicara Contoh B',role:'praktisi',info:'Data contoh',status:'kandidat',at:kini}];
+ const nara=(id,name,bid,info,kota,topik,status)=>({id,name,bid,info,kota,topik,bio:'Profil contoh untuk memperlihatkan tampilan. Bukan orang sungguhan.',cp:'Tim manajemen (contoh)',mail:'manajemen@contoh.example',wa:'',contoh:1,status,at:kini});
+ const spk=[nara('c-s1','Narasumber Contoh A','didik','Fasilitator belajar anak muda','Bandung',['Cara mengajar yang seru','Membuat kelas kecil'],'umum'),
+  nara('c-s2','Narasumber Contoh B','ekraf','Praktisi usaha kecil','Surabaya',['Usaha pertama','Kelola keuangan'],role?'kandidat':'umum'),
+  nara('c-s3','Narasumber Contoh C','mental','Pendamping kesehatan mental','Online',['Kelola stres','Teman curhat yang baik'],'umum'),
+  nara('c-s4','Narasumber Contoh D','tek','Pengembang aplikasi','Yogyakarta',['Kenalan dengan AI','Website komunitas'],'umum'),
+  nara('c-s5','Narasumber Contoh E','hijau','Pegiat lingkungan','Malang',['Kelola sampah','Aksi bersih'],'umum'),
+  nara('c-s6','Narasumber Contoh F','seni','Desainer visual','Jakarta',['Desain poster','Konten media sosial'],'umum')];
  const isi={v7spaces,v7joined:['orbit','c-taman-baca'],local,spk,prog:{kom:role?'':'Taman Baca Contoh'}};
  // hanya di pratinjau pengelola utama: satu tanggal dan judul contoh supaya tombol reset ada hasilnya
  if(role===2)isi.meta={M1:{tgl:'2030-01-01',materi:'Judul contoh untuk dicoba reset'}};

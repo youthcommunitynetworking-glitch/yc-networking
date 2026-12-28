@@ -2,7 +2,7 @@ const {start,URL}=require('./lib.js');
 (async()=>{
   const {b,p,errs}=await start({vp:{width:1280,height:900}});
   await p.goto(URL+'#asesmen'); await p.waitForTimeout(1500);
-  await p.locator('#view button:has-text("Asesmen komunitas")').first().click(); await p.waitForTimeout(500);
+  await p.locator('#view button:has-text("Level komunitasmu")').first().click(); await p.waitForTimeout(500);
   const groups=await p.evaluate(()=>{const g={};document.querySelectorAll('#view input[type=radio]').forEach(r=>{(g[r.name]=g[r.name]||[]).push(r.value)});return g});
   console.log('grup radio:',Object.keys(groups).length, JSON.stringify(Object.values(groups)[0]));
   // answer: all 3 except index 7 (finansial) =1  -> total 28
